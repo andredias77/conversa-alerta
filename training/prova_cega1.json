@@ -1,0 +1,17 @@
+{
+  "arquivo": "tests/cego/cego.json",
+  "golpes_pegos": "98/103 = 95%",
+  "golpes_em_alto": "91/103 = 88%",
+  "alarme_legitimas": "8/98 = 8%",
+  "legitimas_em_alto": "4/98 = 4%",
+  "alarme_contato_salvo": "0/49 = 0%",
+  "erros_por_tipo": {
+    "clonagem_codigo": 3,
+    "troca_numero_real": 3,
+    "prestador_servico": 2,
+    "conta_clonada_amigo": 2,
+    "clinica": 1,
+    "ubs": 1,
+    "alerta_banco": 1
+  }
+}

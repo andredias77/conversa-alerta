@@ -1,0 +1,19 @@
+{
+  "arquivo": "tests/cego/cego2.json",
+  "golpes_pegos": "98/100 = 98%",
+  "golpes_em_alto": "92/100 = 92%",
+  "alarme_legitimas": "9/100 = 9%",
+  "legitimas_em_alto": "5/100 = 5%",
+  "alarme_contato_salvo": "1/51 = 2%",
+  "erros_por_tipo": {
+    "parente_trocou_numero_sem_pedido": 3,
+    "entregador_cobranca": 1,
+    "farmacia_bairro": 1,
+    "conta_clonada_contato_salvo": 1,
+    "clonagem_codigo_verificacao": 1,
+    "prestador_servico_pagamento": 1,
+    "alerta_banco_verificado": 1,
+    "corrente_alerta_golpe": 1,
+    "codigo_entrega": 1
+  }
+}

@@ -124,11 +124,13 @@ button { cursor: pointer; }
 .explicacao .barra.pos { background: #f0b4ae; } .explicacao .barra.neg { background: #a9d8bd; }
 
 @media (max-width: 1100px) {
-  .app { grid-template-columns: 260px minmax(0, 1fr); }
+  .app, .app.sem-painel { grid-template-columns: 260px minmax(0, 1fr); }
   .painel { position: fixed; right: 0; top: 0; bottom: 0; width: min(380px, 100%); z-index: 5; box-shadow: -8px 0 24px rgba(0,0,0,.15); }
 }
 @media (max-width: 720px) {
-  .app { grid-template-columns: 1fr; }
+  .app, .app.sem-painel { grid-template-columns: minmax(0, 1fr); }
+  .mensagens { padding: 14px 12px 20px; }
+  .message-in, .message-out { max-width: 88%; }
   .lista { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .digitando span { animation: none; } }
