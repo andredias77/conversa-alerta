@@ -1,5 +1,5 @@
 """Experimento: o que um modelinho de embeddings local acrescenta ao motor determinístico?
-"""Rodar com SEM_EXTRA=1 node training/extrair.mjs antes (o experimento usa só data/mensagens.jsonl)."""
+Rodar com SEM_EXTRA=1 node training/extrair.mjs antes (o experimento usa só data/mensagens.jsonl).
 Compara S (sinais+contexto), TF-IDF e embeddings ONNX (MiniLM multilíngue e e5-small) em:
 CV agrupada por molde, teste sintético, exemplos da pesquisa, casos de uso e família inédita."""
 import json, time, sys
