@@ -11,6 +11,17 @@ const MIN_DF = 3;
 const MAX_VOCAB = 2500;
 
 const itens = fs.readFileSync(path.join(raiz, 'data/mensagens.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+
+// Mensagens extras de treino (outro autor, estilo diferente). Entram só em treino/validação, nunca no teste.
+const arqExtra = path.join(raiz, 'data/extra/mensagens_extra.jsonl');
+if (fs.existsSync(arqExtra) && !process.env.SEM_EXTRA) {
+  const extras = fs.readFileSync(arqExtra, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l));
+  extras.forEach((e, i) => itens.push({
+    id: `x${String(i).padStart(5, '0')}`, familia: `extra_${e.familia}`, rotulo: e.rotulo, modelo: 0,
+    split: i % 5 === 0 ? 'val' : 'treino', contato: e.contato || {}, historico: e.historico || [], texto: e.texto,
+  }));
+  console.log(`+ ${extras.length} mensagens extras de treino`);
+}
 const externos = casosExternos();
 
 const bases = itens.map((it) => extrairBase({ texto: it.texto, contato: it.contato, historico: it.historico }));
