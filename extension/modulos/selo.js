@@ -8,9 +8,9 @@ const TITULO = {
   alto: 'Muito parecido com golpe',
 };
 const ICONE = {
-  baixo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="currentColor"/><path d="m8 12 3 3 5-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  moderado: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3Z" fill="currentColor"/><path d="M12 10v5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="18" r="1.4" fill="#fff"/></svg>',
-  alto: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8l6 6v8l-6 6H8l-6-6V8l6-6Z" fill="currentColor"/><path d="M12 7v6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="16.5" r="1.5" fill="#fff"/></svg>',
+  baixo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/><path class="t" d="m8 12 3 3 5-6" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  moderado: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M12 3 2 21h20L12 3Z"/><path class="t" d="M12 10v5" stroke-width="2.4" stroke-linecap="round"/><circle class="p" cx="12" cy="18" r="1.4"/></svg>',
+  alto: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M8 2h8l6 6v8l-6 6H8l-6-6V8l6-6Z"/><path class="t" d="M12 7v6" stroke-width="2.6" stroke-linecap="round"/><circle class="p" cx="12" cy="16.5" r="1.5"/></svg>',
 };
 
 const CSS = `
@@ -26,6 +26,10 @@ const CSS = `
 .selo .rot { font-weight: 700; }
 .selo .mais { opacity: .9; font-size: 14px; text-decoration: underline; text-underline-offset: 2px; }
 .selo:focus-visible, button:focus-visible { outline: 3px solid #2f6bff; outline-offset: 2px; }
+.baixo { --cor: #1b7a47; } .moderado { --cor: #a35f00; } .alto { --cor: #b3261e; }
+.selo svg .f { fill: #fff; } .selo svg .t { stroke: var(--cor); } .selo svg .p { fill: var(--cor); }
+.topo svg .f { fill: var(--cor); } .topo svg .t { stroke: #fff; } .topo svg .p { fill: #fff; }
+.topo svg { width: 34px; height: 34px; }
 .baixo .selo { background: #1b7a47; }
 .moderado .selo { background: #a35f00; }
 .alto .selo { background: #b3261e; }
@@ -98,7 +102,7 @@ export function preencherSelo(host, r, { letraGrande = false, aoAbrir } = {}) {
   raiz.querySelector('.cartao')?.remove();
   const cartao = el('div', { class: 'cartao', hidden: '', role: 'region', 'aria-label': 'Explicação do aviso' });
   const topo = el('div', { class: 'topo' });
-  const icone = el('span', { style: `width:34px;height:34px;display:inline-block;color:${{ baixo: '#1b7a47', moderado: '#c98400', alto: '#b3261e' }[r.faixa]}` });
+  const icone = el('span', { style: 'width:34px;height:34px;display:inline-block' });
   icone.innerHTML = ICONE[r.faixa];
   topo.append(icone, el('span', { class: 'grande' }, `${r.porcentagem}%`), el('span', { class: 'sub' }, 'de chance de ser golpe'));
   cartao.append(topo, el('p', { class: 'titulo' }, TITULO[r.faixa]));

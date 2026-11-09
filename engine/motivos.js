@@ -153,9 +153,11 @@ export function escolherMotivos(contribuicoes, faixa, limite = 3) {
     if (!FRASES[c.nome]) continue;
     const partes = c.nome.startsWith('x:') ? c.nome.slice(2).split('*') : [c.nome.slice(2)];
     if (!c.nome.startsWith('x:') && cobertas.has(partes[0])) continue;
+    const CONTEXTO = ['nao_salvo', 'salvo', 'estrangeiro', 'qualquer_parente', 'qualquer_numero_novo', 'qualquer_romance'];
+    if (c.nome.startsWith('x:') && partes.filter((p) => !CONTEXTO.includes(p)).every((p) => cobertas.has(p))) continue;
     const antes = frases.length;
     usar(FRASES[c.nome]);
-    if (frases.length > antes && c.nome.startsWith('x:')) for (const p of partes) cobertas.add(p.replace('qualquer_', ''));
+    if (frases.length > antes) for (const p of partes) cobertas.add(p.replace('qualquer_', ''));
     if (frases.length >= limite) break;
   }
   if (!frases.length) usar('O jeito de escrever parece com mensagens de golpe');
