@@ -1,12 +1,17 @@
-// Simulador local de mensagens. A estrutura do DOM imita a do WhatsApp Web
-// (data-id, message-in/out, copyable-text com data-pre-plain-text, #main header span[title])
-// para que a MESMA extensão funcione aqui e no WhatsApp Web.
+// Simulador local de mensagens. A estrutura do DOM imita a do WhatsApp Web, para que a MESMA
+// extensão funcione aqui e lá. Dois formatos:
+//   atual  (padrão) — conferido no WhatsApp Web real em 09/11/2026: [role=row] > [data-id] com id opaco,
+//                     remetente em data-pre-plain-text, ícone data-icon="tail-in|tail-out" no 1º balão
+//                     de cada sequência, sem classes message-in/out;
+//   antigo (?formato=antigo) — data-id "true_/false_..." e classes message-in / message-out.
 import { CENARIOS, INICIAIS } from './cenarios.js';
 import { FRASES, FRASES_TRANQUILAS } from '../engine/motivos.js';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
 const MODO_TESTE = params.has('teste');
+const FORMATO = params.get('formato') === 'antigo' ? 'antigo' : 'atual';
+const MEU_NOME = 'Maria Aparecida';
 
 const estado = { conversas: new Map(), atual: null, seq: 0, ultimaId: null, tocando: null };
 
@@ -41,8 +46,13 @@ function adicionarMensagem(c, de, texto, { autor, antiga } = {}) {
   estado.seq += 1;
   const fromMe = de === 'eu';
   const sufixo = `3EB0${String(estado.seq).padStart(6, '0')}`;
-  let id = `${fromMe}_${jidDe(c)}_${sufixo}`;
-  if (c.grupo && !fromMe) id += `_${soDigitos(autor || 'x').padEnd(11, '5').slice(0, 11)}@c.us`;
+  let id;
+  if (FORMATO === 'antigo') {
+    id = `${fromMe}_${jidDe(c)}_${sufixo}`;
+    if (c.grupo && !fromMe) id += `_${soDigitos(autor || 'x').padEnd(11, '5').slice(0, 11)}@c.us`;
+  } else {
+    id = `3EB0${estado.seq.toString(16).toUpperCase().padStart(18, '0')}`; // opaco, como no WhatsApp atual
+  }
   const t = horaAgora(antiga ? -60 + estado.seq : 0);
   const m = { id, de, texto, autor: autor || null, ...t };
   c.mensagens.push(m);
@@ -77,8 +87,20 @@ function linhaMensagem(c, m) {
   row.setAttribute('role', 'row');
   const msg = document.createElement('div');
   msg.dataset.id = m.id;
-  msg.className = m.de === 'eu' ? 'message-out' : 'message-in';
-  const remetente = m.de === 'eu' ? 'Maria Aparecida' : c.grupo ? m.autor || 'Participante' : tituloDe(c);
+  const entrada = m.de !== 'eu';
+  msg.className = FORMATO === 'antigo' ? (entrada ? 'message-in' : 'message-out') : (entrada ? 'msg-entrada' : 'msg-saida');
+  const remetente = m.de === 'eu' ? MEU_NOME : c.grupo ? m.autor || 'Participante' : tituloDe(c);
+  if (FORMATO === 'atual') {
+    // "rabinho" só no 1º balão de cada sequência do mesmo remetente
+    const i = c.mensagens.indexOf(m);
+    const ant = i > 0 ? c.mensagens[i - 1] : null;
+    if (!ant || ant.de !== m.de || (c.grupo && ant.autor !== m.autor)) {
+      const rab = document.createElement('span');
+      rab.dataset.icon = entrada ? 'tail-in' : 'tail-out';
+      rab.className = 'rabinho';
+      row.appendChild(rab);
+    }
+  }
   msg.innerHTML = `<div class="bolha">${c.grupo && m.de !== 'eu' ? '<span class="autor"></span>' : ''}<div class="copyable-text"><span class="selectable-text copyable-text"><span></span></span></div><span class="hora"></span></div>`;
   if (c.grupo && m.de !== 'eu') msg.querySelector('.autor').textContent = remetente;
   msg.querySelector('.copyable-text').setAttribute('data-pre-plain-text', `[${m.hora}, ${m.data}] ${remetente}: `);

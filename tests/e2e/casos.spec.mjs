@@ -5,10 +5,12 @@ import { test, expect, configurar, lerSelo, URL_SIMULADOR } from './ambiente.mjs
 const fluxos = JSON.parse(fs.readFileSync(new URL('../casos/fluxos.json', import.meta.url), 'utf8'));
 const familias = JSON.parse(fs.readFileSync(new URL('../casos/familias.json', import.meta.url), 'utf8'));
 
-const MODOS = ['gratis'];
+// Formato 'atual' = estrutura conferida no WhatsApp Web real (09/11/2026); 'antigo' = formato anterior.
+const MODOS = ['atual', 'antigo'];
+const SO_NO_ANTIGO = ['uc01-falso-filho', 'uc07-grupo-familia', 'uc09-mensagem-enviada', 'uc13-rolar-e-reabrir'];
 
-async function abrirSimulador(pagina) {
-  await pagina.goto(URL_SIMULADOR + '?teste=1');
+async function abrirSimulador(pagina, formato = 'atual') {
+  await pagina.goto(URL_SIMULADOR + '?teste=1&formato=' + formato);
   await pagina.waitForFunction(() => window.simulador && window.simulador.pronto);
   await pagina.evaluate(() => window.simulador.reiniciar());
 }
@@ -107,16 +109,16 @@ async function conferir(pagina, caso, esperado, { refs, tempos }) {
 }
 
 for (const modo of MODOS) {
-  test.describe(`modo ${modo}`, () => {
+  test.describe(`formato ${modo} do WhatsApp`, () => {
     for (const caso of fluxos) {
-      if (caso.somente_modo && caso.somente_modo !== modo) continue;
+      if (modo === 'antigo' && !SO_NO_ANTIGO.includes(caso.id)) continue;
       test(`${caso.id} — ${caso.nome}`, async ({ pagina, contexto }) => {
         caso.__modo = modo;
         await configurar(contexto);
         const repeticoes = caso.repetir || 1;
         const resultados = [];
         for (let r = 0; r < repeticoes; r++) {
-          await abrirSimulador(pagina);
+          await abrirSimulador(pagina, modo);
           const exec = await executar(pagina, contexto, caso.passos);
           await conferir(pagina, caso, caso.esperado, exec);
           if (repeticoes > 1) {
@@ -135,7 +137,7 @@ for (const modo of MODOS) {
 
     test(`famílias de golpe e legítimas difíceis (${familias.length} casos)`, async ({ pagina, contexto }) => {
       await configurar(contexto);
-      await abrirSimulador(pagina);
+      await abrirSimulador(pagina, modo);
       const falhas = [];
       for (const f of familias) {
         await pagina.evaluate((f) => window.simulador.novoContato({ conversa: f.id, ...f.contato, historico: f.historico }), f);
