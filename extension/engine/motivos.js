@@ -56,6 +56,14 @@ export const FRASES = {
   'c:estrangeiro': 'Número de outro país',
   'c:primeiro_contato': 'Primeira conversa com este número',
   's:valor': 'Fala de um valor em dinheiro',
+  's:valor_alto': 'Pede um valor alto',
+  'x:premio*dados_pessoais': 'Promete prêmio e pede seus dados',
+  'x:premio*pede_senha': 'Promete prêmio e pede dados do cartão',
+  'x:salvo*pede_senha': 'Pede senha ou dados do cartão (mesmo de contato salvo, a conta pode ter sido clonada)',
+  's:valor_muito_alto': 'Pede um valor muito alto',
+  'x:pede_dinheiro*valor_alto': 'Pede dinheiro em valor alto',
+  'x:salvo*valor_alto': 'Pede valor alto (mesmo de contato salvo, a conta pode ter sido clonada)',
+  'x:salvo*valor_muito_alto': 'Pede valor muito alto (mesmo de contato salvo, a conta pode ter sido clonada)',
   's:retirar_cartao': 'Diz que alguém vai buscar seu cartão',
   's:chave_pix': 'Manda uma chave Pix para pagamento',
   's:venda_adiantada': 'Vende algo e pede Pix adiantado',
@@ -112,7 +120,7 @@ export const FRASES_TRANQUILAS = {
 // Orientações por tipo de situação, em ordem de prioridade.
 const ORIENTACOES = [
   [['sequestro'], 'Desligue e ligue para a pessoa no número que você conhece. Em caso de ameaça, ligue 190.'],
-  [['numero_novo', 'parente', 'qualquer_numero_novo', 'qualquer_parente'], 'Antes de qualquer Pix, ligue para o número antigo da pessoa e confirme por voz.'],
+  [['numero_novo', 'qualquer_numero_novo'], 'Antes de qualquer Pix, ligue para o número antigo da pessoa e confirme por voz.'],
   [['pede_codigo'], 'Nunca passe códigos que chegam por SMS ou WhatsApp. Banco e WhatsApp não pedem isso.'],
   [['instalar_app'], 'Não instale nada. Desligue e ligue para o banco pelo número que está atrás do seu cartão.'],
   [['pede_senha'], 'Não passe senha nem dados do cartão. Ligue para o banco pelo número atrás do cartão.'],
@@ -123,7 +131,7 @@ const ORIENTACOES = [
   [['romance'], 'Nunca mande dinheiro para quem você conheceu só pela internet.'],
   [['instituicao', 'cobranca', 'ameaca'], 'Não clique nem pague por aqui. Procure a empresa pelo telefone ou site oficial.'],
   [['link_suspeito', 'link'], 'Não clique no link. Se precisar, abra o site ou app oficial você mesmo.'],
-  [['pede_dinheiro'], 'Antes de mandar dinheiro, confirme por telefone com a pessoa.'],
+  [['pede_dinheiro', 'chave_pix', 'chave_terceiro'], 'Antes de mandar dinheiro, ligue para a pessoa no número que você já conhece e confirme.'],
 ];
 
 export const ORIENTACAO_BAIXO = 'Nenhum sinal forte de golpe. Mesmo assim, desconfie de pedidos de dinheiro ou de código.';

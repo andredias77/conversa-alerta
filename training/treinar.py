@@ -72,6 +72,10 @@ grupos_familia = np.array([it["familia"] for it in treino])
 PRIOR_ARQ = json.loads((RAIZ / "training/prior_especialista.json").read_text(encoding="utf8"))
 USAR_PRIOR = "--sem-prior" not in sys.argv
 MU_S = np.array([PRIOR_ARQ.get(n, 0.0) if USAR_PRIOR else 0.0 for n in dados["estruturados"]])
+# Limites para o peso do contexto do contato (ver training/limites_contexto.json)
+LIMITES_ARQ = {k: v for k, v in json.loads((RAIZ / "training/limites_contexto.json").read_text(encoding="utf8")).items() if not k.startswith("_")}
+ESCALA_LIM = float(__import__("os").environ.get("LIM", "1"))
+LIMITES_S = [tuple(x * ESCALA_LIM for x in LIMITES_ARQ[n]) if (n in LIMITES_ARQ and "--sem-limites" not in sys.argv) else (None, None) for n in dados["estruturados"]]
 
 
 class LRComPrior:
@@ -97,7 +101,10 @@ class LRComPrior:
             loss = (c * l).sum() + 0.5 * lam * ((w - mu) ** 2).sum()
             gw = X.T @ g_z + lam * (w - mu)
             return loss, np.append(gw, g_z.sum())
-        r = minimize(f, np.append(mu, 0.0), jac=True, method="L-BFGS-B", options={"maxiter": 5000, "gtol": 1e-8})
+        limites = LIMITES_S + [(None, None)] * (d - self.nS) + [(None, None)]
+        x0 = np.append(mu, 0.0)
+        x0 = np.array([min(max(v, lo if lo is not None else v), hi if hi is not None else v) for v, (lo, hi) in zip(x0, limites)])
+        r = minimize(f, x0, jac=True, method="L-BFGS-B", bounds=limites, options={"maxiter": 5000, "gtol": 1e-8})
         self.coef_ = r.x[:-1].reshape(1, -1); self.intercept_ = np.array([r.x[-1]])
         return self
 

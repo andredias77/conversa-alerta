@@ -50,17 +50,18 @@ export async function lerSelo(pagina, msgId, { timeout = 8000 } = {}) {
     const todos = document.querySelectorAll(s);
     const el = todos[0];
     const raiz = el.shadowRoot;
+    const raizCartao = document.querySelector(s.replace('conversa-alerta-selo', 'conversa-alerta-cartao'))?.shadowRoot || raiz;
     return {
       quantidade: todos.length,
       estado: el.dataset.estado,
       porcentagem: el.dataset.porcentagem === undefined ? null : Number(el.dataset.porcentagem),
       faixa: el.dataset.faixa || null,
       textoSelo: raiz.querySelector('.selo')?.innerText || '',
-      textoCartao: raiz.querySelector('.cartao')?.innerText || '',
-      cartaoAberto: !!raiz.querySelector('.cartao:not([hidden])'),
+      textoCartao: raizCartao.querySelector('.cartao')?.innerText || '',
+      cartaoAberto: !!raizCartao.querySelector('.cartao:not([hidden])'),
       falou: el.dataset.falou === '1',
-      motivos: [...raiz.querySelectorAll('.motivos li')].map((li) => li.textContent),
-      orientacao: raiz.querySelector('.orientacao')?.textContent || '',
+      motivos: [...raizCartao.querySelectorAll('.motivos li')].map((li) => li.textContent),
+      orientacao: raizCartao.querySelector('.orientacao')?.textContent || '',
     };
   }, sel);
 }

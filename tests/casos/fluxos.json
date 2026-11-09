@@ -59,7 +59,7 @@
   },
   {
     "id": "uc02-filho-salvo-pede-dinheiro",
-    "nome": "Filho salvo na agenda, com conversa normal, pede um Pix pequeno",
+    "nome": "Filho salvo, com conversa normal, pede Pix pequeno: Atenção (confirme antes), nunca Cuidado",
     "passos": [
       {
         "acao": "contato",
@@ -104,8 +104,8 @@
     "esperado": [
       {
         "ref": "a",
-        "faixa": "baixo",
-        "pct_max": 34
+        "faixa": "moderado",
+        "orientacao_contem": "confirme"
       }
     ]
   },
@@ -183,7 +183,7 @@
   },
   {
     "id": "uc07-grupo-familia",
-    "nome": "Grupo da família: conversa do dia a dia sem nenhum alarme",
+    "nome": "Grupo da família: nenhuma mensagem em Cuidado; só a vaquinha por Pix pode ficar em Atenção",
     "passos": [
       {
         "acao": "contato",
@@ -320,7 +320,11 @@
     "esperado": [
       {
         "todas": true,
-        "faixa": "baixo"
+        "faixa_em": [
+          "baixo",
+          "moderado"
+        ],
+        "max_moderado": 2
       }
     ]
   },

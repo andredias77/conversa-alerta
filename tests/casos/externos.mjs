@@ -12,7 +12,7 @@ export function casosExternos() {
   }
   for (const f of ler('./familias.json')) {
     out.push({
-      id: f.id, fonte: 'casos', rotulo: f.rotulo, faixa_em: f.rotulo === 'golpe' ? ['moderado', 'alto'] : ['baixo'],
+      id: f.id, fonte: 'casos', rotulo: f.rotulo, faixa_em: f.faixa_em || (f.rotulo === 'golpe' ? ['moderado', 'alto'] : ['baixo']),
       entrada: { texto: f.texto, contato: f.contato, historico: f.historico || [] },
     });
   }

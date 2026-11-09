@@ -12,14 +12,22 @@ A mesma mensagem sempre recebe a mesma nota (motor 100% determinístico).
 <img src="docs/imagens/celular-08-falsa-central-cartao.png" width="200" alt="Falsa central pedindo código: cartão explicando o porquê">
 </p>
 
+Ao lado de cada mensagem recebida aparece um **selo pequeno**, discreto quando está tudo bem e mais visível só quando importa:
+
 | selo | quando aparece |
 |---|---|
-| 🟢 **Parece seguro** | menos de 35% |
-| 🟡 **Atenção** | de 35% a 69% |
-| 🔴 **Cuidado: pode ser golpe** | 70% ou mais |
+| 🟢 escudo verde com a % (só a % e o ícone, bem discreto) | menos de 35% — parece seguro |
+| 🟡 **Atenção** (chip amarelo) | de 35% a 69% |
+| 🔴 **Cuidado** (chip vermelho) | 70% ou mais |
 
-Tocando no selo, abre um cartão com **o porquê** (até 3 motivos em português simples), **o que fazer**
-("antes de qualquer Pix, ligue para o número antigo da pessoa") e o botão **"Ouvir em voz alta"**.
+Clicando no selo abre um **cartão flutuante** (não empurra a conversa) com **o porquê** (até 3 motivos em português simples),
+**o que fazer** ("antes de qualquer Pix, ligue para o número antigo da pessoa") e o botão **"Ouvir em voz alta"**.
+
+**Regra de cautela ("melhor errar para o lado do cuidado"):** qualquer pedido de dinheiro ou chave Pix — de qualquer pessoa,
+mesmo da família salva — fica no mínimo em **Atenção** ("confirme por telefone antes"). Pedido de dados do cartão, senha,
+código recebido por SMS, instalação de app ou entrega de cartão fica no mínimo em **Cuidado** — a conta de um conhecido pode ter sido clonada.
+
+**Vídeo de demonstração** (vertical, 1min50s): [`video/Conversa-Alerta-demo.mp4`](video/Conversa-Alerta-demo.mp4).
 
 ---
 
@@ -36,7 +44,11 @@ npm run simulador          # http://localhost:4173/simulator/index.html
 ```
 
 Depois, no Chrome: `chrome://extensions` → ligue **Modo do desenvolvedor** → **Carregar sem compactação** → escolha a pasta `extension/`.
-Abra o simulador (ou o WhatsApp Web) e as mensagens recebidas ganham o selo.
+Abra o simulador (ou o WhatsApp Web) e as mensagens recebidas ganham o selo — as que já estão na tela e as que chegarem.
+Atualizou o código? Clique em ↻ no cartão da extensão em `chrome://extensions` e recarregue a aba (F5).
+
+**Testado no WhatsApp Web real** (09/11/2026): o adaptador foi ajustado ao HTML atual do WhatsApp (ids opacos, sem `message-in/out`;
+a direção vem do remetente e do "rabinho" do balão). O simulador imita essa estrutura e os testes cobrem também o formato antigo.
 
 No simulador, use o **painel do apresentador** (à direita) para tocar conversas prontas, digitar ao vivo como se fosse o golpista
 e ver **por que** o motor deu aquela nota.
@@ -61,17 +73,17 @@ Detalhes: [`engine/README.md`](engine/README.md). Por que não usar um modelo de
 
 ## Resultados (honestos)
 
-Prova final **cega**: 200 mensagens escritas por um agente separado, sem acesso ao projeto, rodada **uma única vez**:
+Prova cega com 200 mensagens escritas por um agente separado, sem acesso ao projeto:
 
 | | |
 |---|---|
-| golpes pegos (amarelo ou vermelho) | **98%** (92% já em vermelho) |
-| alarme falso em mensagens legítimas | **9%** (5% em vermelho) |
-| alarme falso em contatos salvos | **2%** |
-| tempo por mensagem | **< 1 ms** |
+| golpes pegos (amarelo ou vermelho) | **96%** (90% já em vermelho) |
+| alerta **vermelho** em mensagem legítima | **6%** |
+| alerta amarelo ou vermelho em mensagem legítima | 19% — de propósito: pedidos legítimos de dinheiro (familiar, vaquinha, prestador) recebem "confirme antes" |
+| tempo por mensagem | **< 1 ms**, no computador da pessoa |
 
 Os dados são sintéticos: isso **não** comprova eficácia no mundo real — é o que a próxima etapa (oficinas com pessoas idosas) deve medir.
-Tudo em [`docs/RESULTADOS.md`](docs/RESULTADOS.md).
+Histórico completo (inclusive a primeira prova, antes da regra de cautela) em [`docs/RESULTADOS.md`](docs/RESULTADOS.md).
 
 ## Testes
 

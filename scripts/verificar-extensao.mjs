@@ -1,0 +1,22 @@
+// Carrega a extensão real num Chromium e mostra erros de console ao abrir o simulador.
+import { chromium } from '@playwright/test';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const srv = spawn(process.execPath, [path.join(raiz, 'tests/servidor.mjs'), '--porta', '4182'], { stdio: 'ignore' });
+await new Promise((r) => setTimeout(r, 500));
+const ext = path.join(raiz, 'extension');
+const ctx = await chromium.launchPersistentContext('', { channel: 'chromium', headless: true, args: [`--disable-extensions-except=${ext}`, `--load-extension=${ext}`] });
+const p = await ctx.newPage();
+const erros = [];
+p.on('console', (m) => { if (m.type() === 'error' || /Conversa Alerta/.test(m.text())) erros.push(m.text()); });
+p.on('pageerror', (e) => erros.push(String(e)));
+await p.goto('http://localhost:4182/simulator/index.html?teste=1');
+await p.waitForFunction(() => window.simulador?.pronto);
+await p.evaluate(() => window.simulador.tocarCenarioInstantaneo('falso-filho'));
+await p.waitForTimeout(1500);
+const ativo = await p.evaluate(() => document.documentElement.dataset.conversaAlerta || null);
+const selos = await p.evaluate(() => document.querySelectorAll('conversa-alerta-selo[data-estado="ok"]').length);
+console.log(JSON.stringify({ ativo, selos, erros }, null, 1));
+await ctx.close(); srv.kill();

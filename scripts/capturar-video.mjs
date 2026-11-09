@@ -63,9 +63,12 @@ await abrirCartao(id);
 await foto('03-filho-cartao');
 
 // 2) Filha salva
-await p.evaluate(() => window.simulador.tocarCenarioInstantaneo('filha-salva'));
+await p.evaluate(() => window.simulador.iniciarCenario('filha-salva'));
+await p.evaluate(() => window.simulador.passoCenario());
 id = await esperarUltimo(); dados.filha = await ler(id);
 await foto('04-filha');
+await p.evaluate(() => { window.simulador.passoCenario(); window.simulador.passoCenario(); });
+id = await esperarUltimo(); dados.filha_pix = await ler(id);
 await abrirCartao(id);
 await foto('05-filha-cartao');
 

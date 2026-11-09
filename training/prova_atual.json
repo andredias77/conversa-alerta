@@ -1,0 +1,25 @@
+{
+  "arquivo": "tests/cego/cego2.json",
+  "golpes_pegos": "96/100 = 96%",
+  "golpes_em_alto": "90/100 = 90%",
+  "alarme_legitimas": "19/100 = 19%",
+  "legitimas_em_alto": "6/100 = 6%",
+  "alarme_contato_salvo": "9/51 = 18%",
+  "erros_por_tipo": {
+    "parente_trocou_numero_sem_pedido": 3,
+    "corrente_alerta_golpe": 3,
+    "conta_clonada_contato_salvo": 3,
+    "alerta_banco_verificado": 2,
+    "familiar_salvo_pede_dinheiro": 2,
+    "prestador_pagamento_terceiro": 1,
+    "entregador_cobranca": 1,
+    "farmacia_bairro": 1,
+    "clonagem_codigo_verificacao": 1,
+    "prestador_servico_pagamento": 1,
+    "igreja_vaquinha": 1,
+    "grupo_vaquinha": 1,
+    "condominio_cobranca": 1,
+    "familiar_salvo_pagamento_terceiro": 1,
+    "codigo_entrega": 1
+  }
+}

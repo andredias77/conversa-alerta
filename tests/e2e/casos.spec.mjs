@@ -54,7 +54,7 @@ async function executar(pagina, contexto, passos) {
         await pagina.evaluate((id) => document.querySelector(`conversa-alerta-selo[data-msg-id="${id}"]`).shadowRoot.querySelector('button.selo').click(), refs[p.ref]);
         break;
       case 'ler_voz':
-        await pagina.evaluate((id) => document.querySelector(`conversa-alerta-selo[data-msg-id="${id}"]`).shadowRoot.querySelector('button.ler-voz').click(), refs[p.ref]);
+        await pagina.evaluate((id) => document.querySelector(`conversa-alerta-cartao[data-msg-id="${id}"]`).shadowRoot.querySelector('button.ler-voz').click(), refs[p.ref]);
         break;
       case 'cenario': {
         const ids = await pagina.evaluate((c) => window.simulador.tocarCenarioInstantaneo(c), p.id);
@@ -72,10 +72,14 @@ async function conferir(pagina, caso, esperado, { refs, tempos }) {
   for (const e of esperado) {
     if (e.todas) {
       const ids = await pagina.evaluate(() => window.simulador.idsRecebidasConversaAtual());
+      let moderados = 0;
       for (const id of ids) {
         const s = await lerSelo(pagina, id);
-        expect(s.faixa, `mensagem ${id} deveria ser ${e.faixa} (veio ${s.porcentagem}%)`).toBe(e.faixa);
+        if (e.faixa) expect(s.faixa, `mensagem ${id} deveria ser ${e.faixa} (veio ${s.porcentagem}%)`).toBe(e.faixa);
+        if (e.faixa_em) expect(e.faixa_em, `mensagem ${id} veio ${s.porcentagem}% ${s.faixa}`).toContain(s.faixa);
+        if (s.faixa === 'moderado') moderados++;
       }
+      if (e.max_moderado !== undefined) expect(moderados, 'mensagens em Atenção').toBeLessThanOrEqual(e.max_moderado);
       continue;
     }
     if (e.identico_entre_repeticoes) continue;
@@ -143,7 +147,7 @@ for (const modo of MODOS) {
         await pagina.evaluate((f) => window.simulador.novoContato({ conversa: f.id, ...f.contato, historico: f.historico }), f);
         const id = await pagina.evaluate((f) => window.simulador.receber(f.id, f.texto), f);
         const s = await lerSelo(pagina, id);
-        const ok = f.rotulo === 'golpe' ? ['moderado', 'alto'].includes(s.faixa) : s.faixa === 'baixo';
+        const ok = (f.faixa_em || (f.rotulo === 'golpe' ? ['moderado', 'alto'] : ['baixo'])).includes(s.faixa);
         if (!ok) falhas.push(`${f.id} (${f.rotulo}) → ${s.porcentagem}% ${s.faixa} ${JSON.stringify(s.motivos)}`);
       }
       expect(falhas, falhas.join('\n')).toEqual([]);

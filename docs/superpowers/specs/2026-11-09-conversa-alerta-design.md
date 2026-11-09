@@ -207,3 +207,10 @@ Layout exato do selo e do simulador, nomes de arquivos, lista final de regex, hi
 - **Ferramentas**: capturas com Playwright do simulador; composição com HyperFrames (skills `hyperframes*`), seguindo o padrão de `Documents/jorge-videos` (narração OpenAI TTS + legenda grande sincronizada, nada parado > 1 s).
 - **Orçamento de voz**: até **US$ 1,00** (OpenAI TTS, chave do `chat-agent/.env`), registrado em `video/custos.md`.
 - **Nada mentiroso**: números exibidos são os da avaliação real; o modo IA mostrado usa Jev real (dentro do orçamento da 8.2) ou é marcado como "simulado".
+
+## 13. Mudanças após o teste no WhatsApp real (09/11/2026)
+
+- Adaptador ajustado ao HTML atual do WhatsApp (ids opacos, direção por remetente e "rabinho", título por `span[dir=auto]`, grupo por remetentes).
+- Interface: selo compacto ao lado do balão; cartão flutuante.
+- **Política de cautela (decisão do usuário):** errar para o lado do cuidado. Substitui a regra da §9.1 de que "alarme em contato salvo vence".
+  Pedido de dinheiro de qualquer pessoa ≥ Atenção; dados de cartão/senha/código/app/cartão ≥ Cuidado; peso do contato salvo limitado.

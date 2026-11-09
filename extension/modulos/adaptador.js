@@ -99,7 +99,13 @@ export function contatoAtual(doc, elMensagem, nomeDono = undefined) {
   }
   const grupo = id.includes('@g.us') || remetentes.size > 1;
   const jid = (id.match(/_(\d+)@c\.us/) || [])[1];
-  const salvo = grupo || !ehNumero(titulo);
+  if (grupo) {
+    // Em grupo, o que importa é o AUTOR: fora da agenda, o WhatsApp mostra o número (ou "~ nome").
+    const autor = elMensagem ? remetenteDe(elMensagem) : null;
+    const autorSalvo = !!autor && !ehNumero(autor) && !autor.startsWith('~');
+    return { nome: autorSalvo ? autor : null, numero: autorSalvo ? null : autor, salvo: autorSalvo, verificado, grupo };
+  }
+  const salvo = !ehNumero(titulo);
   const numero = !salvo ? titulo : jid ? '+' + jid : null;
   return { nome: salvo ? titulo : null, numero, salvo, verificado, grupo };
 }

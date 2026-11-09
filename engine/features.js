@@ -23,6 +23,8 @@ export const INTERACOES = [
   ['nao_salvo', 'sem_pedido'], ['salvo', 'chave_pix'], ['salvo', 'venda_adiantada'], ['salvo', 'urgencia'], ['instituicao', 'retirar_cartao'], ['salvo', 'pede_codigo'],
   ['nao_salvo', 'pagar_na_entrega'], ['cobranca', 'chave_pix'], ['nao_salvo', 'chave_pix'],
   ['emocao', 'pede_dinheiro'], ['evita_voz', 'pede_dinheiro'], ['qualquer_parente', 'emocao'], ['nao_salvo', 'emocao'], ['instituicao', 'dados_pessoais'], ['nao_salvo', 'pede_pagamento'], ['instituicao', 'pede_pagamento'], ['nao_salvo', 'romance'],
+  ['salvo', 'valor_alto'], ['salvo', 'valor_muito_alto'], ['pede_dinheiro', 'valor_alto'],
+  ['premio', 'dados_pessoais'], ['premio', 'pede_senha'], ['salvo', 'pede_senha'],
 ];
 
 /** Lista ordenada e fixa dos nomes dos atributos estruturados (sem TF-IDF). */
@@ -50,8 +52,8 @@ export function extrairBase(entrada) {
   const sinais = detectarSinais(t);
 
   const ctx = {
-    nao_salvo: !contato.salvo && !contato.grupo,
-    salvo: !!contato.salvo || !!contato.grupo,
+    nao_salvo: !contato.salvo,
+    salvo: !!contato.salvo,
     estrangeiro: ehEstrangeiro(contato.numero),
     verificado: !!contato.verificado,
     grupo: !!contato.grupo,

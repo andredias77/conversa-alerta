@@ -1,15 +1,16 @@
 # `extension/` — a extensão do Chrome
 
-Manifest V3. Em cada mensagem **recebida** no WhatsApp Web aparece um selo:
+Manifest V3. Ao lado de cada mensagem **recebida** no WhatsApp Web aparece um selo pequeno:
 
 | selo | quando |
 |---|---|
-| 🟢 **Parece seguro** | menos de 35% |
+| 🟢 escudo verde + % (discreto) | menos de 35% |
 | 🟡 **Atenção** | 35% a 69% |
-| 🔴 **Cuidado: pode ser golpe** | 70% ou mais |
+| 🔴 **Cuidado** | 70% ou mais |
 
-Tocando no selo abre um cartão com **o porquê** (até 3 motivos), **o que fazer** e o botão **"Ouvir em voz alta"**.
-A cor nunca aparece sozinha: sempre há texto e ícone. Fonte Atkinson Hyperlegible (feita para baixa visão).
+Clicando no selo abre um cartão flutuante com **o porquê** (até 3 motivos), **o que fazer** e **"Ouvir em voz alta"**.
+O selo fica fora do fluxo da conversa (não empurra nada) e o cartão é uma janela própria, sempre dentro da tela.
+A cor nunca aparece sozinha: sempre há % e ícone. Fonte Atkinson Hyperlegible (feita para baixa visão).
 
 ## Instalar (modo desenvolvedor)
 
@@ -24,9 +25,9 @@ A cor nunca aparece sozinha: sempre há texto e ícone. Fonte Atkinson Hyperlegi
 |---|---|
 | `manifest.json` | permissões mínimas: só `storage`; roda em `web.whatsapp.com` e `localhost` |
 | `conteudo.js` | carrega os módulos |
-| `modulos/adaptador.js` | **o único arquivo que conhece o HTML do WhatsApp.** Se o WhatsApp mudar, ajuste só aqui |
+| `modulos/adaptador.js` | **o único arquivo que conhece o HTML do WhatsApp** (conferido no WhatsApp real em 09/11/2026). Se o WhatsApp mudar, ajuste só aqui |
 | `modulos/principal.js` | observa mensagens novas, chama o motor, coloca o selo (com cache por mensagem) |
-| `modulos/selo.js` | o selo e o cartão (Shadow DOM, para não brigar com o CSS da página) |
+| `modulos/selo.js` | o selo (ao lado do balão) e o cartão flutuante (Shadow DOM, para não brigar com o CSS da página) |
 | `opcoes.html/js` | ligar/desligar avisos e letra maior |
 | `engine/` | cópia do motor (gerada por `npm run copiar-engine`) |
 

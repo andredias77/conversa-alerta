@@ -92,5 +92,13 @@
  "x:salvo*pede_dinheiro": -0.5,
  "x:nao_salvo*pede_pagamento": 1.5,
  "x:instituicao*pede_pagamento": 1,
- "x:nao_salvo*romance": 1.5
+ "x:nao_salvo*romance": 1.5,
+ "s:valor_alto": 1.0,
+ "s:valor_muito_alto": 1.5,
+ "x:salvo*valor_alto": 1.5,
+ "x:salvo*valor_muito_alto": 1.5,
+ "x:pede_dinheiro*valor_alto": 1.0,
+ "x:premio*dados_pessoais": 2.0,
+ "x:premio*pede_senha": 2.5,
+ "x:salvo*pede_senha": 2.0
 }

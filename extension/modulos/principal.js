@@ -1,9 +1,9 @@
 // Laço principal: observa mensagens novas, analisa com o motor local e mostra o selo.
 import { analisarGratis } from '../engine/analisar.js';
 import { lerMensagem, SELETOR_MENSAGEM, direcaoDe } from './adaptador.js';
-import { criarSelo, preencherSelo } from './selo.js';
+import { criarSelo, preencherSelo, posicionarSelo } from './selo.js';
 
-const NO_SIMULADOR = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+const NO_SIMULADOR = typeof location !== 'undefined' && ['localhost', '127.0.0.1'].includes(location.hostname);
 const cache = new Map(); // id da mensagem -> resultado (a mesma mensagem nunca é recalculada)
 let modelo = null;
 let prefs = { ativo: true, letraGrande: false };
@@ -38,7 +38,9 @@ function processar(el) {
   const host = criarSelo(entrada.id);
   preencherSelo(host, r, { letraGrande: prefs.letraGrande, aoAbrir: () => anunciar(entrada.id, entrada, r) });
   el.classList.toggle('risco-alto', r.faixa === 'alto');
+  if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
   el.appendChild(host);
+  posicionarSelo(host, el);
   if (novo) anunciar(entrada.id, entrada, r);
 }
 
@@ -46,8 +48,17 @@ function varrer(raiz = document) {
   raiz.querySelectorAll(SELETOR_MENSAGEM).forEach(processar);
 }
 
+function reposicionarTodos() {
+  document.querySelectorAll('conversa-alerta-selo').forEach((h) => { if (h.parentElement) posicionarSelo(h, h.parentElement); });
+  // Cartões cujo selo saiu da tela (trocou de conversa, mensagem saiu do DOM) são removidos.
+  document.querySelectorAll('conversa-alerta-cartao').forEach((j) => {
+    const selo = document.querySelector(`conversa-alerta-selo[data-msg-id="${CSS.escape(j.dataset.msgId)}"]`);
+    if (!selo) j.remove();
+  });
+}
+
 function limparSelos() {
-  document.querySelectorAll('conversa-alerta-selo').forEach((s) => s.remove());
+  document.querySelectorAll('conversa-alerta-selo, conversa-alerta-cartao').forEach((s) => s.remove());
   document.querySelectorAll('.risco-alto').forEach((e) => e.classList.remove('risco-alto'));
 }
 
@@ -69,9 +80,14 @@ export async function iniciar() {
   const obs = new MutationObserver(() => {
     if (agendado) return;
     agendado = true;
-    queueMicrotask(() => { agendado = false; varrer(); });
+    queueMicrotask(() => { agendado = false; varrer(); reposicionarTodos(); });
   });
   obs.observe(document.body, { childList: true, subtree: true });
+  window.addEventListener('resize', () => requestAnimationFrame(reposicionarTodos));
+  // rolar a conversa fecha o cartão (ele é uma janela fixa)
+  document.addEventListener('scroll', () => document.querySelectorAll('conversa-alerta-selo[data-aberto="1"]').forEach((h) => h.fecharCartao?.()), true);
+  // clicar fora fecha o cartão aberto
+  document.addEventListener('click', () => document.querySelectorAll('conversa-alerta-selo[data-aberto="1"]').forEach((h) => h.fecharCartao?.()));
   varrer();
   document.documentElement.dataset.conversaAlerta = 'ativo';
 }

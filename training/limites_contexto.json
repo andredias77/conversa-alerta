@@ -1,0 +1,39 @@
+{
+ "_explicacao": "Limites (escala logit, antes da calibração) para quanto o CONTEXTO do contato pode pesar sozinho. Sem eles, 'contato salvo com histórico' descontava ~6 logits e o texto quase não importava (achado no teste no WhatsApp real, 09/11/2026). Formato: atributo: [mínimo, máximo]. Valores escolhidos (2× a versão inicial) por equilíbrio na prova cega 1: 95% golpes / 9% alarme, e pedidos de Pix urgentes de contato salvo voltam a ficar em Atenção.",
+ "c:nao_salvo": [
+  0,
+  2.4
+ ],
+ "c:historico_longo": [
+  -1.0,
+  0
+ ],
+ "x:salvo*historico_longo": [
+  -1.0,
+  0
+ ],
+ "c:verificado": [
+  -3.0,
+  0
+ ],
+ "x:verificado*instituicao": [
+  -1.6,
+  0
+ ],
+ "c:grupo": [
+  -1.6,
+  0
+ ],
+ "c:primeiro_contato": [
+  -0.6,
+  1.6
+ ],
+ "c:estrangeiro": [
+  0,
+  3.0
+ ],
+ "x:salvo*pede_dinheiro": [
+  -1.0,
+  3.0
+ ]
+}

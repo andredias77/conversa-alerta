@@ -59,3 +59,22 @@ test('entradas estranhas não quebram', () => {
   assert.equal(s('😀😀😀').size, 0);
   s('a'.repeat(20000));
 });
+
+test('valor pedido: lê reais em vários formatos (e não confunde código com dinheiro)', async () => {
+  const { valorMaximo } = await import('../../engine/sinais.js');
+  const v = (t) => valorMaximo(normalizar(t));
+  assert.equal(v('Me faça um pix de 30000 reais'), 30000);
+  assert.equal(v('faz um pix de R$ 1.800,00 pra mim'), 1800);
+  assert.equal(v('me empresta 3 mil'), 3000);
+  assert.equal(v('preciso de 1,8 mil'), 1800);
+  assert.equal(v('me manda 50 reais'), 50);
+  assert.equal(v('Seu código é 482913. Não compartilhe.'), 0);
+  assert.equal(v('liga no (11) 98765-4321'), 0);
+});
+
+test('pedidos com "me passa" e "sou seu filho"', () => {
+  tem('Ola sou seu filho, Marquinhos, me passa 200 reais pfv para eu comer lancher', 'pede_dinheiro');
+  tem('Ola sou seu filho, Marquinhos, me passa 200 reais pfv', 'parente');
+  tem('me arruma 150 no pix', 'pede_dinheiro');
+  naoTem('mãe passa no mercado pra mim? te faço o pix depois', 'pede_dinheiro');
+});

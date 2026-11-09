@@ -18,6 +18,35 @@ avaliadas **uma única vez**, com o motor final (o mesmo da extensão). Arquivo:
 3 dos 9 alarmes são "parente que trocou de número e não pediu nada": a pesquisa recomenda justamente um aviso
 **amarelo** ("confirme ligando para o número antigo") nesse caso, porque a mensagem é idêntica ao início do golpe.
 
+## Correção depois do teste no WhatsApp real (09/11/2026)
+
+No WhatsApp real, "Me faça um pix de 30000 reais" vindo de contato salvo apareceu como **1% — Parece seguro**.
+Causa: o motor não lia o **valor** pedido. Correções:
+
+1. o valor em reais virou sinal (`valor_alto` ≥ R$ 1.000, `valor_muito_alto` ≥ R$ 10.000), inclusive combinado com contato salvo;
+2. **regra de segurança** (pesquisa §3, "reduza, mas nunca zere"): pedido de código, senha, instalar app, entregar cartão,
+   troca de conta bancária ou dinheiro em valor alto fica **no mínimo em Atenção (40%)**, venha de quem vier.
+
+Agora: R$ 30.000 de contato salvo → 97% Cuidado; "mãe me empresta 50 até sexta?" → 9% Parece seguro.
+Reavaliação da prova 2 **depois** dessa mudança (já não é cega, pois foi usada antes): 96% dos golpes pegos, 9% de alarme falso.
+
+## Política de cautela (decisão do usuário, 09/11/2026: "é melhor errar para o cuidado")
+
+Depois do teste no WhatsApp real:
+- o peso do contexto "contato salvo" foi **limitado** no treino (`training/limites_contexto.json`): antes ele descontava ~6 logits e o texto quase não importava;
+- **qualquer pedido de dinheiro ou chave Pix** fica no mínimo em **Atenção (40%)**, de qualquer pessoa;
+- **dados do cartão, senha, código recebido, instalar app, entregar cartão** ficam no mínimo em **Cuidado (75%)**;
+- em grupo, conta se o **autor** está na agenda (membro fora da agenda = número desconhecido);
+- novos sinais: valor pedido em reais, "me passa 200 reais", "sou seu filho", "acaba de ganhar".
+
+Prova 2 com o motor atual (`training/prova_atual.json`; já não é cega, pois foi usada antes):
+
+| medida | resultado |
+|---|---|
+| golpes pegos (amarelo ou vermelho) | 96% (90% em vermelho) |
+| alerta vermelho em legítima | 6% |
+| alerta amarelo ou vermelho em legítima | 19% (de propósito: pedidos legítimos de dinheiro ficam em Atenção) |
+
 ## Todas as avaliações
 
 | conjunto | quem escreveu | golpes pegos | alarme falso | observação |

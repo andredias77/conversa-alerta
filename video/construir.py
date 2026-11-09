@@ -14,9 +14,9 @@ W, H, FPS = 1080, 1920, 30
 
 vo = json.loads((P / "assets/vo/palavras.json").read_text(encoding="utf8"))
 cap = json.loads((P / "assets/capturas/dados.json").read_text(encoding="utf8"))
-prova = json.loads((RAIZ / "training/prova_final.json").read_text(encoding="utf8"))
+prova = json.loads((RAIZ / "training/prova_atual.json").read_text(encoding="utf8"))
 pct_prova = lambda k: int(re.search(r"= (\d+)%", prova[k]).group(1))
-GOLPES, ALARME = pct_prova("golpes_pegos"), pct_prova("alarme_legitimas")
+GOLPES, ALARME = pct_prova("golpes_pegos"), pct_prova("legitimas_em_alto")
 
 # ---------------- tempos ----------------
 ORDEM = [f"s{i:02d}" for i in range(1, 12)]
@@ -206,10 +206,11 @@ cenas["s05"] = cena_fone("s05", [("03-filho-cartao", 0)], [
 ])
 
 # s06 — contexto: a filha de verdade
-cenas["s06"] = cena_fone("s06", [("04-filha", 0), ("05-filha-cartao", quando("s06", "parece") - 0.3)], [
+cenas["s06"] = cena_fone("s06", [("04-filha", 0), ("05-filha-cartao", quando("s06", "Se ela") - 0.3)], [
     (quando("s06", "A filha") - 0.2, 1.0, C["04-filha"]["bolha"], 1.3),
-    (quando("s06", "pedindo") - 0.1, 0.8, C["04-filha"]["selo"], 1.6),
-    (quando("s06", "parece") - 0.4, 0.8, C["05-filha-cartao"]["selo"], 1.35),
+    (quando("s06", "parece") - 0.3, 0.8, C["04-filha"]["selo"], 1.6),
+    (quando("s06", "Se ela") - 0.5, 0.5, None, 1),
+    (quando("s06", "amarelo") - 0.3, 0.9, C["05-filha-cartao"]["selo"], 1.35),
 ])
 
 # s07 — códigos: banco (verde) × falsa central (vermelho)
@@ -291,7 +292,7 @@ cenas["s10"] = cena("s10", """
     <div id="s10-sub">mais 10 casos de uso testados no navegador, de ponta a ponta</div>
     <div id="s10-200" class="s10-n" style="top:560px;color:#1d2b4f"><b>200</b><span>mensagens que o motor nunca viu</span></div>
     <div id="s10-a" class="s10-n"><b>0%</b><span>dos golpes foram pegos</span></div>
-    <div id="s10-b" class="s10-n"><b>0%</b><span>de alarmes falsos</span></div>""", f"""
+    <div id="s10-b" class="s10-n"><b>0%</b><span>de alertas vermelhos em mensagens legítimas</span></div>""", f"""
     const a = {{ v: 0 }}, b = {{ v: 0 }};
     tl.fromTo("#s10-sub", {{ opacity: 0, y: 20 }}, {{ opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }}, {quando("s10", "casos"):.2f});
     tl.fromTo("#s10-tit", {{ opacity: 0, y: 20 }}, {{ opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }}, {quando("s10", "prova") - 0.2:.2f});
@@ -299,8 +300,8 @@ cenas["s10"] = cena("s10", """
     tl.to("#s10-200", {{ opacity: 0, duration: 0.25 }}, {quando("s10", "O motor") - 0.3:.2f});
     tl.fromTo("#s10-a", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, {quando("s10", "O motor"):.2f});
     tl.fromTo(a, {{ v: 0 }}, {{ v: {GOLPES}, duration: 1.0, ease: "power2.out", onUpdate: () => {{ document.querySelector("#s10-a b").textContent = Math.round(a.v) + "%"; }} }}, {quando("s10", "noventa"):.2f});
-    tl.fromTo("#s10-b", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, {quando("s10", "com nove") - 0.1:.2f});
-    tl.fromTo(b, {{ v: 0 }}, {{ v: {ALARME}, duration: 0.6, ease: "power2.out", onUpdate: () => {{ document.querySelector("#s10-b b").textContent = Math.round(b.v) + "%"; }} }}, {quando("s10", "nove"):.2f});""", dur["s10"])
+    tl.fromTo("#s10-b", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, {quando("s10", "Em mensagens") - 0.1:.2f});
+    tl.fromTo(b, {{ v: 0 }}, {{ v: {ALARME}, duration: 0.6, ease: "power2.out", onUpdate: () => {{ document.querySelector("#s10-b b").textContent = Math.round(b.v) + "%"; }} }}, {quando("s10", "seis"):.2f});""", dur["s10"])
 
 # s11 — fim
 cenas["s11"] = cena("s11", """

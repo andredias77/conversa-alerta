@@ -83,7 +83,7 @@ button { cursor: pointer; }
 .bolha .autor { display: block; font-weight: 700; font-size: 15px; color: var(--tinta-2); margin-bottom: 2px; }
 .bolha .hora { display: block; text-align: right; font-size: 13px; color: var(--suave); margin-top: 2px; }
 .selectable-text { white-space: pre-wrap; overflow-wrap: anywhere; }
-.message-in.risco-alto .bolha, .msg-entrada.risco-alto .bolha { box-shadow: 0 0 0 2px #b3261e; }
+
 
 .digitando { align-self: flex-start; margin: 0 6% 10px; background: var(--papel); border-radius: var(--raio); padding: 10px 14px; display: flex; gap: 5px; }
 .digitando[hidden] { display: none; }
