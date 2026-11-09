@@ -22,7 +22,22 @@ await p.goto('http://localhost:4181/simulator/index.html?teste=1&sem-painel=1');
 await p.waitForFunction(() => window.simulador?.pronto);
 await p.waitForTimeout(300);
 
-const foto = async (nome) => { await p.waitForTimeout(200); await p.screenshot({ path: path.join(saida, nome + '.png') }); };
+const caixas = {};
+const foto = async (nome) => {
+  await p.waitForTimeout(200);
+  await p.screenshot({ path: path.join(saida, nome + '.png') });
+  // posições (em px da imagem 1080x1920) do último selo, do cartão e de partes do cartão
+  caixas[nome] = await p.evaluate(() => {
+    const r = (el) => { if (!el) return null; const b = el.getBoundingClientRect(); return b.width ? { x: Math.round(b.x * 2), y: Math.round(b.y * 2), w: Math.round(b.width * 2), h: Math.round(b.height * 2) } : null; };
+    const selos = [...document.querySelectorAll('conversa-alerta-selo')];
+    const s = selos[selos.length - 1];
+    const raiz = s?.shadowRoot;
+    const bolhas = [...document.querySelectorAll('.message-in .bolha')];
+    return { selo: r(raiz?.querySelector('.selo')), cartao: r(raiz?.querySelector('.cartao:not([hidden])')),
+      motivos: r(raiz?.querySelector('.cartao:not([hidden]) .motivos')), orientacao: r(raiz?.querySelector('.cartao:not([hidden]) .orientacao')),
+      ouvir: r(raiz?.querySelector('.cartao:not([hidden]) .ler-voz')), bolha: r(bolhas[bolhas.length - 1]) };
+  });
+};
 const esperarUltimo = async () => {
   const id = await p.evaluate(() => window.simulador.ultimaMensagemId());
   await p.waitForSelector(`conversa-alerta-selo[data-msg-id="${id}"][data-estado="ok"]`);
@@ -71,7 +86,7 @@ await abrirCartao(id);
 await foto('09-letra-grande');
 await sw.evaluate(() => chrome.storage.local.set({ letraGrande: false }));
 
-fs.writeFileSync(path.join(saida, 'dados.json'), JSON.stringify(dados, null, 2));
+fs.writeFileSync(path.join(saida, 'dados.json'), JSON.stringify({ ...dados, caixas }, null, 2));
 await ctx.close();
 srv.kill();
 console.log(JSON.stringify(dados));

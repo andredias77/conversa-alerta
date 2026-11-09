@@ -1,0 +1,40 @@
+<template>
+  <style>
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('assets/fonts/atkinson-400.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('assets/fonts/atkinson-700.woff2') format('woff2'); font-weight: 700; }
+
+#root { position: absolute; inset: 0; font-family: 'Atkinson Hyperlegible', sans-serif; color: #1d2b4f; overflow: hidden; }
+.selo { display: inline-flex; align-items: center; gap: 16px; padding: 14px 30px 14px 18px; border-radius: 999px; color: #fff; font-size: 46px; box-shadow: 0 6px 18px rgba(23,32,47,.22); }
+.selo svg { width: 52px; height: 52px; }
+.selo b { font-size: 54px; font-variant-numeric: tabular-nums; }
+.selo span { font-weight: 700; }
+
+#s10-tit { position: absolute; left: 90px; right: 90px; top: 180px; font-size: 54px; font-weight: 700; line-height: 1.25; text-align: center; }
+#s10-sub { position: absolute; left: 90px; right: 90px; top: 340px; font-size: 38px; color: #566179; text-align: center; }
+.s10-n { position: absolute; left: 0; right: 0; text-align: center; }
+.s10-n b { display: block; font-size: 260px; line-height: 1; font-variant-numeric: tabular-nums; }
+.s10-n span { font-size: 54px; font-weight: 700; }
+#s10-a { top: 470px; color: #1b7a47; } #s10-b { top: 860px; color: #a35f00; }
+</style>
+  <div id="root" data-composition-id="s10" data-width="1080" data-height="1920">
+    <div id="s10-tit">Prova cega: 200 mensagens escritas à parte</div>
+    <div id="s10-sub">mais 10 casos de uso testados no navegador, de ponta a ponta</div>
+    <div id="s10-200" class="s10-n" style="top:560px;color:#1d2b4f"><b>200</b><span>mensagens que o motor nunca viu</span></div>
+    <div id="s10-a" class="s10-n"><b>0%</b><span>dos golpes foram pegos</span></div>
+    <div id="s10-b" class="s10-n"><b>0%</b><span>de alarmes falsos</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    const a = { v: 0 }, b = { v: 0 };
+    tl.fromTo("#s10-sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 1.29);
+    tl.fromTo("#s10-tit", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 5.27);
+    tl.fromTo("#s10-200", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 6.55);
+    tl.to("#s10-200", { opacity: 0, duration: 0.25 }, 7.88);
+    tl.fromTo("#s10-a", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 8.18);
+    tl.fromTo(a, { v: 0 }, { v: 98, duration: 1.0, ease: "power2.out", onUpdate: () => { document.querySelector("#s10-a b").textContent = Math.round(a.v) + "%"; } }, 9.61);
+    tl.fromTo("#s10-b", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 12.71);
+    tl.fromTo(b, { v: 0 }, { v: 9, duration: 0.6, ease: "power2.out", onUpdate: () => { document.querySelector("#s10-b b").textContent = Math.round(b.v) + "%"; } }, 13.17);
+    window.__timelines["s10"] = tl;
+  </script>
+</template>

@@ -1,0 +1,37 @@
+<template>
+  <style>
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('assets/fonts/atkinson-400.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('assets/fonts/atkinson-700.woff2') format('woff2'); font-weight: 700; }
+
+#root { position: absolute; inset: 0; font-family: 'Atkinson Hyperlegible', sans-serif; color: #1d2b4f; overflow: hidden; }
+.selo { display: inline-flex; align-items: center; gap: 16px; padding: 14px 30px 14px 18px; border-radius: 999px; color: #fff; font-size: 46px; box-shadow: 0 6px 18px rgba(23,32,47,.22); }
+.selo svg { width: 52px; height: 52px; }
+.selo b { font-size: 54px; font-variant-numeric: tabular-nums; }
+.selo span { font-weight: 700; }
+
+#s03-marca { position: absolute; left: 0; right: 0; top: 330px; text-align: center; }
+#s03-marca svg { width: 150px; height: 150px; }
+#s03-nome { position: absolute; left: 0; right: 0; top: 510px; text-align: center; font-size: 124px; font-weight: 700; letter-spacing: -2px; }
+#s03-sub { position: absolute; left: 120px; right: 120px; top: 680px; text-align: center; font-size: 50px; line-height: 1.3; color: #3b4459; }
+.s03-l { position: absolute; left: 0; right: 0; text-align: center; }
+</style>
+  <div id="root" data-composition-id="s03" data-width="1080" data-height="1920">
+    <div id="s03-marca"><svg viewBox="0 0 24 24"><path fill="#1d2b4f" d="M12 1.5 3.5 4.8v6.4c0 5.4 3.6 10 8.5 11.3 4.9-1.3 8.5-5.9 8.5-11.3V4.8L12 1.5Z"/><path d="m7.8 12 3 3 5.4-6" fill="none" stroke="#6edc96" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div id="s03-nome">Conversa Alerta</div>
+    <div id="s03-sub">uma extensão para o WhatsApp Web</div>
+    <div class="s03-l" style="top:880px"><div id="s03-a" class="selo" style="background:#1b7a47"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/><path d="m8 12 3 3 5-6" fill="none" stroke="#1b7a47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>4%</b><span>Parece seguro</span></div></div>
+    <div class="s03-l" style="top:1010px"><div id="s03-b" class="selo" style="background:#a35f00"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 3 2 21h20L12 3Z"/><path d="M12 10v5" stroke="#a35f00" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="18" r="1.5" fill="#a35f00"/></svg><b>52%</b><span>Atenção</span></div></div>
+    <div class="s03-l" style="top:1140px"><div id="s03-c" class="selo" style="background:#b3261e"><svg viewBox="0 0 24 24"><path fill="#fff" d="M8 2h8l6 6v8l-6 6H8l-6-6V8l6-6Z"/><path d="M12 7v6" stroke="#b3261e" stroke-width="2.8" stroke-linecap="round"/><circle cx="12" cy="16.5" r="1.6" fill="#b3261e"/></svg><b>99%</b><span>Cuidado: pode ser golpe</span></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s03-marca", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.55, ease: "back.out(1.6)" }, 0.1);
+    tl.fromTo("#s03-nome", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.53);
+    tl.fromTo("#s03-sub", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 2.01);
+    tl.fromTo("#s03-a", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, 4.60);
+    tl.fromTo("#s03-b", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, 5.33);
+    tl.fromTo("#s03-c", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, 6.25);
+    window.__timelines["s03"] = tl;
+  </script>
+</template>

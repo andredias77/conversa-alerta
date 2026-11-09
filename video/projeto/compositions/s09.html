@@ -1,0 +1,58 @@
+<template>
+  <style>
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('assets/fonts/atkinson-400.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('assets/fonts/atkinson-700.woff2') format('woff2'); font-weight: 700; }
+
+#root { position: absolute; inset: 0; font-family: 'Atkinson Hyperlegible', sans-serif; color: #1d2b4f; overflow: hidden; }
+.selo { display: inline-flex; align-items: center; gap: 16px; padding: 14px 30px 14px 18px; border-radius: 999px; color: #fff; font-size: 46px; box-shadow: 0 6px 18px rgba(23,32,47,.22); }
+.selo svg { width: 52px; height: 52px; }
+.selo b { font-size: 54px; font-variant-numeric: tabular-nums; }
+.selo span { font-weight: 700; }
+
+#s09-msg { position: absolute; left: 90px; right: 90px; top: 160px; }
+#s09-msg .b { background: #fff; border-radius: 10px 34px 34px 34px; padding: 26px 32px; font-size: 44px; line-height: 1.35; box-shadow: 0 4px 14px rgba(23,32,47,.12); }
+#s09-msg small { display: block; margin-top: 12px; font-size: 30px; color: #566179; }
+#s09-sem { position: absolute; right: 90px; top: 112px; font-size: 32px; font-weight: 700; color: #fff; background: #1d2b4f; padding: 8px 20px; border-radius: 12px; }
+.linha { position: absolute; left: 90px; right: 90px; }
+.linha h3, #s09-soma h3 { margin: 0 0 12px; font-size: 36px; color: #566179; font-weight: 700; }
+.linha span { display: inline-block; margin: 0 12px 12px 0; padding: 12px 24px; border-radius: 14px; background: #fde7e5; color: #8c1d17; font-size: 40px; font-weight: 700; border: 3px solid #e7a29c; }
+#s09-l1 { top: 470px; } #s09-l2 { top: 625px; } #s09-l3 { top: 780px; }
+#s09-soma { position: absolute; left: 90px; right: 90px; top: 940px; }
+#s09-soma .barra { height: 26px; border-radius: 13px; background: #c9d1df; overflow: hidden; }
+#s09-soma i { display: block; height: 100%; background: #b3261e; transform-origin: 0 50%; }
+#s09-res { position: absolute; left: 0; right: 0; top: 1035px; text-align: center; }
+#s09-pc { position: absolute; left: 90px; right: 90px; top: 1165px; }
+
+#s09-pc p { margin: 0 0 2px; font-size: 38px; font-weight: 700; text-align: center; }
+</style>
+  <div id="root" data-composition-id="s09" data-width="1080" data-height="1920">
+    <div id="s09-msg"><div class="b">Tô precisando pagar um boleto hoje. Consegue me fazer um pix de 900?</div><small>+55 11 97412-3388, número desconhecido</small></div>
+    <div id="s09-sem">sem IA generativa</div>
+    <div id="s09-l1" class="linha"><h3>Sinais da pesquisa</h3><span>pede Pix</span><span>fala de valor</span></div>
+    <div id="s09-l2" class="linha"><h3>Contexto do contato</h3><span>não está na agenda</span></div>
+    <div id="s09-l3" class="linha"><h3>A conversa</h3><span>antes disse que trocou de número</span></div>
+    <div id="s09-soma"><h3>Regressão logística</h3><div class="barra"><i></i></div></div>
+    <div id="s09-res"><div id="s09-selo" class="selo" style="background:#b3261e"><svg viewBox="0 0 24 24"><path fill="#fff" d="M8 2h8l6 6v8l-6 6H8l-6-6V8l6-6Z"/><path d="M12 7v6" stroke="#b3261e" stroke-width="2.8" stroke-linecap="round"/><circle cx="12" cy="16.5" r="1.6" fill="#b3261e"/></svg><b>99%</b><span>Cuidado: pode ser golpe</span></div></div>
+    <div id="s09-pc"><p>roda no computador da pessoa</p><p>menos de 1 milissegundo</p><p>nada sai dali</p></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s09-msg", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.1);
+    tl.fromTo("#s09-sem", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, 1.70);
+    tl.fromTo("#s09-l1", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 4.48);
+    tl.fromTo("#s09-l1 span", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, stagger: 0.25, ease: "back.out(1.8)" }, 4.78);
+    tl.fromTo("#s09-l2", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 7.33);
+    tl.fromTo("#s09-l2 span", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, stagger: 0.25, ease: "back.out(1.8)" }, 7.63);
+    tl.fromTo("#s09-l3", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 8.58);
+    tl.fromTo("#s09-l3 span", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, stagger: 0.25, ease: "back.out(1.8)" }, 8.88);
+    tl.fromTo("#s09-soma", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 10.53);
+    tl.fromTo("#s09-soma i", { scaleX: 0 }, { scaleX: 1, duration: 1.4, ease: "power2.inOut" }, 10.73);
+    tl.fromTo("#s09-selo", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 13.09);
+    tl.fromTo("#s09-pc p", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", stagger: 0 }, 14.87);
+    tl.fromTo("#s09-pc p:nth-child(2)", { color: "#1d2b4f" }, { color: "#1b7a47", duration: 0.3 }, 17.44);
+    tl.fromTo("#s09-pc p:nth-child(3)", { color: "#1d2b4f" }, { color: "#1b7a47", duration: 0.3 }, 18.84);
+
+    window.__timelines["s09"] = tl;
+  </script>
+</template>

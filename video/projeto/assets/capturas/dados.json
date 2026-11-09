@@ -1,0 +1,266 @@
+{
+  "filho_1": {
+    "pct": 52,
+    "faixa": "moderado"
+  },
+  "filho_pix": {
+    "pct": 99,
+    "faixa": "alto"
+  },
+  "filha": {
+    "pct": 4,
+    "faixa": "baixo"
+  },
+  "banco": {
+    "pct": 1,
+    "faixa": "baixo"
+  },
+  "central": {
+    "pct": 99,
+    "faixa": "alto"
+  },
+  "caixas": {
+    "01-filho-numero-novo": {
+      "selo": {
+        "x": 24,
+        "y": 431,
+        "w": 453,
+        "h": 70
+      },
+      "cartao": null,
+      "motivos": null,
+      "orientacao": null,
+      "ouvir": null,
+      "bolha": {
+        "x": 24,
+        "y": 250,
+        "w": 908,
+        "h": 169
+      }
+    },
+    "02-filho-pix": {
+      "selo": {
+        "x": 24,
+        "y": 1218,
+        "w": 701,
+        "h": 70
+      },
+      "cartao": null,
+      "motivos": null,
+      "orientacao": null,
+      "ouvir": null,
+      "bolha": {
+        "x": 24,
+        "y": 987,
+        "w": 908,
+        "h": 220
+      }
+    },
+    "03-filho-cartao": {
+      "selo": {
+        "x": 24,
+        "y": 794,
+        "w": 701,
+        "h": 70
+      },
+      "cartao": {
+        "x": 24,
+        "y": 880,
+        "w": 908,
+        "h": 857
+      },
+      "motivos": {
+        "x": 64,
+        "y": 1143,
+        "w": 828,
+        "h": 169
+      },
+      "orientacao": {
+        "x": 64,
+        "y": 1336,
+        "w": 828,
+        "h": 144
+      },
+      "ouvir": {
+        "x": 64,
+        "y": 1504,
+        "w": 407,
+        "h": 89
+      },
+      "bolha": {
+        "x": 24,
+        "y": 563,
+        "w": 908,
+        "h": 220
+      }
+    },
+    "04-filha": {
+      "selo": {
+        "x": 24,
+        "y": 1772,
+        "w": 522,
+        "h": 70
+      },
+      "cartao": null,
+      "motivos": null,
+      "orientacao": null,
+      "ouvir": null,
+      "bolha": {
+        "x": 24,
+        "y": 1591,
+        "w": 908,
+        "h": 169
+      }
+    },
+    "05-filha-cartao": {
+      "selo": {
+        "x": 24,
+        "y": 800,
+        "w": 522,
+        "h": 70
+      },
+      "cartao": {
+        "x": 24,
+        "y": 885,
+        "w": 908,
+        "h": 851
+      },
+      "motivos": {
+        "x": 64,
+        "y": 1149,
+        "w": 828,
+        "h": 110
+      },
+      "orientacao": {
+        "x": 64,
+        "y": 1283,
+        "w": 828,
+        "h": 197
+      },
+      "ouvir": {
+        "x": 64,
+        "y": 1504,
+        "w": 407,
+        "h": 89
+      },
+      "bolha": {
+        "x": 24,
+        "y": 619,
+        "w": 908,
+        "h": 169
+      }
+    },
+    "06-banco-codigo": {
+      "selo": {
+        "x": 24,
+        "y": 400,
+        "w": 522,
+        "h": 70
+      },
+      "cartao": null,
+      "motivos": null,
+      "orientacao": null,
+      "ouvir": null,
+      "bolha": {
+        "x": 24,
+        "y": 168,
+        "w": 908,
+        "h": 220
+      }
+    },
+    "07-falsa-central": {
+      "selo": {
+        "x": 24,
+        "y": 1026,
+        "w": 701,
+        "h": 70
+      },
+      "cartao": null,
+      "motivos": null,
+      "orientacao": null,
+      "ouvir": null,
+      "bolha": {
+        "x": 24,
+        "y": 744,
+        "w": 908,
+        "h": 270
+      }
+    },
+    "08-falsa-central-cartao": {
+      "selo": {
+        "x": 24,
+        "y": 690,
+        "w": 701,
+        "h": 70
+      },
+      "cartao": {
+        "x": 24,
+        "y": 776,
+        "w": 908,
+        "h": 961
+      },
+      "motivos": {
+        "x": 64,
+        "y": 1039,
+        "w": 828,
+        "h": 221
+      },
+      "orientacao": {
+        "x": 64,
+        "y": 1284,
+        "w": 828,
+        "h": 197
+      },
+      "ouvir": {
+        "x": 64,
+        "y": 1504,
+        "w": 407,
+        "h": 89
+      },
+      "bolha": {
+        "x": 24,
+        "y": 408,
+        "w": 908,
+        "h": 270
+      }
+    },
+    "09-letra-grande": {
+      "selo": {
+        "x": 24,
+        "y": 550,
+        "w": 788,
+        "h": 79
+      },
+      "cartao": {
+        "x": 24,
+        "y": 645,
+        "w": 908,
+        "h": 1091
+      },
+      "motivos": {
+        "x": 64,
+        "y": 917,
+        "w": 828,
+        "h": 316
+      },
+      "orientacao": {
+        "x": 64,
+        "y": 1257,
+        "w": 828,
+        "h": 223
+      },
+      "ouvir": {
+        "x": 64,
+        "y": 1504,
+        "w": 407,
+        "h": 89
+      },
+      "bolha": {
+        "x": 24,
+        "y": 268,
+        "w": 908,
+        "h": 270
+      }
+    }
+  }
+}

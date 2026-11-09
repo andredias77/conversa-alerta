@@ -1,0 +1,13 @@
+[
+ {"id": "s01", "txt": "Toda semana, alguém recebe uma mensagem assim."},
+ {"id": "s02", "txt": "Entre as pessoas com mais de sessenta anos, quarenta e dois por cento já sofreram golpe ou tentativa."},
+ {"id": "s03", "txt": "O Conversa Alerta é uma extensão para o WhatsApp Web que mostra, em cada mensagem, a chance de ser golpe."},
+ {"id": "s04", "txt": "Quando um número desconhecido diz que trocou de número, o aviso fica amarelo. Quando, logo depois, pede um Pix, fica vermelho."},
+ {"id": "s05", "txt": "Um toque mostra o porquê. E o que fazer: ligar para o número antigo, antes de qualquer Pix."},
+ {"id": "s06", "txt": "Mas o contexto importa. A filha de verdade, salva na agenda e com conversa antiga, pedindo um Pix: parece seguro."},
+ {"id": "s07", "txt": "Com códigos é igual. Não compartilhe, é o banco avisando. Me passa o código, é golpe."},
+ {"id": "s08", "txt": "Letra grande, cor sempre com texto, e o aviso pode ser ouvido em voz alta."},
+ {"id": "s09", "txt": "Por dentro, não há inteligência artificial generativa. São sinais tirados da pesquisa sobre golpes, o contexto do contato e da conversa, e uma regressão logística que transforma tudo em probabilidade. Roda no computador da pessoa, em menos de um milissegundo, e nada sai dali."},
+ {"id": "s10", "txt": "Testamos com casos de uso automáticos, de ponta a ponta, e com uma prova cega de duzentas mensagens escritas à parte. O motor pegou noventa e oito por cento dos golpes, com nove por cento de alarmes falsos."},
+ {"id": "s11", "txt": "O aviso pode errar. Na dúvida, ligue para quem você conhece."}
+]

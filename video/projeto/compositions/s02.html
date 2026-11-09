@@ -1,0 +1,31 @@
+<template>
+  <style>
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('assets/fonts/atkinson-400.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('assets/fonts/atkinson-700.woff2') format('woff2'); font-weight: 700; }
+
+#root { position: absolute; inset: 0; font-family: 'Atkinson Hyperlegible', sans-serif; color: #1d2b4f; overflow: hidden; }
+.selo { display: inline-flex; align-items: center; gap: 16px; padding: 14px 30px 14px 18px; border-radius: 999px; color: #fff; font-size: 46px; box-shadow: 0 6px 18px rgba(23,32,47,.22); }
+.selo svg { width: 52px; height: 52px; }
+.selo b { font-size: 54px; font-variant-numeric: tabular-nums; }
+.selo span { font-weight: 700; }
+
+#s02-num { position: absolute; left: 0; right: 0; top: 640px; text-align: center; font-size: 380px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+#s02-txt { position: absolute; left: 110px; right: 110px; top: 300px; text-align: center; font-size: 64px; line-height: 1.25; font-weight: 700; }
+#s02-fonte { position: absolute; left: 0; right: 0; top: 1060px; text-align: center; font-size: 34px; color: #566179; }
+</style>
+  <div id="root" data-composition-id="s02" data-width="1080" data-height="1920">
+    <div id="s02-num">0%</div>
+    <div id="s02-txt">das pessoas com 60 anos ou mais já sofreram golpe ou tentativa</div>
+    <div id="s02-fonte">Radar Febraban, março de 2025</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    const n = { v: 0 };
+    tl.fromTo("#s02-num", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 2.20);
+    tl.fromTo(n, { v: 0 }, { v: 42, duration: 1.1, ease: "power2.out", onUpdate: () => { document.querySelector("#s02-num").textContent = Math.round(n.v) + "%"; } }, 2.35);
+    tl.fromTo("#s02-txt", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.2);
+    tl.fromTo("#s02-fonte", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.55);
+    window.__timelines["s02"] = tl;
+  </script>
+</template>

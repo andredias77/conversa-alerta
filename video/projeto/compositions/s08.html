@@ -1,0 +1,30 @@
+<template>
+  <style>
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('assets/fonts/atkinson-400.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('assets/fonts/atkinson-700.woff2') format('woff2'); font-weight: 700; }
+
+#root { position: absolute; inset: 0; font-family: 'Atkinson Hyperlegible', sans-serif; color: #1d2b4f; overflow: hidden; }
+.selo { display: inline-flex; align-items: center; gap: 16px; padding: 14px 30px 14px 18px; border-radius: 999px; color: #fff; font-size: 46px; box-shadow: 0 6px 18px rgba(23,32,47,.22); }
+.selo svg { width: 52px; height: 52px; }
+.selo b { font-size: 54px; font-variant-numeric: tabular-nums; }
+.selo span { font-weight: 700; }
+
+#s08-cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#s08-fone { position: absolute; left: 202px; top: 110px; width: 676px; height: 1174px;
+  background: #141c33; border-radius: 76px; padding: 18px; box-shadow: 0 30px 60px rgba(23,32,47,.28), 0 0 0 3px #2b3658; }
+#s08-fone .tela { position: relative; width: 640px; height: 1138px; border-radius: 58px; overflow: hidden; background: #e9edf4; }
+#s08-fone img { position: absolute; left: 0; top: 0; width: 640px; height: 1138px; }
+</style>
+  <div id="root" data-composition-id="s08" data-width="1080" data-height="1920">
+    <div id="s08-cam" data-layout-allow-overflow><div id="s08-fone"><div class="tela">
+      <img id="s08-i0" src="assets/capturas/09-letra-grande.png" alt="" style="opacity:1">
+    </div></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#s08-cam", { transformOrigin: "0 0", x: 0, y: 0, scale: 1 }, 0);
+    tl.to("#s08-cam", { x: -108.0, y: -218.0, scale: 1.2, duration: 0.9, ease: "power2.inOut" }, 0.10);
+    tl.to("#s08-cam", { x: -324.0, y: -725.2, scale: 1.6, duration: 0.8, ease: "power2.inOut" }, 4.30);
+    window.__timelines["s08"] = tl;
+  </script>
+</template>
