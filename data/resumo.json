@@ -1,0 +1,167 @@
+{
+  "total": 2843,
+  "golpe": 1540,
+  "legitima": 1303,
+  "familias": {
+    "golpe/falso_parente": {
+      "treino": 58,
+      "val": 19,
+      "teste": 14
+    },
+    "golpe/conta_clonada_amigo": {
+      "treino": 57,
+      "val": 12,
+      "teste": 23
+    },
+    "golpe/falsa_central_banco": {
+      "treino": 67,
+      "val": 11,
+      "teste": 13
+    },
+    "golpe/encomenda_taxa": {
+      "treino": 43,
+      "val": 17,
+      "teste": 30
+    },
+    "golpe/clonagem_codigo": {
+      "treino": 62,
+      "val": 7,
+      "teste": 23
+    },
+    "golpe/inss_beneficio": {
+      "treino": 55,
+      "val": 14,
+      "teste": 23
+    },
+    "golpe/premio_sorteio": {
+      "treino": 55,
+      "val": 14,
+      "teste": 23
+    },
+    "golpe/emprego_tarefas": {
+      "treino": 50,
+      "val": 10,
+      "teste": 30
+    },
+    "golpe/pix_engano": {
+      "treino": 73,
+      "val": 17,
+      "teste": 0
+    },
+    "golpe/cobranca_falsa": {
+      "treino": 48,
+      "val": 12,
+      "teste": 30
+    },
+    "golpe/detran_multa": {
+      "treino": 73,
+      "val": 17,
+      "teste": 0
+    },
+    "golpe/receita_cpf": {
+      "treino": 73,
+      "val": 17,
+      "teste": 0
+    },
+    "golpe/romance": {
+      "treino": 77,
+      "val": 13,
+      "teste": 0
+    },
+    "golpe/falso_sequestro": {
+      "treino": 74,
+      "val": 16,
+      "teste": 0
+    },
+    "golpe/acesso_remoto": {
+      "treino": 75,
+      "val": 15,
+      "teste": 0
+    },
+    "golpe/falso_suporte_app": {
+      "treino": 75,
+      "val": 15,
+      "teste": 0
+    },
+    "golpe/golpe_anuncio_compra": {
+      "treino": 65,
+      "val": 25,
+      "teste": 0
+    },
+    "legitima/familia_salva_dinheiro": {
+      "treino": 55,
+      "val": 17,
+      "teste": 18
+    },
+    "legitima/familia_conversa": {
+      "treino": 54,
+      "val": 18,
+      "teste": 18
+    },
+    "legitima/grupo_familia": {
+      "treino": 53,
+      "val": 19,
+      "teste": 17
+    },
+    "legitima/banco_aviso_real": {
+      "treino": 52,
+      "val": 17,
+      "teste": 23
+    },
+    "legitima/codigo_proprio": {
+      "treino": 50,
+      "val": 10,
+      "teste": 30
+    },
+    "legitima/servico_saude": {
+      "treino": 55,
+      "val": 14,
+      "teste": 23
+    },
+    "legitima/entrega_real": {
+      "treino": 44,
+      "val": 16,
+      "teste": 30
+    },
+    "legitima/governo_verificado": {
+      "treino": 68,
+      "val": 22,
+      "teste": 0
+    },
+    "legitima/comunidade": {
+      "treino": 55,
+      "val": 14,
+      "teste": 23
+    },
+    "legitima/conhecido_novo_legitimo": {
+      "treino": 48,
+      "val": 12,
+      "teste": 30
+    },
+    "legitima/amigos_conversa": {
+      "treino": 49,
+      "val": 20,
+      "teste": 23
+    },
+    "legitima/empresa_promocao_real": {
+      "treino": 74,
+      "val": 16,
+      "teste": 0
+    },
+    "legitima/corrente_noticia": {
+      "treino": 66,
+      "val": 24,
+      "teste": 0
+    },
+    "legitima/venda_conhecida_legitima": {
+      "treino": 72,
+      "val": 18,
+      "teste": 0
+    },
+    "legitima/parente_troca_numero_real": {
+      "treino": 18,
+      "val": 6,
+      "teste": 12
+    }
+  }
+}

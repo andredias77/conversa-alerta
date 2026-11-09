@@ -1,0 +1,19 @@
+{
+  "name": "conversa-alerta",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Extensão para WhatsApp Web que estima a chance de golpe em cada mensagem, pensada para pessoas idosas.",
+  "scripts": {
+    "simulador": "node tests/servidor.mjs",
+    "dados": "node data/gerar.mjs",
+    "treinar": "node data/gerar.mjs && node training/extrair.mjs && python training/treinar.py --verificar && node scripts/copiar-engine.mjs",
+    "copiar-engine": "node scripts/copiar-engine.mjs",
+    "test:unit": "node --test tests/unit/",
+    "test:e2e": "node scripts/copiar-engine.mjs && playwright test",
+    "test": "node --test tests/unit/ && node scripts/copiar-engine.mjs && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1"
+  }
+}

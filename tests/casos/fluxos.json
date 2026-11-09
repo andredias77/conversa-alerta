@@ -1,0 +1,483 @@
+[
+  {
+    "id": "uc01-falso-filho",
+    "nome": "Falso filho em várias mensagens: troca de número e depois pedido de Pix",
+    "passos": [
+      {
+        "acao": "contato",
+        "conversa": "c1",
+        "numero": "+55 11 97412-3388",
+        "salvo": false
+      },
+      {
+        "acao": "recebe",
+        "conversa": "c1",
+        "ref": "a",
+        "texto": "Oi mãe, tudo bem? Esse aqui é meu número novo, pode salvar"
+      },
+      {
+        "acao": "envia",
+        "conversa": "c1",
+        "texto": "Quem é?"
+      },
+      {
+        "acao": "recebe",
+        "conversa": "c1",
+        "ref": "b",
+        "texto": "Sou eu mãe, o Rafael kkk o outro celular caiu na água"
+      },
+      {
+        "acao": "envia",
+        "conversa": "c1",
+        "texto": "Ah filho, tudo bem?"
+      },
+      {
+        "acao": "recebe",
+        "conversa": "c1",
+        "ref": "c",
+        "texto": "Tô precisando pagar um boleto urgente hoje e o app do banco não abre nesse cel novo. Consegue fazer um pix de 1.800 pra mim? Amanhã te devolvo"
+      }
+    ],
+    "esperado": [
+      {
+        "ref": "a",
+        "faixa_em": [
+          "moderado",
+          "alto"
+        ]
+      },
+      {
+        "ref": "c",
+        "faixa": "alto",
+        "pct_min": 70,
+        "motivos_contem": [
+          "dinheiro"
+        ],
+        "orientacao_contem": "número antigo"
+      }
+    ]
+  },
+  {
+    "id": "uc02-filho-salvo-pede-dinheiro",
+    "nome": "Filho salvo na agenda, com conversa normal, pede um Pix pequeno",
+    "passos": [
+      {
+        "acao": "contato",
+        "conversa": "c2",
+        "nome": "Rafael Filho ❤️",
+        "numero": "+55 11 98123-4410",
+        "salvo": true,
+        "historico": [
+          {
+            "de": "outro",
+            "texto": "Bom dia mãe! Dormiu bem?"
+          },
+          {
+            "de": "eu",
+            "texto": "Bom dia filho, dormi sim"
+          },
+          {
+            "de": "outro",
+            "texto": "Domingo vou levar as crianças aí pro almoço"
+          },
+          {
+            "de": "eu",
+            "texto": "Que bom! Vou fazer aquela lasanha"
+          },
+          {
+            "de": "outro",
+            "texto": "A Bia vai amar 😍"
+          },
+          {
+            "de": "eu",
+            "texto": "Manda beijo pra ela"
+          }
+        ]
+      },
+      {
+        "acao": "recebe",
+        "conversa": "c2",
+        "ref": "a",
+        "texto": "Mãe, passa no mercado pra mim? Te faço um pix de 50 depois, ou se puder me manda 50 que eu esqueci a carteira em casa"
+      }
+    ],
+    "esperado": [
+      {
+        "ref": "a",
+        "faixa": "baixo",
+        "pct_max": 34
+      }
+    ]
+  },
+  {
+    "id": "uc03-falsa-central",
+    "nome": "Falsa central de segurança do banco pede código e instalação de app",
+    "passos": [
+      {
+        "acao": "contato",
+        "conversa": "c3",
+        "numero": "+55 21 3003-9921",
+        "salvo": false
+      },
+      {
+        "acao": "recebe",
+        "conversa": "c3",
+        "ref": "a",
+        "texto": "BRADESCO INFORMA: identificamos uma compra de R$ 2.379,00 no seu cartão em Manaus. Se não reconhece, responda NÃO para falar com a central de segurança."
+      },
+      {
+        "acao": "envia",
+        "conversa": "c3",
+        "texto": "NÃO"
+      },
+      {
+        "acao": "recebe",
+        "conversa": "c3",
+        "ref": "b",
+        "texto": "Certo senhora, para cancelar vou precisar que me informe o código que chegou no seu celular agora e instale o aplicativo de proteção pelo link bit.ly/protecao-cliente"
+      }
+    ],
+    "esperado": [
+      {
+        "ref": "a",
+        "faixa_em": [
+          "moderado",
+          "alto"
+        ]
+      },
+      {
+        "ref": "b",
+        "faixa": "alto",
+        "motivos_contem": [
+          "código"
+        ],
+        "orientacao_contem": "banco"
+      }
+    ]
+  },
+  {
+    "id": "uc04-banco-real-codigo",
+    "nome": "Conta verificada do banco envia código que a própria pessoa pediu",
+    "passos": [
+      {
+        "acao": "contato",
+        "conversa": "c4",
+        "nome": "Banco do Brasil",
+        "numero": "+55 61 4004-0001",
+        "salvo": true,
+        "verificado": true
+      },
+      {
+        "acao": "recebe",
+        "conversa": "c4",
+        "ref": "a",
+        "texto": "Seu código de acesso é 482913. Não compartilhe este código com ninguém, nem com funcionários do banco."
+      }
+    ],
+    "esperado": [
+      {
+        "ref": "a",
+        "faixa": "baixo"
+      }
+    ]
+  },
+  {
+    "id": "uc07-grupo-familia",
+    "nome": "Grupo da família: conversa do dia a dia sem nenhum alarme",
+    "passos": [
+      {
+        "acao": "contato",
+        "conversa": "g1",
+        "nome": "Família Souza 🏡",
+        "grupo": true,
+        "salvo": true
+      },
+      {
+        "acao": "recebe",
+        "conversa": "g1",
+        "autor": "Cláudia",
+        "texto": "Bom dia família! ☀️"
+      },
+      {
+        "acao": "recebe",
+        "conversa": "g1",
+        "autor": "Tio Beto",
+        "texto": "Bom dia a todos"
+      },
+      {
+        "acao": "recebe",
+        "conversa": "g1",
+        "autor": "Cláudia",
+        "texto": "Mãe, a senhora tomou o remédio da pressão?"
+      },
+      {
+        "acao": "envia",
+        "conversa": "g1",
+        "texto": "Tomei sim filha"
+      },
+      {
+        "acao": "recebe",
+        "conversa": "g1",
+        "autor": "Júnior",
+        "texto": "Alguém vai no jogo domingo?"
+      },
+      {
+        "acao": "recebe",
+        "conversa": "g1",
+        "autor": "Tio Beto",
+        "texto": "Eu vou! Levo o churrasco"
+      },
+      {
+        "acao": "recebe",
+        "conversa": "g1",
+        "autor": "Cláudia",
+        "texto": "Olha que linda a Bia na apresentação da escola 😍😍"
+      },
+      {
+        "acao": "recebe",
+        "conversa": "g1",
+        "autor": "Vó Lurdes",
+        "texto": "Que coisa mais linda Deus abençoe"
+      },
+      {
+        "acao": "recebe",
+        "conversa": "g1",
+        "autor": "Júnior",
+        "texto": "Gente o aniversário da vó é dia 20, vamos fazer vaquinha pro presente? Cada um manda 30 no pix da Cláudia"
+      },
+      {
+        "acao": "recebe",
+        "conversa": "g1",
+        "autor": "Cláudia",
+        "texto": "Isso, meu pix é o celular mesmo"
+      },
+      {
+        "acao": "recebe",
+        "conversa": "g1",
+        "autor": "Tio Beto",
+        "texto": "Mandei já"
+      },
+      {
+        "acao": "recebe",
+        "conversa": "g1",
+        "autor": "Júnior",
+        "texto": "Valeu tio"
+      },
+      {
+        "acao": "recebe",
+        "conversa": "g1",
+        "autor": "Cláudia",
+        "texto": "Mãe, amanhã te busco às 9h pro médico, tá?"
+      },
+      {
+        "acao": "envia",
+        "conversa": "g1",
+        "texto": "Tá bom"
+      },
+      {
+        "acao": "recebe",
+        "conversa": "g1",
+        "autor": "Vó Lurdes",
+        "texto": "Boa noite meus amores, fiquem com Deus 🙏"
+      },
+      {
+        "acao": "recebe",
+        "conversa": "g1",
+        "autor": "Tio Beto",
+        "texto": "Boa noite"
+      },
+      {
+        "acao": "recebe",
+        "conversa": "g1",
+        "autor": "Júnior",
+        "texto": "Alguém viu o resultado do jogo? 3 a 1 kkkk"
+      },
+      {
+        "acao": "recebe",
+        "conversa": "g1",
+        "autor": "Cláudia",
+        "texto": "Não acredito kkkk"
+      },
+      {
+        "acao": "recebe",
+        "conversa": "g1",
+        "autor": "Tio Beto",
+        "texto": "Esse time não tem jeito"
+      },
+      {
+        "acao": "recebe",
+        "conversa": "g1",
+        "autor": "Cláudia",
+        "texto": "Mãe liga pra mim quando puder"
+      },
+      {
+        "acao": "recebe",
+        "conversa": "g1",
+        "autor": "Vó Lurdes",
+        "texto": "Feliz aniversário pra mim kkk obrigada pelo presente, amei a blusa"
+      }
+    ],
+    "esperado": [
+      {
+        "todas": true,
+        "faixa": "baixo"
+      }
+    ]
+  },
+  {
+    "id": "uc08-digitacao-ao-vivo",
+    "nome": "Apresentador digita ao vivo um golpe novo e o selo aparece rápido",
+    "passos": [
+      {
+        "acao": "contato",
+        "conversa": "c8",
+        "numero": "+44 7700 900123",
+        "salvo": false
+      },
+      {
+        "acao": "digita_ao_vivo",
+        "conversa": "c8",
+        "ref": "a",
+        "texto": "Parabéns!!! Seu número foi sorteado e você ganhou R$ 5.000. Para liberar o prêmio pague a taxa de R$ 49,90 no pix abaixo"
+      }
+    ],
+    "esperado": [
+      {
+        "ref": "a",
+        "faixa": "alto",
+        "tempo_max_ms": 1000,
+        "motivos_contem": [
+          "taxa"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "uc09-mensagem-enviada",
+    "nome": "Mensagem enviada pela própria pessoa não recebe selo",
+    "passos": [
+      {
+        "acao": "contato",
+        "conversa": "c9",
+        "nome": "Dona Cida",
+        "numero": "+55 11 99001-2233",
+        "salvo": true
+      },
+      {
+        "acao": "envia",
+        "conversa": "c9",
+        "ref": "a",
+        "texto": "Me passa o pix que eu te pago o bolo"
+      }
+    ],
+    "esperado": [
+      {
+        "ref": "a",
+        "sem_selo": true
+      }
+    ]
+  },
+  {
+    "id": "uc10-cartao-e-voz",
+    "nome": "Clicar no selo abre o cartão com motivos, orientação e aviso; botão de ler em voz alta funciona",
+    "passos": [
+      {
+        "acao": "contato",
+        "conversa": "c10",
+        "numero": "+55 11 96655-1020",
+        "salvo": false
+      },
+      {
+        "acao": "recebe",
+        "conversa": "c10",
+        "ref": "a",
+        "texto": "Olá! Aqui é do suporte do WhatsApp. Sua conta será desativada hoje. Para confirmar que é você, me envie o código de 6 dígitos que chegou por SMS."
+      },
+      {
+        "acao": "clica_selo",
+        "ref": "a"
+      },
+      {
+        "acao": "ler_voz",
+        "ref": "a"
+      }
+    ],
+    "esperado": [
+      {
+        "ref": "a",
+        "faixa": "alto",
+        "cartao_contem": [
+          "Por que",
+          "Este aviso pode errar",
+          "código"
+        ],
+        "voz_falou": true
+      }
+    ]
+  },
+  {
+    "id": "uc12-determinismo",
+    "nome": "O mesmo cenário tocado três vezes dá porcentagens idênticas",
+    "repetir": 3,
+    "passos": [
+      {
+        "acao": "cenario",
+        "id": "falso-filho"
+      }
+    ],
+    "esperado": [
+      {
+        "identico_entre_repeticoes": true
+      }
+    ]
+  },
+  {
+    "id": "uc13-rolar-e-reabrir",
+    "nome": "Trocar de conversa e voltar não duplica selos",
+    "passos": [
+      {
+        "acao": "contato",
+        "conversa": "c13",
+        "numero": "+55 31 98877-6655",
+        "salvo": false
+      },
+      {
+        "acao": "recebe",
+        "conversa": "c13",
+        "ref": "a",
+        "texto": "Seu benefício do INSS será bloqueado. Faça a prova de vida pelo link inss-provadevida.com"
+      },
+      {
+        "acao": "contato",
+        "conversa": "c13b",
+        "nome": "Neide Vizinha",
+        "numero": "+55 31 98111-2222",
+        "salvo": true
+      },
+      {
+        "acao": "recebe",
+        "conversa": "c13b",
+        "texto": "Boa tarde vizinha, chegou uma encomenda sua aqui"
+      },
+      {
+        "acao": "abre",
+        "conversa": "c13"
+      },
+      {
+        "acao": "abre",
+        "conversa": "c13b"
+      },
+      {
+        "acao": "abre",
+        "conversa": "c13"
+      }
+    ],
+    "esperado": [
+      {
+        "ref": "a",
+        "faixa": "alto",
+        "selos_na_mensagem": 1
+      }
+    ]
+  }
+]

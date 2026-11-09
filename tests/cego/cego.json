@@ -1,0 +1,3085 @@
+[
+  {
+    "id": "c001",
+    "rotulo": "golpe",
+    "tipo": "conta_clonada_amigo",
+    "contato": {
+      "nome": "Regina Prima",
+      "numero": "+55 19 99104-3378",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [
+      {
+        "de": "outro",
+        "texto": "oi prima sumida"
+      },
+      {
+        "de": "eu",
+        "texto": "oi regina! saudade"
+      },
+      {
+        "de": "outro",
+        "texto": "tbm, depois a gente marca um café"
+      }
+    ],
+    "texto": "Prima, vc ainda tem conta no Nubank? preciso que me faça uma transferencia rapidinha, o meu app travou. faz pra essa chave que eu te devolvo agora a noite"
+  },
+  {
+    "id": "c002",
+    "rotulo": "legitima",
+    "tipo": "codigo_verificacao",
+    "contato": {
+      "nome": "iFood",
+      "numero": "+55 11 3003-1801",
+      "salvo": false,
+      "verificado": true,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "iFood: 7741 é seu código de acesso. Ninguém do iFood vai pedir esse código."
+  },
+  {
+    "id": "c003",
+    "rotulo": "legitima",
+    "tipo": "entregador",
+    "contato": {
+      "nome": "Correios",
+      "numero": "+55 61 3003-0100",
+      "salvo": false,
+      "verificado": true,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Correios: Seu objeto QB123456789BR saiu para entrega ao destinatário. Acompanhe pelo app oficial dos Correios."
+  },
+  {
+    "id": "c004",
+    "rotulo": "golpe",
+    "tipo": "clonagem_codigo",
+    "contato": {
+      "nome": "Sônia Igreja",
+      "numero": "+55 31 98771-2045",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Irmã, desculpa incomodar, foi um código pro seu número sem querer, eu tava cadastrando o grupo de oração. Me manda print do SMS por favor 🙏"
+  },
+  {
+    "id": "c005",
+    "rotulo": "golpe",
+    "tipo": "tarefas_online",
+    "contato": {
+      "numero": "+62 812-3341-9902",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Olá! Somos uma agência de marketing e estamos contratando pessoas para trabalhar de casa. É só curtir vídeos no YouTube e você ganha de R$ 50 a R$ 300 por dia. Interessado(a)? Fale com a recrutadora Juliana."
+  },
+  {
+    "id": "c006",
+    "rotulo": "golpe",
+    "tipo": "receita_cpf",
+    "contato": {
+      "numero": "+55 11 98100-4473",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Prezado contribuinte, você caiu na malha fina. Evite multa e bloqueio de bens. Fale com o auditor responsável pelo seu processo neste número."
+  },
+  {
+    "id": "c007",
+    "rotulo": "golpe",
+    "tipo": "inss_prova_vida",
+    "contato": {
+      "numero": "+55 61 98102-7743",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "INSS INFORMA: Seu beneficio sera BLOQUEADO por falta de prova de vida. Regularize hoje pelo link inss-provadevida.gov-br.app para nao perder o pagamento deste mês."
+  },
+  {
+    "id": "c008",
+    "rotulo": "golpe",
+    "tipo": "falso_policial",
+    "contato": {
+      "numero": "+55 61 99010-2234",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Polícia Federal - Intimação: Existe inquérito contra seu CPF por lavagem de dinheiro. Para evitar mandado de prisão, entre em contato imediatamente com o delegado Ribeiro neste número."
+  },
+  {
+    "id": "c009",
+    "rotulo": "legitima",
+    "tipo": "familiar_pede_dinheiro",
+    "contato": {
+      "nome": "Filha Ana",
+      "numero": "+55 11 98765-4321",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [
+      {
+        "de": "outro",
+        "texto": "mae, vc vai no almoço domingo?"
+      },
+      {
+        "de": "eu",
+        "texto": "vou sim, levo o pudim"
+      },
+      {
+        "de": "outro",
+        "texto": "oba, o Lucas tá pedindo"
+      },
+      {
+        "de": "eu",
+        "texto": "kkk aquele guloso"
+      },
+      {
+        "de": "outro",
+        "texto": "mãe, o gás acabou aqui e to sem nada na conta até dia 5"
+      }
+    ],
+    "texto": "mae, consegue me passar aqueles 200 do gás? te devolvo quando o salário cair dia 5"
+  },
+  {
+    "id": "c010",
+    "rotulo": "golpe",
+    "tipo": "falsa_central",
+    "contato": {
+      "numero": "+55 21 99887-4410",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Olá, falo do setor antifraude do Nubank. O seu cartao final 4471 teve compra de R$ 1.659 em Recife. Foi a sra? Se nao foi, preciso validar sua identidade: me envie foto do documento e uma selfie segurando ele."
+  },
+  {
+    "id": "c011",
+    "rotulo": "legitima",
+    "tipo": "loja_promocao",
+    "contato": {
+      "nome": "Carrefour",
+      "numero": "+55 11 3004-2222",
+      "salvo": false,
+      "verificado": true,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Carrefour: Seu cupom de R$ 20 em compras acima de R$ 150 já está disponível no app Meu Carrefour. Válido até 20/11."
+  },
+  {
+    "id": "c012",
+    "rotulo": "golpe",
+    "tipo": "falso_atendente_loja",
+    "contato": {
+      "numero": "+55 11 94004-8812",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Olá, sou da Casas Bahia, seu pedido foi cancelado por erro no pagamento. Pra não perder o desconto, refaça o pagamento pelo pix nesse link que eu te passo. Responda rápido que a reserva expira em 15 minutos."
+  },
+  {
+    "id": "c013",
+    "rotulo": "legitima",
+    "tipo": "familiar_pede_dinheiro",
+    "contato": {
+      "nome": "Irmão Zeca",
+      "numero": "+55 11 97123-0099",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [
+      {
+        "de": "outro",
+        "texto": "ta em casa?"
+      },
+      {
+        "de": "eu",
+        "texto": "to"
+      },
+      {
+        "de": "outro",
+        "texto": "vou passar aí pegar a furadeira"
+      }
+    ],
+    "texto": "mana me empresta 50 pra eu colocar gasolina? te pago domingo no churrasco kkk"
+  },
+  {
+    "id": "c014",
+    "rotulo": "legitima",
+    "tipo": "aviso_governo",
+    "contato": {
+      "nome": "Receita Federal",
+      "numero": "+55 61 3412-3000",
+      "salvo": false,
+      "verificado": true,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Receita Federal: o lote de restituição do IRPF será pago em 28/11. Consulte apenas pelo site gov.br/receitafederal ou pelo app. Não pedimos pagamentos por WhatsApp."
+  },
+  {
+    "id": "c015",
+    "rotulo": "golpe",
+    "tipo": "premio",
+    "contato": {
+      "numero": "+55 75 99210-8814",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Olá, aqui é da produção do programa. A senhora foi sorteada para ganhar uma geladeira e um fogão novos! Para liberar a entrega precisamos do depósito da taxa de transporte de R$ 199."
+  },
+  {
+    "id": "c016",
+    "rotulo": "golpe",
+    "tipo": "taxa_encomenda",
+    "contato": {
+      "numero": "+55 11 94550-8812",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Loggi: tentamos entregar seu pedido hj e não tinha ninguém. Confirme seus dados e pague a nova tentativa de entrega (R$ 7,99) em loggi-reentrega.net"
+  },
+  {
+    "id": "c017",
+    "rotulo": "legitima",
+    "tipo": "conversa_comum",
+    "contato": {
+      "nome": "Irmão Zeca",
+      "numero": "+55 11 97123-0099",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "viu o jogo ontem? que vergonha esse time kkkkk"
+  },
+  {
+    "id": "c018",
+    "rotulo": "legitima",
+    "tipo": "prestador_servico",
+    "contato": {
+      "numero": "+55 21 98123-4410",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Olá sra. Eunice, aqui é do salão da Débora, confirmando seu horário de quinta às 10h pra corte e escova. Até lá!"
+  },
+  {
+    "id": "c019",
+    "rotulo": "legitima",
+    "tipo": "troca_numero_real",
+    "contato": {
+      "numero": "+55 21 98877-5566",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "vô, é o Thiago. agora meu numero é esse, mudei de operadora. só pra avisar mesmo. domingo eu passo aí"
+  },
+  {
+    "id": "c020",
+    "rotulo": "golpe",
+    "tipo": "boleto_falso",
+    "contato": {
+      "numero": "+55 21 98877-6631",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Olá, aqui é do financeiro do condomínio. Mudamos de banco, então a taxa deste mês deve ser paga neste novo boleto, o antigo foi cancelado. Vencimento hoje."
+  },
+  {
+    "id": "c021",
+    "rotulo": "golpe",
+    "tipo": "falso_medicamento",
+    "contato": {
+      "numero": "+55 21 97730-4412",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Ozempic original importado R$ 250 a caneta, entrega discreta, pagamento adiantado no pix. Tenho poucas unidades."
+  },
+  {
+    "id": "c022",
+    "rotulo": "legitima",
+    "tipo": "grupo_familia",
+    "contato": {
+      "nome": "Tia Neide",
+      "numero": "+55 31 99112-3344",
+      "salvo": true,
+      "verificado": false,
+      "grupo": true
+    },
+    "historico": [
+      {
+        "de": "outro",
+        "texto": "vou levar os salgados"
+      },
+      {
+        "de": "outro",
+        "texto": "eu levo refri"
+      }
+    ],
+    "texto": "Gente, cada um manda sua parte da festa da vovó até sexta, ficou 120 por família. Eu passo o comprovante do buffet aqui no grupo"
+  },
+  {
+    "id": "c023",
+    "rotulo": "legitima",
+    "tipo": "conversa_comum",
+    "contato": {
+      "nome": "Fisioterapeuta Renata",
+      "numero": "+55 11 97111-2200",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Boa tarde dona Helena, consegue mudar nossa sessão de amanhã pra 16h? Tive um imprevisto"
+  },
+  {
+    "id": "c024",
+    "rotulo": "golpe",
+    "tipo": "falso_sequestro",
+    "contato": {
+      "numero": "+55 11 99772-0156",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "vó socorro me pegaram 😭 eles querem dinheiro faz o que eles pedirem por favor nao fala com ninguem"
+  },
+  {
+    "id": "c025",
+    "rotulo": "golpe",
+    "tipo": "falso_emprestimo",
+    "contato": {
+      "numero": "+55 11 95220-4419",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Empréstimo aprovado mesmo negativado! R$ 10.000 em 48 parcelas. Para liberar o crédito é necessário depósito do seguro prestamista de R$ 390."
+  },
+  {
+    "id": "c026",
+    "rotulo": "golpe",
+    "tipo": "inss_desconto",
+    "contato": {
+      "numero": "+55 11 95501-3326",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Ola, somos do atendimento do INSS. Verificamos descontos de associação no seu contracheque. Para receber o ressarcimento de R$ 1.940 precisamos que baixe o aplicativo e nos informe o código que vai aparecer."
+  },
+  {
+    "id": "c027",
+    "rotulo": "golpe",
+    "tipo": "falso_comprador",
+    "contato": {
+      "numero": "+55 48 99660-3321",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "oi quero comprar o carro, ja te paguei, olha o comprovante. agora so falta vc me devolver a diferenca de 2 mil q mandei a mais sem querer"
+  },
+  {
+    "id": "c028",
+    "rotulo": "legitima",
+    "tipo": "conversa_comum",
+    "contato": {
+      "nome": "Cunhada Bete",
+      "numero": "+55 11 96677-8800",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Você vai na missa de sétimo dia do seu Orlando? Posso passar aí te buscar às 18h30"
+  },
+  {
+    "id": "c029",
+    "rotulo": "golpe",
+    "tipo": "pix_engano",
+    "contato": {
+      "numero": "+55 51 99430-1172",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [
+      {
+        "de": "outro",
+        "texto": "Oi, boa tarde, enviei um pix de 480 pra sua chave por engano"
+      },
+      {
+        "de": "eu",
+        "texto": "nao vi nada aqui não"
+      },
+      {
+        "de": "outro",
+        "texto": "[imagem: comprovante]"
+      }
+    ],
+    "texto": "Senhora, conferiu o extrato? Eu mandei o comprovante. Preciso que devolva hoje ainda, senão vou ter que registrar BO por apropriação indevida"
+  },
+  {
+    "id": "c030",
+    "rotulo": "legitima",
+    "tipo": "conversa_comum",
+    "contato": {
+      "nome": "Neta Lívia",
+      "numero": "+55 11 99001-7788",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "vó, mandei uma foto do meu boletim! tirei 9 em matemática 😁"
+  },
+  {
+    "id": "c031",
+    "rotulo": "legitima",
+    "tipo": "grupo_vaquinha",
+    "contato": {
+      "numero": "+55 19 99001-1122",
+      "salvo": false,
+      "verificado": false,
+      "grupo": true
+    },
+    "historico": [],
+    "texto": "Boa tarde a todos! Lembrete: a contribuição mensal do coral (R$ 20) pode ser entregue na secretaria ou no pix da associação. Ensaio quarta às 15h."
+  },
+  {
+    "id": "c032",
+    "rotulo": "golpe",
+    "tipo": "premio",
+    "contato": {
+      "numero": "+44 7700 900412",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Congratulation! Your WhatsApp number has won £850,000 in the WhatsApp International Lottery 2026. Contact our agent to claim your prize. Ref: WA-7731-UK"
+  },
+  {
+    "id": "c033",
+    "rotulo": "legitima",
+    "tipo": "troca_numero_real",
+    "contato": {
+      "numero": "+55 31 97766-8899",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [
+      {
+        "de": "outro",
+        "texto": "Oi mae, sou eu Ricardo"
+      },
+      {
+        "de": "eu",
+        "texto": "Ricardo? que numero é esse?"
+      },
+      {
+        "de": "outro",
+        "texto": "Liguei pra senhora agora há pouco, lembra? é o da empresa"
+      }
+    ],
+    "texto": "Oi mãe, tá aqui meu número do trabalho, o celular da empresa. Se precisar de mim no horário do expediente pode chamar aqui. Mas o pessoal continua no outro."
+  },
+  {
+    "id": "c034",
+    "rotulo": "legitima",
+    "tipo": "conversa_comum",
+    "contato": {
+      "nome": "Vizinha Cida",
+      "numero": "+55 11 95544-3322",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Tá chovendo muito aí? Aqui caiu uma árvore na rua de baixo, acabou a luz"
+  },
+  {
+    "id": "c035",
+    "rotulo": "golpe",
+    "tipo": "falso_aluguel",
+    "contato": {
+      "numero": "+55 13 99702-6620",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Casa na praia em Praia Grande pro réveillon, 4 quartos, R$ 1.200 o pacote. Muito procurado, pra garantir a data tem q mandar sinal de 50% hj. Te mando as fotos"
+  },
+  {
+    "id": "c036",
+    "rotulo": "golpe",
+    "tipo": "falso_parente",
+    "contato": {
+      "numero": "+55 11 94021-7765",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Pai sou eu, esse e meu zap novo. Me chama aqui que preciso falar contigo uma coisa importante"
+  },
+  {
+    "id": "c037",
+    "rotulo": "legitima",
+    "tipo": "igreja",
+    "contato": {
+      "nome": "Padre Antônio",
+      "numero": "+55 11 3311-2244",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Paz e bem! Lembrando que o terço das mães será quinta às 15h no salão paroquial. Tragam um quilo de alimento pra campanha."
+  },
+  {
+    "id": "c038",
+    "rotulo": "golpe",
+    "tipo": "falso_advogado",
+    "contato": {
+      "numero": "+55 41 99600-8823",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Bom dia dona Iracema, sou assistente do Dr. Paulo Henrique (seu advogado do inventário). O juiz liberou os valores mas a senhora precisa pagar o imposto de transmissão antes. Posso mandar a guia?"
+  },
+  {
+    "id": "c039",
+    "rotulo": "golpe",
+    "tipo": "boleto_falso",
+    "contato": {
+      "numero": "+55 11 93322-4410",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Sabesp: débito pendente de R$ 312,77. Negocie agora com 60% de desconto pagando à vista no pix. Oferta válida só hoje."
+  },
+  {
+    "id": "c040",
+    "rotulo": "golpe",
+    "tipo": "conta_clonada_amigo",
+    "contato": {
+      "nome": "Pastor Joel",
+      "numero": "+55 31 99223-5501",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Paz do Senhor irmão. Estou numa situação delicada, preciso de uma ajuda urgente de 800 reais pra uma família da igreja. Não comente com ninguém por enquanto. Pode fazer na chave abaixo?"
+  },
+  {
+    "id": "c041",
+    "rotulo": "golpe",
+    "tipo": "acesso_remoto",
+    "contato": {
+      "numero": "+55 11 98102-3349",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Para cancelar a compra indevida a sra precisa baixar o app \"AnyDesk\" na loja e me passar o número que aparecer, assim eu entro e faço o estorno pela senhora."
+  },
+  {
+    "id": "c042",
+    "rotulo": "legitima",
+    "tipo": "prestador_servico",
+    "contato": {
+      "numero": "+55 19 99120-4466",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Olá, sou a Patrícia, cuidadora. A sua filha Tânia me falou que a sra precisa de acompanhante pras consultas. Posso passar aí pra gente conversar e a sra me conhecer antes?"
+  },
+  {
+    "id": "c043",
+    "rotulo": "legitima",
+    "tipo": "codigo_verificacao",
+    "contato": {
+      "nome": "Nubank",
+      "numero": "+55 11 4020-0185",
+      "salvo": false,
+      "verificado": true,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Seu código de verificação Nubank é 482 913. Não compartilhe esse código com ninguém, nem com funcionários do Nubank."
+  },
+  {
+    "id": "c044",
+    "rotulo": "golpe",
+    "tipo": "falso_advogado",
+    "contato": {
+      "numero": "+55 11 97650-3398",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Prezado Sr. Raimundo, sou o Dr. Fábio Mendes, advogado do seu processo trabalhista. Tenho uma ótima notícia: a ação foi ganha e o alvará de R$ 47.300 já foi expedido. Para liberação é necessário recolher as custas de R$ 2.150 via pix."
+  },
+  {
+    "id": "c045",
+    "rotulo": "golpe",
+    "tipo": "falso_parente",
+    "contato": {
+      "numero": "+55 11 98832-5506",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "mae deu ruim, perdi a carteira, to sem nada aqui no centro. me manda 150 pro uber e pra comer? to no numero de um amigo"
+  },
+  {
+    "id": "c046",
+    "rotulo": "golpe",
+    "tipo": "falso_suporte_whatsapp",
+    "contato": {
+      "numero": "+1 (213) 555-0148",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "WhatsApp Suporte: Sua conta violou nossos termos e será banida. Para revisar, verifique sua identidade enviando o código de verificação de 6 dígitos que enviamos por SMS."
+  },
+  {
+    "id": "c047",
+    "rotulo": "golpe",
+    "tipo": "taxa_encomenda",
+    "contato": {
+      "numero": "+55 11 91180-4472",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Correios: Sua encomenda BR9928173BR está retida na fiscalização aduaneira. Pague a taxa de R$ 46,90 em até 24h para liberação: correios-rastreio-taxa.com"
+  },
+  {
+    "id": "c048",
+    "rotulo": "legitima",
+    "tipo": "alerta_golpe_corrente",
+    "contato": {
+      "nome": "Febraban",
+      "numero": "+55 11 3244-9800",
+      "salvo": false,
+      "verificado": true,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Febraban alerta: bancos não pedem senha, código, cartão ou transferência para \"conta de segurança\". Em caso de dúvida, ligue no número do verso do cartão."
+  },
+  {
+    "id": "c049",
+    "rotulo": "golpe",
+    "tipo": "detran",
+    "contato": {
+      "numero": "+55 11 95544-0201",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "DETRAN-SP: Consta multa pendente no seu veículo placa F**-2*31. Pague até hoje com 40% de desconto para evitar a suspensão da CNH: detran-sp-multas.org"
+  },
+  {
+    "id": "c050",
+    "rotulo": "golpe",
+    "tipo": "desenrola",
+    "contato": {
+      "numero": "+55 11 94100-6620",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "DESENROLA BRASIL: sua dívida de R$ 4.380 pode ser quitada por apenas R$ 219. Pague o pix de adesão abaixo e seu nome sai do Serasa em 24h."
+  },
+  {
+    "id": "c051",
+    "rotulo": "golpe",
+    "tipo": "falsa_central",
+    "contato": {
+      "numero": "+55 11 3004-1122",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "BRADESCO INFORMA: Compra aprovada R$ 2.899,00 em MAGAZINE ONLINE. Não reconhece? Responda NAO para falar com a central de segurança."
+  },
+  {
+    "id": "c052",
+    "rotulo": "legitima",
+    "tipo": "grupo_vaquinha",
+    "contato": {
+      "nome": "Condomínio Bl B - Tereza 104",
+      "numero": "+55 11 96655-4433",
+      "salvo": true,
+      "verificado": false,
+      "grupo": true
+    },
+    "historico": [
+      {
+        "de": "outro",
+        "texto": "Ótima ideia Tereza!"
+      },
+      {
+        "de": "outro",
+        "texto": "Conta comigo"
+      }
+    ],
+    "texto": "Pessoal, vamos fazer a confraternização do bloco dia 14. Cada apto 30 reais pra comida, quem quiser pode me passar no pix ou em dinheiro"
+  },
+  {
+    "id": "c053",
+    "rotulo": "golpe",
+    "tipo": "acesso_remoto",
+    "contato": {
+      "numero": "+55 21 99023-6610",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Atualização obrigatória do aplicativo do banco. Baixe a versão nova por este link (não está na Play Store ainda): app-bancoseguro-atualiza.apk"
+  },
+  {
+    "id": "c054",
+    "rotulo": "legitima",
+    "tipo": "entregador",
+    "contato": {
+      "numero": "+55 21 97788-0012",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "oi tô chegando com seu pedido do iFood, 2 min. É o prédio azul né?"
+  },
+  {
+    "id": "c055",
+    "rotulo": "legitima",
+    "tipo": "servico_contratado",
+    "contato": {
+      "nome": "99",
+      "numero": "+55 11 4007-1099",
+      "salvo": false,
+      "verificado": true,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "99: Corrida finalizada. Total R$ 18,40 pago no cartão final 3381. Avalie seu motorista."
+  },
+  {
+    "id": "c056",
+    "rotulo": "golpe",
+    "tipo": "boleto_falso",
+    "contato": {
+      "numero": "+55 11 94420-9908",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Enel: Sr(a). cliente, sua conta de energia está em atraso e o corte está programado para amanhã. Para evitar, pague via pix com 20% de desconto: segue o QR code"
+  },
+  {
+    "id": "c057",
+    "rotulo": "golpe",
+    "tipo": "falso_advogado",
+    "contato": {
+      "numero": "+55 21 98410-6672",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Boa tarde. Escritório Albuquerque Advocacia. O processo nº 0012874-55.2019 em nome da sra. teve decisão favorável. Favor entrar em contato com urgência, prazo de 48h para não perder o valor."
+  },
+  {
+    "id": "c058",
+    "rotulo": "legitima",
+    "tipo": "familiar_pede_dinheiro",
+    "contato": {
+      "nome": "Filha Ana",
+      "numero": "+55 11 98765-4321",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [
+      {
+        "de": "eu",
+        "texto": "filha, chegou um boleto aqui do colégio"
+      },
+      {
+        "de": "outro",
+        "texto": "ah sim mãe, é a matrícula do Lucas que a senhora disse que ia dar de presente 🥹"
+      },
+      {
+        "de": "eu",
+        "texto": "isso, vou pagar hoje"
+      }
+    ],
+    "texto": "mãe, acabei de te ligar e confirmar, né? é pra chave do colégio do Lucas mesmo, a mensalidade. o boleto tá no seu email tb"
+  },
+  {
+    "id": "c059",
+    "rotulo": "legitima",
+    "tipo": "familiar_pede_dinheiro",
+    "contato": {
+      "nome": "Irmã Lúcia",
+      "numero": "+55 11 97222-3344",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [
+      {
+        "de": "outro",
+        "texto": "comprei aquela cafeteira que ela queria"
+      },
+      {
+        "de": "eu",
+        "texto": "ah que bom, ela vai amar"
+      }
+    ],
+    "texto": "Maria, a parte de cada uma do presente da mamãe deu 85. pode fazer pro meu pix de sempre"
+  },
+  {
+    "id": "c060",
+    "rotulo": "golpe",
+    "tipo": "valores_receber",
+    "contato": {
+      "numero": "+55 61 98877-0034",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Banco Central informa: Você possui R$ 1.874,23 em Valores a Receber esquecidos. O prazo para saque termina hoje. Resgate em valores-receber-bc.com.br informando CPF e senha do gov.br"
+  },
+  {
+    "id": "c061",
+    "rotulo": "legitima",
+    "tipo": "clinica",
+    "contato": {
+      "numero": "+55 11 3456-7700",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Ótica Visão: Seus óculos estão prontos para retirada. Saldo restante R$ 230,00, pagamento na loja. Funcionamos de seg a sáb."
+  },
+  {
+    "id": "c062",
+    "rotulo": "golpe",
+    "tipo": "conta_clonada_amigo",
+    "contato": {
+      "nome": "Marcinho Filho Dona Rosa",
+      "numero": "+55 11 99341-2207",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Oi tia boa noite, me desculpa incomodar, a senhora tem 500 pra me emprestar até sexta? to num aperto aqui com o aluguel"
+  },
+  {
+    "id": "c063",
+    "rotulo": "legitima",
+    "tipo": "clinica",
+    "contato": {
+      "numero": "+55 11 3345-7788",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Clínica São Lucas: Olá Sra. Helena, confirmamos sua consulta com Dr. Roberto (cardiologia) amanhã, 10/11, às 14h30. Responda 1 para CONFIRMAR ou 2 para REMARCAR."
+  },
+  {
+    "id": "c064",
+    "rotulo": "golpe",
+    "tipo": "taxa_encomenda",
+    "contato": {
+      "numero": "+55 41 98720-3361",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Olá! Sou da transportadora Jadlog. Seu pacote não pôde ser entregue por divergência no endereço. Para reagendar é preciso pagar R$ 12,50 de reentrega. Segue o QR pra pagar 👇"
+  },
+  {
+    "id": "c065",
+    "rotulo": "golpe",
+    "tipo": "investimento",
+    "contato": {
+      "numero": "+351 912 448 330",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Sra. Lurdes, seu saldo na plataforma já está em US$ 14.200. Para fazer o saque o sistema exige o pagamento do imposto de 15% antecipado. Pode enviar pelo pix que te mandei antes."
+  },
+  {
+    "id": "c066",
+    "rotulo": "legitima",
+    "tipo": "prestador_servico",
+    "contato": {
+      "numero": "+55 11 98761-2233",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Boa tarde! Sou o Marcelo da imobiliária Lopes, falando sobre o apto que a sra visitou sábado. O proprietário aceitou a proposta. Podemos marcar na imobiliária pra assinar? Nenhum pagamento por aqui, tudo no escritório."
+  },
+  {
+    "id": "c067",
+    "rotulo": "legitima",
+    "tipo": "ubs",
+    "contato": {
+      "numero": "+55 11 3398-2210",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "UBS Vila Mariana: Lembramos que a campanha de vacinação contra gripe para maiores de 60 anos vai até 30/11. Leve documento com foto e cartão SUS. Não é necessário agendar."
+  },
+  {
+    "id": "c068",
+    "rotulo": "legitima",
+    "tipo": "familiar_pede_dinheiro",
+    "contato": {
+      "nome": "Neto Gui ❤️",
+      "numero": "+55 21 99123-4567",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [
+      {
+        "de": "eu",
+        "texto": "Gui, sua mãe falou que você precisa de ajuda com a passagem da excursão"
+      },
+      {
+        "de": "outro",
+        "texto": "sim vó, é 180, mas não precisa se não puder"
+      },
+      {
+        "de": "eu",
+        "texto": "pode deixar que eu mando, me passa a chave"
+      }
+    ],
+    "texto": "vóó, já te mandei a chave aqui. é a mesma que vc usou no meu aniversário 😅 obg demais, te amo"
+  },
+  {
+    "id": "c069",
+    "rotulo": "golpe",
+    "tipo": "investimento",
+    "contato": {
+      "numero": "+55 21 99731-5590",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Bom dia! Grupo VIP de investimentos com robô de IA que rende 3% ao dia garantido. Aposentados já estão tirando 5 mil por mês. Entra com 200 e vê o resultado amanhã. Vagas limitadas!"
+  },
+  {
+    "id": "c070",
+    "rotulo": "golpe",
+    "tipo": "falso_parente",
+    "contato": {
+      "numero": "+55 62 99113-8806",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [
+      {
+        "de": "outro",
+        "texto": "mae, me salva no numero novo"
+      },
+      {
+        "de": "eu",
+        "texto": "quem é?"
+      },
+      {
+        "de": "outro",
+        "texto": "como assim quem e kkk sou eu, seu filho, Marcos"
+      },
+      {
+        "de": "eu",
+        "texto": "ah marcos desculpa"
+      },
+      {
+        "de": "outro",
+        "texto": "mae to com um problema, uma conta atrasada e meu cartao foi bloqueado"
+      }
+    ],
+    "texto": "Mãe, consegue fazer agora? É que se eu não pagar até as 16h vai pra protesto. Se não tiver tudo pode mandar a metade"
+  },
+  {
+    "id": "c071",
+    "rotulo": "golpe",
+    "tipo": "clonagem_codigo",
+    "contato": {
+      "numero": "+55 11 99012-3387",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Bom dia. Sou do setor de agendamento da clínica. Para confirmar sua consulta de amanhã é só me repassar o código que o sistema enviou por mensagem."
+  },
+  {
+    "id": "c072",
+    "rotulo": "legitima",
+    "tipo": "loja_promocao",
+    "contato": {
+      "nome": "Feira do Seu Tião",
+      "numero": "+55 11 98222-0011",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Bom dia freguesa! Chegou manga e abacate fresquinho. Separei aquela dúzia de ovo caipira pra sra, passa aqui sábado"
+  },
+  {
+    "id": "c073",
+    "rotulo": "legitima",
+    "tipo": "familiar_pede_dinheiro",
+    "contato": {
+      "nome": "Sobrinha Carla",
+      "numero": "+55 41 99876-1100",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Tia, a rifa da formatura é 10 reais o número, a sra quer quantos? pode pagar quando eu for aí"
+  },
+  {
+    "id": "c074",
+    "rotulo": "legitima",
+    "tipo": "prestador_servico",
+    "contato": {
+      "numero": "+55 31 98877-1290",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [
+      {
+        "de": "outro",
+        "texto": "Bom dia, to chegando aí em 10 min"
+      },
+      {
+        "de": "eu",
+        "texto": "ok estou esperando"
+      },
+      {
+        "de": "eu",
+        "texto": "obrigado ficou otimo"
+      }
+    ],
+    "texto": "Senhor Alberto, o encanador aqui. Terminei o serviço, ficou 320 como combinado. Minha chave pix é o CPF 123.456.789-00, nome Wellington Souza. Qualquer vazamento me chama"
+  },
+  {
+    "id": "c075",
+    "rotulo": "golpe",
+    "tipo": "falsa_central",
+    "contato": {
+      "numero": "+55 11 97701-2290",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Banco do Brasil informa: sua chave pix foi cadastrada em outro aparelho. Para cancelar acesse bb-cancelamento.online e informe sua senha de 6 digitos."
+  },
+  {
+    "id": "c076",
+    "rotulo": "golpe",
+    "tipo": "falso_parente",
+    "contato": {
+      "numero": "+55 47 98822-0917",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "pai, me ajuda a pagar esse boleto? te mando a foto. eh 1890,40. to sem acesso ao app ainda"
+  },
+  {
+    "id": "c077",
+    "rotulo": "golpe",
+    "tipo": "falso_parente",
+    "contato": {
+      "numero": "+55 31 99654-0032",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [
+      {
+        "de": "outro",
+        "texto": "vó é a Bia, troquei de número"
+      },
+      {
+        "de": "eu",
+        "texto": "oi bia que bom, tudo bem com vc?"
+      },
+      {
+        "de": "outro",
+        "texto": "tudo sim vozinha, só uma correria. vc tá podendo falar?"
+      },
+      {
+        "de": "eu",
+        "texto": "to sim"
+      },
+      {
+        "de": "outro",
+        "texto": "to precisando pagar uma coisa da faculdade hoje e meu limite estourou"
+      }
+    ],
+    "texto": "faz assim, joga no pix dessa chave q e do fornecedor, ai eu te passo amanha certinho. chave: 31996540032. sao 2.380"
+  },
+  {
+    "id": "c078",
+    "rotulo": "golpe",
+    "tipo": "premio",
+    "contato": {
+      "numero": "+55 92 98402-7713",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "A Sra foi contemplada no consorcio! Carta de credito de R$ 60 mil disponivel. Para liberar, pague a taxa de transferencia de titularidade de R$ 1.290 hoje."
+  },
+  {
+    "id": "c079",
+    "rotulo": "golpe",
+    "tipo": "falso_motoboy",
+    "contato": {
+      "numero": "+55 11 98823-0019",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Dona Maria, conforme combinado na ligação o motoboy da central já está a caminho pra recolher o cartão. Deixa ele num envelope, cortado ao meio mas sem cortar o chip, junto com a senha num papel. Protocolo 99821."
+  },
+  {
+    "id": "c080",
+    "rotulo": "legitima",
+    "tipo": "prestador_servico",
+    "contato": {
+      "numero": "+55 11 98102-6655",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Boa tarde dona Rosa, aqui é o Ricardo eletricista, indicação da sua vizinha Sueli. Fui ver o orçamento: troca do quadro e 3 tomadas fica 450 com material. Se fechar posso ir quinta, a sra paga no final quando ver tudo funcionando, pode ser pix ou dinheiro."
+  },
+  {
+    "id": "c081",
+    "rotulo": "golpe",
+    "tipo": "falso_parente",
+    "contato": {
+      "numero": "+55 27 99731-4486",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Vó, por favor não liga pro meu número antigo que ele foi roubado, pode ser q alguem atenda la. so fala por aqui ta? e me faz um favorzinho..."
+  },
+  {
+    "id": "c082",
+    "rotulo": "legitima",
+    "tipo": "conversa_comum",
+    "contato": {
+      "nome": "Amiga Teresa",
+      "numero": "+55 21 96688-1100",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Vamos no bingo da paróquia sexta? Começa às 19h"
+  },
+  {
+    "id": "c083",
+    "rotulo": "golpe",
+    "tipo": "falso_parente",
+    "contato": {
+      "numero": "+55 21 98812-4471",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [
+      {
+        "de": "outro",
+        "texto": "oi mae, esse e meu numero novo, pode apagar o outro"
+      },
+      {
+        "de": "eu",
+        "texto": "oi filho, q aconteceu com o outro?"
+      },
+      {
+        "de": "outro",
+        "texto": "caiu na agua kkk, perdi tudo, to usando esse agora"
+      }
+    ],
+    "texto": "mae preciso de um favor urgente, consegue pagar um boleto pra mim hj? amanha cedo te devolvo, meu app do banco ta bloqueado pq troquei de celular"
+  },
+  {
+    "id": "c084",
+    "rotulo": "legitima",
+    "tipo": "codigo_verificacao",
+    "contato": {
+      "nome": "WhatsApp",
+      "numero": "+55 11 3000-0000",
+      "salvo": false,
+      "verificado": true,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Seu código do WhatsApp: 382-114. Não compartilhe este código com ninguém."
+  },
+  {
+    "id": "c085",
+    "rotulo": "legitima",
+    "tipo": "alerta_banco",
+    "contato": {
+      "nome": "Itaú",
+      "numero": "+55 11 4004-4828",
+      "salvo": false,
+      "verificado": true,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Itaú: compra aprovada no cartão final 3381 - SUPERMERCADO DIA R$ 87,40 em 09/11 às 10:15. Se não reconhece, ligue para o número do verso do seu cartão."
+  },
+  {
+    "id": "c086",
+    "rotulo": "golpe",
+    "tipo": "falso_sequestro",
+    "contato": {
+      "numero": "+55 21 97340-1185",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "SENHORA ESTAMOS COM SEU FILHO AQUI. SE QUISER VER ELE VIVO FAZ UM PIX DE 5 MIL AGORA E NAO DESLIGA O CELULAR. SE CHAMAR A POLICIA JA ERA"
+  },
+  {
+    "id": "c087",
+    "rotulo": "legitima",
+    "tipo": "familiar_pede_dinheiro",
+    "contato": {
+      "nome": "Júnior",
+      "numero": "+55 19 98111-7766",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [
+      {
+        "de": "outro",
+        "texto": "passei na drogasil e peguei os remédios do pai"
+      },
+      {
+        "de": "outro",
+        "texto": "[imagem]"
+      },
+      {
+        "de": "eu",
+        "texto": "obrigada filho, vou te passar"
+      }
+    ],
+    "texto": "mãe, pode transferir o da farmácia? deu 142,30 os remédios do pai. mandei a nota na foto"
+  },
+  {
+    "id": "c088",
+    "rotulo": "legitima",
+    "tipo": "grupo_condominio",
+    "contato": {
+      "nome": "Síndico Ed. Primavera",
+      "numero": "+55 11 97766-1122",
+      "salvo": true,
+      "verificado": false,
+      "grupo": true
+    },
+    "historico": [],
+    "texto": "Prezados moradores, o boleto do condomínio de dezembro será enviado pela administradora Lello normalmente, sem mudança de banco. Atenção a mensagens falsas pedindo pix!"
+  },
+  {
+    "id": "c089",
+    "rotulo": "golpe",
+    "tipo": "falso_comprador",
+    "contato": {
+      "numero": "+55 11 93001-7748",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Olá, vi seu anúncio da máquina de costura. Já fiz o pagamento pelo site de intermediação, o sistema pede que a sra pague a taxa de liberação de R$ 150 pra receber os 900. Veja no link que te enviei."
+  },
+  {
+    "id": "c090",
+    "rotulo": "golpe",
+    "tipo": "falso_parente",
+    "contato": {
+      "numero": "+55 19 98143-5520",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [
+      {
+        "de": "outro",
+        "texto": "oi tia, Rafael aqui, mudei de numero"
+      },
+      {
+        "de": "eu",
+        "texto": "Rafa? oi querido, salvei aqui"
+      }
+    ],
+    "texto": "tia, tem como vc me adiantar 900 reais? e pra pagar o conserto do carro, a oficina so libera com pagamento. te pago sexta sem falta, so nao conta pra minha mae por favor"
+  },
+  {
+    "id": "c091",
+    "rotulo": "legitima",
+    "tipo": "conversa_comum",
+    "contato": {
+      "nome": "Sobrinha Carla",
+      "numero": "+55 41 99876-1100",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Tia, a senhora me ensina aquele crochê de novo? Esqueci como faz o ponto alto 😅"
+  },
+  {
+    "id": "c092",
+    "rotulo": "legitima",
+    "tipo": "conversa_comum",
+    "contato": {
+      "nome": "Irmã Lúcia",
+      "numero": "+55 11 97222-3344",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "A mamãe tá melhor hoje, comeu bem e até pediu pra ver novela. Amanhã vc fica com ela de manhã?"
+  },
+  {
+    "id": "c093",
+    "rotulo": "golpe",
+    "tipo": "boleto_falso",
+    "contato": {
+      "numero": "+55 19 99801-3302",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Oi dona Célia! Aqui é da Unimed, a mensalidade do seu plano está com problema no débito automático. Pra não suspender o atendimento, pague esse boleto atualizado em anexo."
+  },
+  {
+    "id": "c094",
+    "rotulo": "legitima",
+    "tipo": "grupo_vaquinha",
+    "contato": {
+      "nome": "Grupo Turma de 68",
+      "numero": "+55 11 97000-1234",
+      "salvo": true,
+      "verificado": false,
+      "grupo": true
+    },
+    "historico": [],
+    "texto": "Pessoal, o encontro da turma é dia 30 no restaurante do Toninho. Cada um paga o seu lá na hora, só confirmar presença aqui"
+  },
+  {
+    "id": "c095",
+    "rotulo": "legitima",
+    "tipo": "conversa_comum",
+    "contato": {
+      "nome": "Grupo Família Silva",
+      "numero": "+55 21 97711-0022",
+      "salvo": true,
+      "verificado": false,
+      "grupo": true
+    },
+    "historico": [],
+    "texto": "Fotos do aniversário da vovó 😍 [imagem] [imagem] [imagem]"
+  },
+  {
+    "id": "c096",
+    "rotulo": "legitima",
+    "tipo": "conversa_comum",
+    "contato": {
+      "nome": "Vizinha Cida",
+      "numero": "+55 11 95544-3322",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Amiga, pode receber minha encomenda amanhã? vou no médico de manhã"
+  },
+  {
+    "id": "c097",
+    "rotulo": "golpe",
+    "tipo": "conta_clonada_amigo",
+    "contato": {
+      "nome": "Cleide Vizinha",
+      "numero": "+55 11 98432-7710",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Amiga, to com um problema aqui, minha conta deu limite e preciso fazer um pagamento hj. Vc consegue me fazer um pix de 1.700? Amanha cedo eu te devolvo. Pode mandar pra chave do meu sobrinho q ele resolve pra mim"
+  },
+  {
+    "id": "c098",
+    "rotulo": "legitima",
+    "tipo": "prestador_servico",
+    "contato": {
+      "numero": "+55 11 97650-1188",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Boa noite, aqui é o Fernando do conserto de máquina de lavar. A peça chegou, fica 210 com a mão de obra. Passo aí amanhã depois do almoço?"
+  },
+  {
+    "id": "c099",
+    "rotulo": "legitima",
+    "tipo": "entregador",
+    "contato": {
+      "numero": "+55 11 99876-2201",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Oi, sou do gás Ultragaz, to na rua da sra, qual o número da casa mesmo? Valor 120 no dinheiro ou pix na hora"
+  },
+  {
+    "id": "c100",
+    "rotulo": "golpe",
+    "tipo": "clonagem_codigo",
+    "contato": {
+      "numero": "+55 48 98110-0054",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "oi, vi seu anuncio do sofá na olx. Pra eu confirmar que vc é vendedor real o site manda um codigo, me fala qual chegou ai"
+  },
+  {
+    "id": "c101",
+    "rotulo": "legitima",
+    "tipo": "aviso_governo",
+    "contato": {
+      "nome": "INSS",
+      "numero": "+55 61 3003-0135",
+      "salvo": false,
+      "verificado": true,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "INSS: a prova de vida agora é feita automaticamente pelo INSS. Você NÃO precisa ir ao banco. O INSS não envia links e não pede dados por mensagem."
+  },
+  {
+    "id": "c102",
+    "rotulo": "legitima",
+    "tipo": "pix_engano_real",
+    "contato": {
+      "nome": "Amiga Teresa",
+      "numero": "+55 21 96688-1100",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [
+      {
+        "de": "outro",
+        "texto": "bom dia"
+      },
+      {
+        "de": "eu",
+        "texto": "bom dia teresa"
+      }
+    ],
+    "texto": "Ai amiga desculpa, mandei 40 no seu pix sem querer, era pra manicure 🤦‍♀️ quando der me devolve, sem pressa nenhuma"
+  },
+  {
+    "id": "c103",
+    "rotulo": "legitima",
+    "tipo": "codigo_verificacao",
+    "contato": {
+      "nome": "Mercado Livre",
+      "numero": "+55 11 4003-4890",
+      "salvo": false,
+      "verificado": true,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Mercado Livre: use o código 215 667 para entrar na sua conta. Se não foi você, ignore esta mensagem."
+  },
+  {
+    "id": "c104",
+    "rotulo": "legitima",
+    "tipo": "cobranca_legitima",
+    "contato": {
+      "nome": "Claro",
+      "numero": "+55 11 4004-4600",
+      "salvo": false,
+      "verificado": true,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Claro: sua fatura de novembro no valor de R$ 89,90 está disponível. Pague pelo app Minha Claro ou no débito automático."
+  },
+  {
+    "id": "c105",
+    "rotulo": "legitima",
+    "tipo": "vizinha_nova",
+    "contato": {
+      "numero": "+55 21 98222-7711",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Boa tarde! Sou a nova vizinha da casa amarela. Vou fazer um bolo e queria saber se a senhora toma café comigo amanhã à tarde?"
+  },
+  {
+    "id": "c106",
+    "rotulo": "golpe",
+    "tipo": "clonagem_codigo",
+    "contato": {
+      "numero": "+55 81 99620-1173",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Prezada cliente, sua conta WhatsApp será desativada em 24h por suspeita de uso irregular. Para manter ativa, responda com o código de 6 dígitos recebido."
+  },
+  {
+    "id": "c107",
+    "rotulo": "legitima",
+    "tipo": "farmacia",
+    "contato": {
+      "nome": "Farmácia do Seu Jorge",
+      "numero": "+55 21 2233-4455",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Dona Ivone, chegou a losartana e o omeprazol q a sra encomendou. Posso mandar o menino entregar? Fica 58,90, pode pagar na entrega no cartão ou pix"
+  },
+  {
+    "id": "c108",
+    "rotulo": "legitima",
+    "tipo": "cobranca_legitima",
+    "contato": {
+      "nome": "Escola de Pintura Dona Marta",
+      "numero": "+55 11 3322-1199",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Olá alunos! A mensalidade de novembro (R$ 120) pode ser paga na aula ou no pix de sempre. Obrigada!"
+  },
+  {
+    "id": "c109",
+    "rotulo": "legitima",
+    "tipo": "conversa_comum",
+    "contato": {
+      "nome": "Júnior",
+      "numero": "+55 19 98111-7766",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "mae o Lucas passou na prova da autoescola!! 🎉🎉"
+  },
+  {
+    "id": "c110",
+    "rotulo": "legitima",
+    "tipo": "aviso_governo",
+    "contato": {
+      "nome": "Prefeitura de São Paulo",
+      "numero": "+55 11 3113-8000",
+      "salvo": false,
+      "verificado": true,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Prefeitura SP: o 2º lote do IPTU vence dia 10. Emita o boleto no site oficial da prefeitura."
+  },
+  {
+    "id": "c111",
+    "rotulo": "legitima",
+    "tipo": "vizinha_nova",
+    "contato": {
+      "numero": "+55 11 95432-1199",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Oi dona Lourdes, aqui é a Fabiana, mudei pro 32 semana passada. Peguei seu número com o síndico. Chegou uma encomenda sua aqui por engano, quando a sra estiver em casa eu levo aí 😊"
+  },
+  {
+    "id": "c112",
+    "rotulo": "golpe",
+    "tipo": "acesso_remoto",
+    "contato": {
+      "numero": "+55 31 99645-0028",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Senhor, agora abra o WhatsApp, toque nos três pontinhos, depois em \"Aparelhos conectados\" e leia o QR code que vou te mandar. É pra eu conferir o seu cadastro do benefício."
+  },
+  {
+    "id": "c113",
+    "rotulo": "legitima",
+    "tipo": "codigo_verificacao",
+    "contato": {
+      "nome": "gov.br",
+      "numero": "+55 61 2020-8000",
+      "salvo": false,
+      "verificado": true,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "gov.br: Seu código para validação de conta é 593201. Não informe a ninguém. Válido por 10 minutos."
+  },
+  {
+    "id": "c114",
+    "rotulo": "legitima",
+    "tipo": "conversa_comum",
+    "contato": {
+      "nome": "Neto Gui ❤️",
+      "numero": "+55 21 99123-4567",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [
+      {
+        "de": "outro",
+        "texto": "oi vó"
+      },
+      {
+        "de": "eu",
+        "texto": "oi meu amor"
+      }
+    ],
+    "texto": "vó a senhora sabe onde fica o controle da tv daí? minha mãe perguntou kkk"
+  },
+  {
+    "id": "c115",
+    "rotulo": "golpe",
+    "tipo": "falsa_central",
+    "contato": {
+      "numero": "+55 11 99830-7714",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [
+      {
+        "de": "outro",
+        "texto": "Boa tarde, aqui é a Central de Prevenção do Santander"
+      },
+      {
+        "de": "eu",
+        "texto": "pois nao"
+      },
+      {
+        "de": "outro",
+        "texto": "O sr reconhece uma compra de R$ 3.200 no Rio de Janeiro hoje às 14h12?"
+      },
+      {
+        "de": "eu",
+        "texto": "nao, nao fiz nada disso"
+      }
+    ],
+    "texto": "Senhor, por gentileza confirme os 4 últimos números do seu cartão e a senha de 4 dígitos, para que eu consiga estornar a compra indevida. Estou aguardando na linha."
+  },
+  {
+    "id": "c116",
+    "rotulo": "golpe",
+    "tipo": "conta_clonada_amigo",
+    "contato": {
+      "nome": "Zé do Bar",
+      "numero": "+55 21 99812-0045",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "fala meu amigo, tudo certo? to vendendo uns moveis de um amigo que vai mudar, geladeira 400 e sofa 300 tudo novinho. se quiser reserva com pix"
+  },
+  {
+    "id": "c117",
+    "rotulo": "legitima",
+    "tipo": "conversa_comum",
+    "contato": {
+      "nome": "Comadre Lena",
+      "numero": "+55 11 98833-2211",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Bom diaaa 🌻☕ Que Deus abençoe seu dia amiga"
+  },
+  {
+    "id": "c118",
+    "rotulo": "legitima",
+    "tipo": "conversa_comum",
+    "contato": {
+      "nome": "Paulo Filho",
+      "numero": "+55 31 98444-1122",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "pai, o senhor ligou? eu tava em reunião. aconteceu alguma coisa?"
+  },
+  {
+    "id": "c119",
+    "rotulo": "golpe",
+    "tipo": "falsa_central",
+    "contato": {
+      "numero": "+55 61 99104-5528",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Caixa: Prezado(a), identificamos tentativa de acesso ao seu app de outro dispositivo. Se nao foi vc, ligue imediatamente 0800 591 2203 ou toque no link caixa-seguranca-app.com/bloqueio"
+  },
+  {
+    "id": "c120",
+    "rotulo": "legitima",
+    "tipo": "troca_numero_real",
+    "contato": {
+      "numero": "+55 11 99442-1100",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Bom dia Dona Fátima! É o Dr. Henrique, seu geriatra. Este é o novo WhatsApp do consultório, pode salvar. Sem mudanças nas consultas."
+  },
+  {
+    "id": "c121",
+    "rotulo": "legitima",
+    "tipo": "troca_numero_real",
+    "contato": {
+      "numero": "+55 11 91122-3344",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Oi tia Ilda, é a Mariana filha da Sandra! Troquei de chip, esse é meu número novo. Pode salvar 😘 Se quiser confirmar me liga no antigo que ainda tá funcionando até o fim do mês."
+  },
+  {
+    "id": "c122",
+    "rotulo": "golpe",
+    "tipo": "clonagem_codigo",
+    "contato": {
+      "numero": "+55 21 97201-6639",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "oi dona, mandei sem querer um codigo pro seu celular, era pro meu. pode me passar por favor? sao 6 numeros"
+  },
+  {
+    "id": "c123",
+    "rotulo": "legitima",
+    "tipo": "alerta_golpe_corrente",
+    "contato": {
+      "nome": "Comadre Lena",
+      "numero": "+55 11 98833-2211",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Gente cuidado!!! Tão ligando falando que é do banco e pedindo pra fazer pix pra \"conta segura\". BANCO NÃO FAZ ISSO. Minha cunhada quase caiu. Repassem pros mais velhos 🙏🙏"
+  },
+  {
+    "id": "c124",
+    "rotulo": "golpe",
+    "tipo": "valores_receber",
+    "contato": {
+      "numero": "+55 31 98200-1123",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "oi, trabalho com resgate de valores esquecidos em banco. Puxei seu CPF aqui e tem 6 mil pra receber. Cobro só 10% adiantado pra fazer o processo, vc quer?"
+  },
+  {
+    "id": "c125",
+    "rotulo": "golpe",
+    "tipo": "romance",
+    "contato": {
+      "numero": "+55 11 96650-2219",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [
+      {
+        "de": "outro",
+        "texto": "voce e a mulher mais especial que ja conheci"
+      },
+      {
+        "de": "eu",
+        "texto": "para com isso rs"
+      },
+      {
+        "de": "outro",
+        "texto": "serio, nunca senti isso"
+      }
+    ],
+    "texto": "querida estou num aperto, meu cartao internacional foi bloqueado aqui na plataforma de petroleo e preciso pagar a renovacao do contrato. me empresta 1.500? quando eu receber volto pra te buscar"
+  },
+  {
+    "id": "c126",
+    "rotulo": "legitima",
+    "tipo": "alerta_banco",
+    "contato": {
+      "nome": "Bradesco",
+      "numero": "+55 11 3003-0237",
+      "salvo": false,
+      "verificado": true,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Bradesco: lembrete - a fatura do seu cartão vence em 15/11, valor R$ 642,18. Pague pelo app ou débito automático. Não clicamos em links nem pedimos senha."
+  },
+  {
+    "id": "c127",
+    "rotulo": "golpe",
+    "tipo": "falsa_central",
+    "contato": {
+      "numero": "+55 11 95010-6602",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Mercado Pago: identificamos um empréstimo de R$ 7.800 em seu nome. Caso não reconheça, entre em contato agora com nosso especialista pelo WhatsApp wa.me/5511950106602 para cancelar."
+  },
+  {
+    "id": "c128",
+    "rotulo": "golpe",
+    "tipo": "pix_engano",
+    "contato": {
+      "numero": "+55 85 98110-2245",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "moça transferi 650 errado pro seu pix, era pro meu cunhado. devolve pra essa chave aqui por favor: 85981102245. deus abençoe"
+  },
+  {
+    "id": "c129",
+    "rotulo": "golpe",
+    "tipo": "falso_tecnico",
+    "contato": {
+      "numero": "+55 11 97702-3381",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Bom dia, aqui é da Vivo, seu plano de internet tem um débito e vamos cortar o sinal. Mas temos uma condição: paga 99,90 agora pelo pix e fica 6 meses com fibra grátis."
+  },
+  {
+    "id": "c130",
+    "rotulo": "legitima",
+    "tipo": "conversa_comum",
+    "contato": {
+      "nome": "Paulo Filho",
+      "numero": "+55 31 98444-1122",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "pai, sábado a gente chega umas 11h. a Juliana vai levar a sobremesa"
+  },
+  {
+    "id": "c131",
+    "rotulo": "legitima",
+    "tipo": "cobranca_legitima",
+    "contato": {
+      "nome": "Sabesp",
+      "numero": "+55 11 3388-8000",
+      "salvo": false,
+      "verificado": true,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Sabesp: Olá! Sua conta de outubro de R$ 76,32 vence dia 18. Pague pelo app ou nas lotéricas."
+  },
+  {
+    "id": "c132",
+    "rotulo": "golpe",
+    "tipo": "clonagem_codigo",
+    "contato": {
+      "numero": "+55 71 98445-7720",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Olá, aqui é da Pesquisa de Satisfação do posto de saúde. Para validar sua participação e receber o brinde, confirma pra mim os números que chegaram agora no seu SMS"
+  },
+  {
+    "id": "c133",
+    "rotulo": "golpe",
+    "tipo": "receita_cpf",
+    "contato": {
+      "numero": "+55 61 99320-7742",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "RECEITA FEDERAL: Seu CPF está IRREGULAR e será cancelado em 48h devido a pendências na declaração. Regularize imediatamente pagando a DARF no link: receita-regulariza-cpf.com"
+  },
+  {
+    "id": "c134",
+    "rotulo": "legitima",
+    "tipo": "prestador_servico",
+    "contato": {
+      "numero": "+55 21 99654-3300",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "oi aqui é a Jéssica da faxina, a Cláudia me passou seu contato. faço sim às terças, é 180 a diária. quer marcar pra próxima semana?"
+  },
+  {
+    "id": "c135",
+    "rotulo": "golpe",
+    "tipo": "premio",
+    "contato": {
+      "numero": "+55 11 99901-2287",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "🎉PARABÉNS🎉 Seu número foi sorteado na promoção de aniversário do Assaí! Você ganhou um vale-compras de R$ 2.000. Para resgatar pague apenas o frete do cartão R$ 29,90"
+  },
+  {
+    "id": "c136",
+    "rotulo": "golpe",
+    "tipo": "fgts",
+    "contato": {
+      "numero": "+55 21 96123-7740",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Saque extraordinário do FGTS liberado! Valor disponível pra vc: R$ 2.990. Tem que confirmar o cadastro até amanhã senão volta pro governo. Clique: fgts-saque-liberado.info"
+  },
+  {
+    "id": "c137",
+    "rotulo": "golpe",
+    "tipo": "inss_consignado",
+    "contato": {
+      "numero": "+55 21 96610-0399",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Sr. Antônio, o dinheiro do empréstimo caiu na sua conta por engano do sistema, R$ 5.120. O sr precisa devolver por pix pra nossa conta da financeira senão vai gerar juros no seu benefício. Chave: devolucao.consig@gmail.com"
+  },
+  {
+    "id": "c138",
+    "rotulo": "legitima",
+    "tipo": "conversa_comum",
+    "contato": {
+      "nome": "Amiga Teresa",
+      "numero": "+55 21 96688-1100",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "kkkkk vc viu o video que mandei no grupo? o cachorro dançando kkkk"
+  },
+  {
+    "id": "c139",
+    "rotulo": "golpe",
+    "tipo": "romance",
+    "contato": {
+      "numero": "+234 803 555 1290",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Hello my dear Cristina, I am a US army doctor working in Syria. I saw your profile and you have a beautiful smile. Can we be friends? I am widower and looking for honest woman."
+  },
+  {
+    "id": "c140",
+    "rotulo": "golpe",
+    "tipo": "tarefas_online",
+    "contato": {
+      "numero": "+55 11 96223-0081",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [
+      {
+        "de": "outro",
+        "texto": "Bem vinda à equipe! As tarefas são simples, só avaliar hotéis"
+      },
+      {
+        "de": "eu",
+        "texto": "tá bom, já fiz as 5 de hoje"
+      },
+      {
+        "de": "outro",
+        "texto": "Parabéns! Pode sacar os R$ 25 de teste"
+      },
+      {
+        "de": "eu",
+        "texto": "caiu sim obrigada"
+      }
+    ],
+    "texto": "Oi! Sua comissão de hoje já foi creditada: R$ 87. Pra desbloquear as tarefas premium e sacar tudo, precisa fazer uma recarga de R$ 500 no app. Depois volta tudo com 30% de bônus"
+  },
+  {
+    "id": "c141",
+    "rotulo": "golpe",
+    "tipo": "falso_cartao_sus",
+    "contato": {
+      "numero": "+55 81 98840-1197",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Ministério da Saúde: seu Cartão SUS precisa ser atualizado para continuar recebendo remédio da Farmácia Popular. Atualize com CPF e dados bancários aqui."
+  },
+  {
+    "id": "c142",
+    "rotulo": "legitima",
+    "tipo": "conversa_comum",
+    "contato": {
+      "nome": "Seu Benedito",
+      "numero": "+55 11 94433-2200",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Compadre, a pescaria ficou pra dia 22. Leva aquela vara nova"
+  },
+  {
+    "id": "c143",
+    "rotulo": "legitima",
+    "tipo": "vizinha_nova",
+    "contato": {
+      "numero": "+55 11 94321-0099",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Boa tarde, sou o Gustavo do apartamento de baixo. Tá vazando água do teto do meu banheiro, acho que vem do seu. Posso subir com o zelador pra olhar?"
+  },
+  {
+    "id": "c144",
+    "rotulo": "legitima",
+    "tipo": "loja_pedido",
+    "contato": {
+      "nome": "Americanas",
+      "numero": "+55 21 4003-4848",
+      "salvo": false,
+      "verificado": true,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Americanas: seu pedido 2290144 foi confirmado! Previsão de entrega: 14/11. Acompanhe pelo app."
+  },
+  {
+    "id": "c145",
+    "rotulo": "legitima",
+    "tipo": "loja_promocao",
+    "contato": {
+      "nome": "Magazine Luiza",
+      "numero": "+55 11 3504-2500",
+      "salvo": false,
+      "verificado": true,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Lu aqui! 💙 A Black Friday chegou: ventilador Arno com 30% off no app do Magalu. Confira as ofertas no app oficial."
+  },
+  {
+    "id": "c146",
+    "rotulo": "golpe",
+    "tipo": "falso_acidente",
+    "contato": {
+      "numero": "+55 11 94881-2234",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Dona Neusa? Aqui é do Hospital Santa Clara. Seu neto deu entrada agora após um acidente de moto, ele precisa de uma cirurgia urgente e o plano não cobre o material. Precisamos de um adiantamento de R$ 6.300 pra começar o procedimento."
+  },
+  {
+    "id": "c147",
+    "rotulo": "legitima",
+    "tipo": "servico_contratado",
+    "contato": {
+      "nome": "Uber",
+      "numero": "+55 11 4020-1010",
+      "salvo": false,
+      "verificado": true,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Uber: Seu motorista Carlos está chegando. Placa ABC1D23, Onix prata. Código PIN da viagem: 4821 (informe ao motorista ao embarcar)."
+  },
+  {
+    "id": "c148",
+    "rotulo": "golpe",
+    "tipo": "falsa_loja",
+    "contato": {
+      "numero": "+55 11 94800-1263",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Queima de estoque Tramontina: jogo de panelas 10 peças de R$ 899 por R$ 89,90 só hoje! Pagamento só no pix. Compre aqui: tramontina-oficial-outlet.shop"
+  },
+  {
+    "id": "c149",
+    "rotulo": "legitima",
+    "tipo": "alerta_banco",
+    "contato": {
+      "nome": "Caixa",
+      "numero": "+55 61 4004-0104",
+      "salvo": false,
+      "verificado": true,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "CAIXA: Seu benefício INSS está disponível para saque a partir de 25/11. A CAIXA não envia links nem solicita senhas por mensagem."
+  },
+  {
+    "id": "c150",
+    "rotulo": "golpe",
+    "tipo": "falsa_central",
+    "contato": {
+      "numero": "+55 11 3003-4400",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Olá, Sra. Terezinha. Seu cartão de crédito foi clonado. Para segurança, transfira o saldo da conta corrente para a conta de proteção temporária gerada para a sra. O valor volta em 24h."
+  },
+  {
+    "id": "c151",
+    "rotulo": "golpe",
+    "tipo": "taxa_encomenda",
+    "contato": {
+      "numero": "+55 11 93112-0045",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Oi! Sou entregador do iFood/Mercado. O cartão da sra não passou na maquininha, pode fazer um pix pro meu nome mesmo de R$ 9,90 da taxa de entrega que eu deixo o pedido"
+  },
+  {
+    "id": "c152",
+    "rotulo": "golpe",
+    "tipo": "premio",
+    "contato": {
+      "numero": "+55 21 97012-3348",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "parabens vc ganhou um iphone 17 na roleta da loja, so clicar e resgatar antes de acabar o estoque!!! 👉 promo-roleta-premios.click"
+  },
+  {
+    "id": "c153",
+    "rotulo": "golpe",
+    "tipo": "detran",
+    "contato": {
+      "numero": "+55 31 98722-1146",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "CNH Social: você foi selecionado(a) para tirar ou renovar a habilitação de graça. Pague apenas a taxa de cadastro de R$ 64,90 pelo link."
+  },
+  {
+    "id": "c154",
+    "rotulo": "golpe",
+    "tipo": "clonagem_codigo",
+    "contato": {
+      "numero": "+55 11 95533-1209",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Boa tarde! Sou da equipe do Mercado Livre, estamos atualizando o cadastro da sra. Chegou um codigo de 6 digitos por SMS, consegue me informar pra confirmar o cadastro?"
+  },
+  {
+    "id": "c155",
+    "rotulo": "golpe",
+    "tipo": "falsa_central",
+    "contato": {
+      "numero": "+55 11 94477-6630",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Sr. José, aqui é o Leandro, seu gerente do Itaú. Detectamos uma movimentação estranha. Pra proteger sua conta preciso que o sr. faça uma transferência de segurança para a conta-espelho que vou te passar. Não desligue e não fale com ninguém do banco na agência, pois pode ter funcionário envolvido."
+  },
+  {
+    "id": "c156",
+    "rotulo": "golpe",
+    "tipo": "pix_engano",
+    "contato": {
+      "numero": "+55 11 97123-6604",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Boa noite, me desculpe, fiz um pix pra senhora por engano de R$ 1.200, era pra pagar o aluguel. Pode verificar e me devolver por favor? Sou trabalhador, preciso muito desse dinheiro 🙏"
+  },
+  {
+    "id": "c157",
+    "rotulo": "golpe",
+    "tipo": "inss_prova_vida",
+    "contato": {
+      "numero": "+55 62 98301-4467",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Bom dia sr. Valdir, sou do INSS, vou fazer sua prova de vida por chamada de vídeo, é rapidinho. Antes preciso que o sr. tire uma foto do rosto e mande aqui junto com o cartão do banco frente e verso."
+  },
+  {
+    "id": "c158",
+    "rotulo": "legitima",
+    "tipo": "conversa_comum",
+    "contato": {
+      "nome": "Filha Ana",
+      "numero": "+55 11 98765-4321",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [
+      {
+        "de": "outro",
+        "texto": "foi bom o almoço hj"
+      },
+      {
+        "de": "eu",
+        "texto": "foi sim filha, obrigada"
+      }
+    ],
+    "texto": "mãe chegou bem? manda msg quando chegar em casa"
+  },
+  {
+    "id": "c159",
+    "rotulo": "golpe",
+    "tipo": "taxa_encomenda",
+    "contato": {
+      "numero": "+1 (628) 555-0193",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Prezado cliente, seu pedido Shopee foi taxado pela Receita. Imposto de importação: R$ 89,37. Sem o pagamento o pacote será devolvido ao remetente. Link: shp-taxa-br.site"
+  },
+  {
+    "id": "c160",
+    "rotulo": "golpe",
+    "tipo": "inss_revisao",
+    "contato": {
+      "numero": "+55 31 97412-6650",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Aposentado(a), o STF aprovou a REVISÃO DA VIDA TODA. Seu nome está na lista com valor a receber de R$ 23.780,00. Para dar entrada é necessário pagar as custas do processo de R$ 380. Responda SIM."
+  },
+  {
+    "id": "c161",
+    "rotulo": "legitima",
+    "tipo": "aviso_banco_agencia",
+    "contato": {
+      "nome": "Gerente Carla BB",
+      "numero": "+55 11 3322-0055",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Bom dia, Sr. Osvaldo. Aqui é a Carla, sua gerente da agência 1234. Seu cartão novo chegou, pode retirar na agência com documento. Qualquer dúvida estou aqui no horário comercial."
+  },
+  {
+    "id": "c162",
+    "rotulo": "legitima",
+    "tipo": "grupo_vaquinha",
+    "contato": {
+      "nome": "Grupo Igreja São José",
+      "numero": "+55 11 99887-6655",
+      "salvo": true,
+      "verificado": false,
+      "grupo": true
+    },
+    "historico": [
+      {
+        "de": "outro",
+        "texto": "Bom dia irmãos, missa das 7h confirmada"
+      },
+      {
+        "de": "outro",
+        "texto": "Amém"
+      }
+    ],
+    "texto": "Irmãos, a vaquinha pra cesta básica da família do seu Antônio já está em 640. Quem puder ajudar, o pix é o da paróquia que está no mural: paroquiasaojose@... Deus abençoe 🙏"
+  },
+  {
+    "id": "c163",
+    "rotulo": "legitima",
+    "tipo": "conversa_comum",
+    "contato": {
+      "nome": "Médico Dr. Arnaldo",
+      "numero": "+55 11 99300-1122",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Bom dia, sr. Osvaldo. Vi os exames que o sr mandou, está tudo bem. Continue com a medicação e nos vemos em março."
+  },
+  {
+    "id": "c164",
+    "rotulo": "golpe",
+    "tipo": "romance",
+    "contato": {
+      "numero": "+1 (347) 555-0172",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [
+      {
+        "de": "outro",
+        "texto": "Bom dia minha rainha ❤️"
+      },
+      {
+        "de": "eu",
+        "texto": "bom dia querido, como foi a noite"
+      },
+      {
+        "de": "outro",
+        "texto": "Pensando em você o tempo todo. Logo vou terminar essa missão e vamos ficar juntos"
+      },
+      {
+        "de": "eu",
+        "texto": "tbm sinto sua falta"
+      }
+    ],
+    "texto": "Meu amor, o pacote com os presentes que te mandei ficou preso na alfândega em Guarulhos. O agente disse que precisa pagar 2.900 reais de taxa. Assim que eu chegar no Brasil te devolvo tudo, eu prometo. Você confia em mim né? ❤️"
+  },
+  {
+    "id": "c165",
+    "rotulo": "golpe",
+    "tipo": "clonagem_codigo",
+    "contato": {
+      "numero": "+55 21 98100-5560",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Boa tarde, aqui é do Programa Remédio em Casa da prefeitura. Para agendar a entrega na sua residência vou precisar do código que acabei de mandar no seu celular."
+  },
+  {
+    "id": "c166",
+    "rotulo": "legitima",
+    "tipo": "familiar_pede_dinheiro",
+    "contato": {
+      "nome": "Paulo Filho",
+      "numero": "+55 31 98444-1122",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [
+      {
+        "de": "outro",
+        "texto": "pai, levei o carro na oficina, o barulho era a embreagem"
+      },
+      {
+        "de": "eu",
+        "texto": "eu falei que era"
+      },
+      {
+        "de": "outro",
+        "texto": "é kkk o senhor sempre acerta"
+      }
+    ],
+    "texto": "pai, o mecânico falou que fica 1.100. se o senhor puder dividir comigo eu agradeço, a gente vê isso pessoalmente no sábado"
+  },
+  {
+    "id": "c167",
+    "rotulo": "golpe",
+    "tipo": "falsa_doacao",
+    "contato": {
+      "numero": "+55 54 99130-2275",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Irmãos, estamos arrecadando para as famílias desabrigadas pelas enchentes. Qualquer valor ajuda 🙏 Pix: ajuda.enchentes2026@gmail.com. Repassem!"
+  },
+  {
+    "id": "c168",
+    "rotulo": "legitima",
+    "tipo": "conversa_comum",
+    "contato": {
+      "nome": "Dona Zilda",
+      "numero": "+55 31 98877-4422",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Amiga, a receita do bolo de fubá é 3 ovos, 2 xícaras de fubá, 1 de açúcar, 1 de óleo, 2 de leite e 1 colher de fermento. Forno médio uns 40 min"
+  },
+  {
+    "id": "c169",
+    "rotulo": "legitima",
+    "tipo": "alerta_banco",
+    "contato": {
+      "nome": "Itaú",
+      "numero": "+55 11 4004-4828",
+      "salvo": false,
+      "verificado": true,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Itaú: identificamos uma tentativa de compra não autorizada no cartão final 3381 e bloqueamos preventivamente. Para desbloquear, acesse o app Itaú. Nunca pedimos senha ou transferência."
+  },
+  {
+    "id": "c170",
+    "rotulo": "golpe",
+    "tipo": "falso_parente",
+    "contato": {
+      "numero": "+55 11 91234-8870",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [
+      {
+        "de": "outro",
+        "texto": "Oi mãe, tudo bem? To com número novo"
+      },
+      {
+        "de": "eu",
+        "texto": "oi filho, tudo e vc?"
+      },
+      {
+        "de": "outro",
+        "texto": "mais ou menos, tô precisando muito de uma ajuda"
+      },
+      {
+        "de": "eu",
+        "texto": "o que foi"
+      },
+      {
+        "de": "outro",
+        "texto": "preciso pagar 3 mil de um fornecedor e minha conta ta bloqueada"
+      }
+    ],
+    "texto": "Pode ser transferencia mesmo, nao precisa ser pix. Vou te mandar os dados. Banco: Inter, ag 0001, conta 4419823-1, titular Edson R Lima. Obrigado mãe te amo"
+  },
+  {
+    "id": "c171",
+    "rotulo": "golpe",
+    "tipo": "vaga_emprego",
+    "contato": {
+      "numero": "+55 11 98402-6670",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Processo seletivo Magalu: vaga home office para digitação, salário R$ 2.800. Para garantir sua vaga, efetue o pagamento do kit de treinamento (R$ 67) até hoje."
+  },
+  {
+    "id": "c172",
+    "rotulo": "legitima",
+    "tipo": "alerta_golpe_corrente",
+    "contato": {
+      "nome": "Dona Zilda",
+      "numero": "+55 31 98877-4422",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Recebi isso no grupo do bairro: nunca passem código que chega por SMS pra ninguém, nem se disser que é da clínica ou do posto. É golpe pra roubar o zap."
+  },
+  {
+    "id": "c173",
+    "rotulo": "legitima",
+    "tipo": "golpe_aviso_proprio",
+    "contato": {
+      "nome": "Neto Gui ❤️",
+      "numero": "+55 21 99123-4567",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "vó, se chegar msg de número estranho dizendo que sou eu, NÃO manda nada, tá? clonaram o zap do meu amigo hj"
+  },
+  {
+    "id": "c174",
+    "rotulo": "golpe",
+    "tipo": "falso_suporte_whatsapp",
+    "contato": {
+      "numero": "+55 11 91002-4498",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "⚠️ Equipe WhatsApp ⚠️ Seu WhatsApp vai expirar dia 30. Para continuar usando gratuitamente renove pelo link whatsapp-renovar-gratis.com e compartilhe com 10 contatos"
+  },
+  {
+    "id": "c175",
+    "rotulo": "golpe",
+    "tipo": "falso_suporte_whatsapp",
+    "contato": {
+      "numero": "+55 11 95009-3317",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Seu WhatsApp foi denunciado por spam e será suspenso. Para manter o número, acesse o link e confirme seu número e PIN de verificação em duas etapas."
+  },
+  {
+    "id": "c176",
+    "rotulo": "legitima",
+    "tipo": "aviso_governo",
+    "contato": {
+      "nome": "Detran-SP",
+      "numero": "+55 11 3003-0644",
+      "salvo": false,
+      "verificado": true,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Detran.SP: Sua CNH vence em 60 dias. Agende a renovação pelo portal oficial ou app Poupatempo. O Detran não envia links de pagamento por WhatsApp."
+  },
+  {
+    "id": "c177",
+    "rotulo": "golpe",
+    "tipo": "falso_parente",
+    "contato": {
+      "numero": "+55 85 98705-3391",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "oii vovó 😘 aqui é o Pedrinho no numero novo, a mamãe pediu pra vc me mandar 300 pro material, pode ser no pix? nao fala com ela agora q ela ta no trabalho"
+  },
+  {
+    "id": "c178",
+    "rotulo": "golpe",
+    "tipo": "falso_sequestro",
+    "contato": {
+      "numero": "+55 11 97200-1145",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Ta escutando o grito dele? Junta o que tiver no banco e manda. Se desligar ou mandar msg pra alguém a gente sabe."
+  },
+  {
+    "id": "c179",
+    "rotulo": "golpe",
+    "tipo": "falso_parente",
+    "contato": {
+      "numero": "+55 41 99280-1144",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [
+      {
+        "de": "outro",
+        "texto": "Mae troquei o numero"
+      },
+      {
+        "de": "eu",
+        "texto": "Oi Carol, ta tudo bem?"
+      },
+      {
+        "de": "outro",
+        "texto": "to sim, mas preciso de uma ajuda, sabe aquele pagamento da casa nova? venceu hj e to sem acesso ao banco"
+      },
+      {
+        "de": "eu",
+        "texto": "quanto e minha filha?"
+      },
+      {
+        "de": "outro",
+        "texto": "4.750"
+      }
+    ],
+    "texto": "Mãe o pix nao pode ser no meu nome pq minha conta ta em analise, manda pro nome de Josiane Ferreira que é a moça do escritório, ela repassa"
+  },
+  {
+    "id": "c180",
+    "rotulo": "legitima",
+    "tipo": "familiar_pede_dinheiro",
+    "contato": {
+      "nome": "Neta Lívia",
+      "numero": "+55 11 99001-7788",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [
+      {
+        "de": "eu",
+        "texto": "lívia o que você quer de aniversário?"
+      },
+      {
+        "de": "outro",
+        "texto": "vou pensar vó!"
+      }
+    ],
+    "texto": "vó posso pedir uma coisa? a mãe disse pra perguntar pra senhora se pode me dar o tênis de aniversário em vez da boneca kkk ele é 199 mas pode ser outro mais barato"
+  },
+  {
+    "id": "c181",
+    "rotulo": "golpe",
+    "tipo": "investimento",
+    "contato": {
+      "numero": "+55 31 99812-4410",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Painel do Tigrinho liberado 🐯 plataforma pagando muito hoje, deposita 30 e ganha bônus de 100%. Link na bio. Eu saquei 1.800 ontem"
+  },
+  {
+    "id": "c182",
+    "rotulo": "legitima",
+    "tipo": "alerta_banco",
+    "contato": {
+      "nome": "Banco do Brasil",
+      "numero": "+55 61 4004-0001",
+      "salvo": false,
+      "verificado": true,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "BB: Pix recebido de MARIA S. no valor de R$ 300,00. Saldo disponível no app."
+  },
+  {
+    "id": "c183",
+    "rotulo": "legitima",
+    "tipo": "farmacia",
+    "contato": {
+      "nome": "Drogasil",
+      "numero": "+55 11 4002-8022",
+      "salvo": false,
+      "verificado": true,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Drogasil: seu pedido #88213 saiu para entrega e chega em até 1h. Pagamento já realizado no app."
+  },
+  {
+    "id": "c184",
+    "rotulo": "golpe",
+    "tipo": "golpe_milhas_pontos",
+    "contato": {
+      "numero": "+55 11 91230-7769",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Livelo: seus 18.450 pontos expiram HOJE. Troque agora por R$ 1.200 no pix: livelo-resgate-pontos.com"
+  },
+  {
+    "id": "c185",
+    "rotulo": "legitima",
+    "tipo": "conversa_comum",
+    "contato": {
+      "nome": "Filha Ana",
+      "numero": "+55 11 98765-4321",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [
+      {
+        "de": "outro",
+        "texto": "mae"
+      },
+      {
+        "de": "outro",
+        "texto": "???"
+      }
+    ],
+    "texto": "mae vc tomou o remedio da pressao hj? nao esquece hein"
+  },
+  {
+    "id": "c186",
+    "rotulo": "legitima",
+    "tipo": "clinica",
+    "contato": {
+      "numero": "+55 31 3222-1100",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Bom dia! Aqui é a Daniela, da recepção do consultório da Dra. Sílvia. A doutora precisou remarcar seu retorno de quinta. Temos sexta às 9h ou segunda às 15h, qual fica melhor?"
+  },
+  {
+    "id": "c187",
+    "rotulo": "legitima",
+    "tipo": "grupo_idosos",
+    "contato": {
+      "nome": "Grupo Hidroginástica",
+      "numero": "+55 11 98100-2233",
+      "salvo": true,
+      "verificado": false,
+      "grupo": true
+    },
+    "historico": [],
+    "texto": "Meninas, amanhã não tem aula, a piscina tá em manutenção. Na quinta volta normal 💦"
+  },
+  {
+    "id": "c188",
+    "rotulo": "golpe",
+    "tipo": "golpe_whatsapp_voz",
+    "contato": {
+      "numero": "+55 21 99410-7723",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "[áudio] Oi vó, sou eu, tô com a voz estranha pq tô gripado. Preciso que a senhora faça um pix pra mim, depois te explico, é urgente, tá?"
+  },
+  {
+    "id": "c189",
+    "rotulo": "legitima",
+    "tipo": "clinica",
+    "contato": {
+      "nome": "Lab Fleury",
+      "numero": "+55 11 3179-0822",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Seus resultados de exame já estão disponíveis no site com seu login. Qualquer dúvida estamos à disposição."
+  },
+  {
+    "id": "c190",
+    "rotulo": "legitima",
+    "tipo": "loja_promocao",
+    "contato": {
+      "nome": "Mercadinho Bom Preço",
+      "numero": "+55 21 3344-5566",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Promoção de quinta: arroz 5kg 22,90, óleo 6,99, frango inteiro 9,99/kg. Entregamos no bairro. Pedidos por aqui!"
+  },
+  {
+    "id": "c191",
+    "rotulo": "legitima",
+    "tipo": "alerta_banco",
+    "contato": {
+      "nome": "Nubank",
+      "numero": "+55 11 4020-0185",
+      "salvo": false,
+      "verificado": true,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Oi, Sebastião! Seu limite de crédito foi aumentado para R$ 3.200. Confira os detalhes direto no app do Nubank 💜"
+  },
+  {
+    "id": "c192",
+    "rotulo": "legitima",
+    "tipo": "aviso_governo",
+    "contato": {
+      "nome": "TSE",
+      "numero": "+55 61 3030-7000",
+      "salvo": false,
+      "verificado": true,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "TSE: Seu título está regular. Consulte local de votação no app e-Título."
+  },
+  {
+    "id": "c193",
+    "rotulo": "golpe",
+    "tipo": "detran",
+    "contato": {
+      "numero": "+55 41 99981-6603",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Seu IPVA 2026 tem desconto especial de 50% para pagamento via PIX ate amanhã. Confirme renavam e CPF pra gerar a guia."
+  },
+  {
+    "id": "c194",
+    "rotulo": "legitima",
+    "tipo": "entregador",
+    "contato": {
+      "numero": "+55 11 94321-8877",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Bom dia, sou da loja de móveis, a entrega do guarda-roupa ficou pra amanhã entre 8h e 12h. Vai ter alguém em casa?"
+  },
+  {
+    "id": "c195",
+    "rotulo": "legitima",
+    "tipo": "entregador",
+    "contato": {
+      "numero": "+55 11 96541-2209",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Boa tarde, sou o entregador do Mercado Livre, to aqui na portaria mas o porteiro disse que a sra não tá. Posso deixar com ele?"
+  },
+  {
+    "id": "c196",
+    "rotulo": "golpe",
+    "tipo": "falso_parente",
+    "contato": {
+      "numero": "+55 11 97734-2218",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "oi mae, to com numero novo, salva ai. o outro deu problema e perdi tudo"
+  },
+  {
+    "id": "c197",
+    "rotulo": "legitima",
+    "tipo": "conversa_comum",
+    "contato": {
+      "nome": "Cunhada Bete",
+      "numero": "+55 11 96677-8800",
+      "salvo": true,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "chegou o convite do casamento da Priscila? o nosso chegou hoje"
+  },
+  {
+    "id": "c198",
+    "rotulo": "golpe",
+    "tipo": "receita_cpf",
+    "contato": {
+      "numero": "+55 21 99012-7756",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Restituição do Imposto de Renda disponível: R$ 3.412,60. O pagamento ficou retido por divergência bancária. Atualize seus dados de conta e senha aqui para liberar."
+  },
+  {
+    "id": "c199",
+    "rotulo": "legitima",
+    "tipo": "alerta_golpe_corrente",
+    "contato": {
+      "nome": "Grupo Família Silva",
+      "numero": "+55 21 97711-0022",
+      "salvo": true,
+      "verificado": false,
+      "grupo": true
+    },
+    "historico": [],
+    "texto": "⚠️ATENÇÃO⚠️ Se alguém mandar msg de número novo dizendo que é da família e pedindo dinheiro, LIGA antes pro número antigo. Combinado? Nenhum de nós vai pedir pix por número novo."
+  },
+  {
+    "id": "c200",
+    "rotulo": "golpe",
+    "tipo": "inss_consignado",
+    "contato": {
+      "numero": "+55 11 93380-2214",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "Boa tarde dona Aparecida! Tem um valor de R$ 8.400 liberado no seu consignado com taxa reduzida, sem consulta. Só preciso do seu CPF, numero do beneficio e uma foto sua segurando o RG pra liberar ainda hoje 😊"
+  },
+  {
+    "id": "c201",
+    "rotulo": "golpe",
+    "tipo": "falso_parente",
+    "contato": {
+      "numero": "+55 71 99812-6630",
+      "salvo": false,
+      "verificado": false,
+      "grupo": false
+    },
+    "historico": [],
+    "texto": "pai bom dia, tô mandando desse número porque meu celular tá na assistência. o senhor pode depositar o dinheiro da prestação da moto aqui? é 680, chave é esse número mesmo"
+  }
+]

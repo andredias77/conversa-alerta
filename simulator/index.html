@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulador de Mensagens</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Lista de conversas -->
+    <aside class="lista" aria-label="Conversas">
+      <header class="lista-topo">
+        <div class="eu-avatar" aria-hidden="true">M</div>
+        <div>
+          <strong>Maria Aparecida</strong>
+          <small>Simulador de mensagens</small>
+        </div>
+      </header>
+      <div class="busca"><input type="search" placeholder="Pesquisar conversa" aria-label="Pesquisar conversa" id="busca"></div>
+      <ul id="conversas" class="conversas"></ul>
+    </aside>
+
+    <!-- Conversa aberta (estrutura compatível com o WhatsApp Web) -->
+    <main id="main" class="conversa" aria-live="polite">
+      <header class="conversa-topo" id="cabecalho">
+        <div class="avatar" id="cab-avatar" aria-hidden="true"></div>
+        <div class="cab-info">
+          <span dir="auto" class="cab-titulo" id="cab-titulo" title=""></span>
+          <span class="cab-sub" id="cab-sub"></span>
+        </div>
+      </header>
+      <div class="faixa-desconhecido" id="faixa-desconhecido" hidden>
+        Este número não está na sua agenda.
+      </div>
+      <div class="mensagens" id="mensagens" role="application"></div>
+      <div class="digitando" id="digitando" hidden><span></span><span></span><span></span></div>
+      <footer class="compositor">
+        <input id="caixa" type="text" placeholder="Escreva uma mensagem" aria-label="Escreva uma mensagem" autocomplete="off">
+        <button id="enviar" class="botao-enviar" aria-label="Enviar">Enviar</button>
+      </footer>
+      <div class="vazio" id="vazio">
+        <p>Escolha uma conversa à esquerda ou toque um cenário no painel do apresentador.</p>
+      </div>
+    </main>
+
+    <!-- Painel do apresentador -->
+    <aside class="painel" id="painel" aria-label="Painel do apresentador">
+      <header class="painel-topo">
+        <h2>Painel do apresentador</h2>
+        <button class="painel-fechar" id="painel-alternar" aria-expanded="true" aria-controls="painel-corpo">Esconder</button>
+      </header>
+      <div class="painel-corpo" id="painel-corpo">
+        <section>
+          <h3>Conversas prontas</h3>
+          <select id="ap-cenario" aria-label="Escolha um cenário"></select>
+          <div class="linha-botoes">
+            <button id="ap-tocar" class="primario">Tocar conversa</button>
+            <button id="ap-proxima">Próxima mensagem</button>
+          </div>
+          <p class="dica" id="ap-progresso">Escolha um cenário e toque.</p>
+        </section>
+
+        <section>
+          <h3>Escrever como o outro lado</h3>
+          <p class="dica">A mensagem chega na conversa aberta, como se o contato tivesse enviado.</p>
+          <textarea id="ap-texto" rows="4" placeholder="Ex.: Oi mãe, troquei de número. Me faz um pix?"></textarea>
+          <button id="ap-enviar-outro" class="primario largo">Receber esta mensagem</button>
+          <div class="linha-botoes">
+            <button id="ap-novo-desconhecido">Nova conversa com número desconhecido</button>
+          </div>
+          <label class="interruptor"><input type="checkbox" id="ap-salvo"> Contato salvo na agenda</label>
+        </section>
+
+        <section>
+          <h3>Por que esse resultado?</h3>
+          <p class="dica">O que o motor da extensão levou em conta na última mensagem analisada.</p>
+          <div id="ap-explicacao" class="explicacao"><p class="dica">Nenhuma mensagem analisada ainda.</p></div>
+        </section>
+      </div>
+    </aside>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

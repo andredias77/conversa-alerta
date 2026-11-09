@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Conversa Alerta",
+  "version": "1.0.0",
+  "description": "Mostra, em cada mensagem recebida no WhatsApp Web, a chance de ser golpe. Tudo é analisado no seu computador.",
+  "permissions": ["storage"],
+  "background": { "service_worker": "fundo.js", "type": "module" },
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*", "http://localhost/*", "http://127.0.0.1/*"],
+      "js": ["conteudo.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["engine/*", "modulos/*", "fontes/*"],
+      "matches": ["https://web.whatsapp.com/*", "http://localhost/*", "http://127.0.0.1/*"]
+    }
+  ],
+  "action": { "default_popup": "opcoes.html", "default_title": "Conversa Alerta", "default_icon": { "16": "icones/16.png", "48": "icones/48.png", "128": "icones/128.png" } },
+  "options_page": "opcoes.html",
+  "icons": { "16": "icones/16.png", "48": "icones/48.png", "128": "icones/128.png" }
+}

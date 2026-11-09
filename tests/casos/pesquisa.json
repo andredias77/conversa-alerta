@@ -1,0 +1,931 @@
+[
+ {
+  "id": "p00-2.1",
+  "fonte": "pesquisa 2.1 Falso filho/parente: \"troquei de número\"",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 94000-1000",
+   "salvo": false
+  },
+  "texto": "oi mae tudo bem? esse é meu numero novo, pode salvar e apagar o outro 😘"
+ },
+ {
+  "id": "p01-2.1",
+  "fonte": "pesquisa 2.1 Falso filho/parente: \"troquei de número\"",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 94037-1091",
+   "salvo": false
+  },
+  "texto": "mãe to com um probleminha, meu app do banco bloqueou pq troquei de cel, tenho um boleto pra pagar hj ainda de 1.870, consegue fazer um pix pra mim que amanha te devolvo? é na chave do rapaz da loja"
+ },
+ {
+  "id": "p02-2.1",
+  "fonte": "pesquisa 2.1 Falso filho/parente: \"troquei de número\"",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 94074-1182",
+   "salvo": false
+  },
+  "texto": "pai nao consigo atender agora to numa reuniao, faz pra mim por favor, depois te explico. me manda o comprovante"
+ },
+ {
+  "id": "p03-2.2",
+  "fonte": "pesquisa 2.2 Clonagem do WhatsApp pelo código de 6 dígitos",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 94111-1273",
+   "salvo": false
+  },
+  "texto": "oi! desculpa, mandei um codigo de 6 digitos pro seu numero sem querer, pode me passar? é urgente"
+ },
+ {
+  "id": "p04-2.2",
+  "fonte": "pesquisa 2.2 Clonagem do WhatsApp pelo código de 6 dígitos",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 94148-1364",
+   "salvo": false
+  },
+  "texto": "Olá, aqui é do suporte WhatsApp. Detectamos atividade incomum na sua conta. Para evitar o bloqueio, informe o código que você recebeu por SMS."
+ },
+ {
+  "id": "p05-2.2",
+  "fonte": "pesquisa 2.2 Clonagem do WhatsApp pelo código de 6 dígitos",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 94185-1455",
+   "salvo": false
+  },
+  "texto": "Bom dia sra, é da UBS, estamos atualizando o cadastro da vacina, vai chegar um codigo no seu celular, me fala ele pra confirmar"
+ },
+ {
+  "id": "p06-2.3",
+  "fonte": "pesquisa 2.3 Falso funcionário do banco / falsa central de segurança / falso gerente",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 94222-1546",
+   "salvo": false
+  },
+  "texto": "BANCO Compra de R$ 4.789,00 aprovada no cartão final 4421 em MAGAZINE. Não reconhece? Ligue 0800 591 2210"
+ },
+ {
+  "id": "p07-2.3",
+  "fonte": "pesquisa 2.3 Falso funcionário do banco / falsa central de segurança / falso gerente",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 94259-1637",
+   "salvo": false
+  },
+  "texto": "Sr. José, aqui é a Carla da central de segurança do seu banco. Identificamos um pix de R$ 2.300 saindo da sua conta. Foi o senhor? Se não foi preciso fazer o procedimento de estorno agora pra não perder o valor"
+ },
+ {
+  "id": "p08-2.3",
+  "fonte": "pesquisa 2.3 Falso funcionário do banco / falsa central de segurança / falso gerente",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 94296-1728",
+   "salvo": false
+  },
+  "texto": "Para proteger seu saldo vamos transferir para uma conta segura temporária. Me informe o código que chegou no seu celular para confirmar"
+ },
+ {
+  "id": "p09-2.4",
+  "fonte": "pesquisa 2.4 Falsa taxa de encomenda (Correios / transportadora / \"taxa das blusinhas\")",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 94333-1819",
+   "salvo": false
+  },
+  "texto": "CORREIOS: Seu objeto BR38271xxxBR foi retido para fiscalizacao. Pague a taxa de R$ 39,90 ate hoje para evitar devolucao: correios-rastreio.online/a8f2"
+ },
+ {
+  "id": "p10-2.4",
+  "fonte": "pesquisa 2.4 Falsa taxa de encomenda (Correios / transportadora / \"taxa das blusinhas\")",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 94370-1910",
+   "salvo": false
+  },
+  "texto": "Olá! sua encomenda nao pode ser entregue por endereço incompleto. Atualize em: bit.ly/x8Kq2"
+ },
+ {
+  "id": "p11-2.4",
+  "fonte": "pesquisa 2.4 Falsa taxa de encomenda (Correios / transportadora / \"taxa das blusinhas\")",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 94407-2001",
+   "salvo": false
+  },
+  "texto": "Sua compra internacional foi tributada. Regularize via PIX copia e cola abaixo"
+ },
+ {
+  "id": "p12-2.5",
+  "fonte": "pesquisa 2.5 Falso empréstimo consignado / portabilidade / \"devolução de desconto do INSS\"",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 94444-2092",
+   "salvo": false
+  },
+  "texto": "Aposentado(a) INSS: o sr(a) tem direito a reduzir a parcela do seu consignado. Portabilidade aprovada com liberação de troco de R$ 6.400. Me chame aqui pra finalizar"
+ },
+ {
+  "id": "p13-2.5",
+  "fonte": "pesquisa 2.5 Falso empréstimo consignado / portabilidade / \"devolução de desconto do INSS\"",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 94481-2183",
+   "salvo": false
+  },
+  "texto": "Dona Maria, caiu na sua conta R$ 3.250 de um emprestimo que foi feito por engano no seu nome. Pra cancelar a sra precisa devolver pelo pix abaixo, senao vai descontar 84x no seu beneficio"
+ },
+ {
+  "id": "p14-2.5",
+  "fonte": "pesquisa 2.5 Falso empréstimo consignado / portabilidade / \"devolução de desconto do INSS\"",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 94518-2274",
+   "salvo": false
+  },
+  "texto": "Você tem valores a receber da devolução dos descontos indevidos do INSS. Para liberar é necessário pagar a taxa de R$ 147,00 de custas"
+ },
+ {
+  "id": "p15-2.6",
+  "fonte": "pesquisa 2.6 Falsa \"prova de vida\" do INSS / benefício bloqueado",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 94555-2365",
+   "salvo": false
+  },
+  "texto": "INSS INFORMA: Seu beneficio sera BLOQUEADO em 48h por falta de prova de vida. Regularize agora: inss-provadevida.com/a8f2"
+ },
+ {
+  "id": "p16-2.6",
+  "fonte": "pesquisa 2.6 Falsa \"prova de vida\" do INSS / benefício bloqueado",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 94592-2456",
+   "salvo": false
+  },
+  "texto": "Sr(a) aposentado(a), para manter seu pagamento envie foto do documento e uma selfie segurando o documento para validacao"
+ },
+ {
+  "id": "p17-2.6",
+  "fonte": "pesquisa 2.6 Falsa \"prova de vida\" do INSS / benefício bloqueado",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 94629-2547",
+   "salvo": false
+  },
+  "texto": "Um servidor do INSS irá até sua residência amanhã para realizar a prova de vida. Confirme seu endereço e CPF"
+ },
+ {
+  "id": "p18-2.7",
+  "fonte": "pesquisa 2.7 Falso prêmio / sorteio / \"Nota Fiscal premiada\" / brinde",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 94666-2638",
+   "salvo": false
+  },
+  "texto": "PARABÉNS!!! Seu CPF foi sorteado na promoção de aniversário e você ganhou R$ 5.000. Para resgatar pague a taxa de validação de R$ 49,90"
+ },
+ {
+  "id": "p19-2.7",
+  "fonte": "pesquisa 2.7 Falso prêmio / sorteio / \"Nota Fiscal premiada\" / brinde",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 94703-2729",
+   "salvo": false
+  },
+  "texto": "Você ganhou um kit de presente da sua farmacia! confirme o endereço de entrega no link e pague somente o frete"
+ },
+ {
+  "id": "p20-2.7",
+  "fonte": "pesquisa 2.7 Falso prêmio / sorteio / \"Nota Fiscal premiada\" / brinde",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 94740-2820",
+   "salvo": false
+  },
+  "texto": "Compartilhe essa mensagem com 10 contatos para liberar seu premio de R$ 1.000 no pix"
+ },
+ {
+  "id": "p21-2.8",
+  "fonte": "pesquisa 2.8 Falsa vaga de emprego / \"renda extra\" / curtir vídeos (golpe da tarefa)",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+1 (305) 555-0142",
+   "salvo": false
+  },
+  "texto": "Olá! Sou Juliana da agência MKT Digital, vi seu perfil e temos uma vaga home office. Você só precisa curtir vídeos no YouTube e ganha R$ 20 por tarefa. Tem interesse?"
+ },
+ {
+  "id": "p22-2.8",
+  "fonte": "pesquisa 2.8 Falsa vaga de emprego / \"renda extra\" / curtir vídeos (golpe da tarefa)",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 94814-3002",
+   "salvo": false
+  },
+  "texto": "Parabéns, você concluiu 3 tarefas! Para liberar sua comissão de R$ 480 faça a tarefa VIP de R$ 200 que retorna 30%"
+ },
+ {
+  "id": "p23-2.8",
+  "fonte": "pesquisa 2.8 Falsa vaga de emprego / \"renda extra\" / curtir vídeos (golpe da tarefa)",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 94851-3093",
+   "salvo": false
+  },
+  "texto": "Me passa sua chave pix pra eu enviar seu primeiro pagamento de R$ 15 🙂"
+ },
+ {
+  "id": "p24-2.9",
+  "fonte": "pesquisa 2.9 Golpe do Pix errado (\"mandei por engano, devolve\")",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 94888-3184",
+   "salvo": false
+  },
+  "texto": "oi boa tarde, fiz um pix de 350 pra senhora por engano, era pra minha cliente, consegue devolver? pode mandar nessa chave aqui que é da minha esposa"
+ },
+ {
+  "id": "p25-2.9",
+  "fonte": "pesquisa 2.9 Golpe do Pix errado (\"mandei por engano, devolve\")",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 94925-3275",
+   "salvo": false
+  },
+  "texto": "moça por favor me ajuda, mandei errado o dinheiro do aluguel, olha o comprovante 🙏 devolve pfv"
+ },
+ {
+  "id": "p26-2.9",
+  "fonte": "pesquisa 2.9 Golpe do Pix errado (\"mandei por engano, devolve\")",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 94962-3366",
+   "salvo": false
+  },
+  "texto": "já te mandei o comprovante, se nao devolver vou ter que registrar BO"
+ },
+ {
+  "id": "p27-2.10",
+  "fonte": "pesquisa 2.10 Golpe do Pix agendado / comprovante falso (quando o idoso vende algo)",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 94999-3457",
+   "salvo": false
+  },
+  "texto": "Pronto, fiz o pix, segue o comprovante. Meu motorista já passa aí pra buscar"
+ },
+ {
+  "id": "p28-2.10",
+  "fonte": "pesquisa 2.10 Golpe do Pix agendado / comprovante falso (quando o idoso vende algo)",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 95036-3548",
+   "salvo": false
+  },
+  "texto": "o banco ta demorando pra cair mas ja ta agendado ok, pode liberar a mercadoria"
+ },
+ {
+  "id": "p29-2.11",
+  "fonte": "pesquisa 2.11 Falsa cobrança / boleto falso",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 95073-3639",
+   "salvo": false
+  },
+  "texto": "Prezado cliente, identificamos fatura em atraso. Para evitar o corte de energia, pague o boleto atualizado em anexo com 30% de desconto até hoje"
+ },
+ {
+  "id": "p30-2.11",
+  "fonte": "pesquisa 2.11 Falsa cobrança / boleto falso",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 95110-3730",
+   "salvo": false
+  },
+  "texto": "Segue 2ª via do seu plano de saúde, o código de barras mudou por causa da troca de banco"
+ },
+ {
+  "id": "p31-2.12",
+  "fonte": "pesquisa 2.12 Detran / multa / CNH suspensa / IPVA",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 95147-3821",
+   "salvo": false
+  },
+  "texto": "DETRAN: Sua CNH sera suspensa por pontuacao. Evite a suspensao pagando a multa com 40% desconto ate 23:59: detran-regulariza.com"
+ },
+ {
+  "id": "p32-2.12",
+  "fonte": "pesquisa 2.12 Detran / multa / CNH suspensa / IPVA",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 95184-3912",
+   "salvo": false
+  },
+  "texto": "SENATRAN informa: infração de trânsito pendente no seu CPF. Regularize: gov-br.multas-online.xyz"
+ },
+ {
+  "id": "p33-2.12",
+  "fonte": "pesquisa 2.12 Detran / multa / CNH suspensa / IPVA",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 95221-4003",
+   "salvo": false
+  },
+  "texto": "IPVA 2026 com 15% de desconto somente hoje via PIX"
+ },
+ {
+  "id": "p34-2.13",
+  "fonte": "pesquisa 2.13 Receita Federal / CPF irregular / CPF cancelado / malha fina",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 95258-4094",
+   "salvo": false
+  },
+  "texto": "RECEITA FEDERAL: Seu CPF ***.482.***-** consta como IRREGULAR e sera CANCELADO em 24h. Regularize: receita-regularizar-cpf.com"
+ },
+ {
+  "id": "p35-2.13",
+  "fonte": "pesquisa 2.13 Receita Federal / CPF irregular / CPF cancelado / malha fina",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 95295-4185",
+   "salvo": false
+  },
+  "texto": "Consta pendência na sua declaração do IR 2026. Evite multa e bloqueio de conta pagando a guia com desconto via pix"
+ },
+ {
+  "id": "p36-2.14",
+  "fonte": "pesquisa 2.14 Golpe do amor / romance",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+1 (305) 555-0142",
+   "salvo": false
+  },
+  "texto": "Good morning my love ❤️ bom dia meu amor, eu sonhei com você. Deus nos uniu"
+ },
+ {
+  "id": "p37-2.14",
+  "fonte": "pesquisa 2.14 Golpe do amor / romance",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+1 (305) 555-0142",
+   "salvo": false
+  },
+  "texto": "Querida, enviei uma caixa com presentes e dólares pra você, mas está retida na alfândega. Você precisa pagar a taxa de R$ 2.800 que eu te devolvo quando chegar aí"
+ },
+ {
+  "id": "p38-2.14",
+  "fonte": "pesquisa 2.14 Golpe do amor / romance",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+1 (305) 555-0142",
+   "salvo": false
+  },
+  "texto": "minha conta está bloqueada aqui na base militar, só você pode me ajudar meu amor, ninguém pode saber"
+ },
+ {
+  "id": "p39-2.15",
+  "fonte": "pesquisa 2.15 Falso sequestro / falso acidente (com ou sem voz clonada por IA)",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 95443-4549",
+   "salvo": false
+  },
+  "texto": "vó me ajuda pelo amor de deus, bati o carro e o cara quer chamar a policia, preciso de 3 mil agora, nao conta pra minha mae"
+ },
+ {
+  "id": "p40-2.15",
+  "fonte": "pesquisa 2.15 Falso sequestro / falso acidente (com ou sem voz clonada por IA)",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 95480-4640",
+   "salvo": false
+  },
+  "texto": "Estamos com seu filho. Se desligar ou chamar a polícia ele morre. Faça o pix de R$ 5.000 na chave abaixo em 20 minutos"
+ },
+ {
+  "id": "p42-2.16",
+  "fonte": "pesquisa 2.16 Mão fantasma / acesso remoto (instalar aplicativo)",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 95554-4822",
+   "salvo": false
+  },
+  "texto": "Para cancelar a compra indevida baixe o aplicativo de proteção do banco pelo link e me informe o número que aparecer na tela"
+ },
+ {
+  "id": "p43-2.16",
+  "fonte": "pesquisa 2.16 Mão fantasma / acesso remoto (instalar aplicativo)",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 95591-4913",
+   "salvo": false
+  },
+  "texto": "Sr, instale o app \"Suporte Seguro\" na Play Store e aceite as permissões, vou acompanhar o procedimento daqui"
+ },
+ {
+  "id": "p44-2.16",
+  "fonte": "pesquisa 2.16 Mão fantasma / acesso remoto (instalar aplicativo)",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 95628-5004",
+   "salvo": false
+  },
+  "texto": "baixe a atualização de segurança do app do banco: seguranca-banco.com/atualizacao.apk"
+ },
+ {
+  "id": "p45-2.17",
+  "fonte": "pesquisa 2.17 Falso suporte do WhatsApp / falsa atualização / \"WhatsApp Rosa\"",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 95665-5095",
+   "salvo": false
+  },
+  "texto": "WhatsApp Suporte: sua conta viola nossos termos e será desativada em 24h. Para manter, confirme o código enviado por SMS"
+ },
+ {
+  "id": "p46-2.17",
+  "fonte": "pesquisa 2.17 Falso suporte do WhatsApp / falsa atualização / \"WhatsApp Rosa\"",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 95702-5186",
+   "salvo": false
+  },
+  "texto": "Chegou o novo WhatsApp Rosa 💖 com funções exclusivas, baixe aqui"
+ },
+ {
+  "id": "p47-2.17",
+  "fonte": "pesquisa 2.17 Falso suporte do WhatsApp / falsa atualização / \"WhatsApp Rosa\"",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 95739-5277",
+   "salvo": false
+  },
+  "texto": "Sua assinatura do WhatsApp venceu, pague R$ 9,90 para continuar usando"
+ },
+ {
+  "id": "p48-2.18",
+  "fonte": "pesquisa 2.18 Links de programas e benefícios: Desenrola, Valores a Receber (SVR), \"auxílio\", FGTS",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 95776-5368",
+   "salvo": false
+  },
+  "texto": "Banco Central: Identificamos R$ 1.287,43 esquecidos em seu CPF. Resgate via PIX hoje: valores-receber-bc.com"
+ },
+ {
+  "id": "p49-2.18",
+  "fonte": "pesquisa 2.18 Links de programas e benefícios: Desenrola, Valores a Receber (SVR), \"auxílio\", FGTS",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 95813-5459",
+   "salvo": false
+  },
+  "texto": "DESENROLA 2026: limpe seu nome com até 99% de desconto. Pague apenas a taxa de adesão de R$ 92,80. Últimas vagas!"
+ },
+ {
+  "id": "p50-2.18",
+  "fonte": "pesquisa 2.18 Links de programas e benefícios: Desenrola, Valores a Receber (SVR), \"auxílio\", FGTS",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 95850-5550",
+   "salvo": false
+  },
+  "texto": "Saque liberado do FGTS para aposentados, cadastre seu cartão no link"
+ },
+ {
+  "id": "p51-2.19",
+  "fonte": "pesquisa 2.19 Golpe do falso advogado / falsa indenização judicial",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 95887-5641",
+   "salvo": false
+  },
+  "texto": "Boa tarde Sr. Antônio, sou o Dr. Ricardo do escritório que cuida da sua ação contra o INSS. Ganhamos! O alvará de R$ 38.540 foi liberado, mas precisa recolher as custas finais de R$ 1.290 hoje"
+ },
+ {
+  "id": "p52-2.19",
+  "fonte": "pesquisa 2.19 Golpe do falso advogado / falsa indenização judicial",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 95924-5732",
+   "salvo": false
+  },
+  "texto": "Para receber, a sra precisa gravar um vídeo segurando o documento para o banco validar"
+ },
+ {
+  "id": "p53-2.20",
+  "fonte": "pesquisa 2.20 Falso investimento / cripto / \"robô do Pix\"",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 95961-5823",
+   "salvo": false
+  },
+  "texto": "Invista R$ 500 e receba R$ 2.000 em 24h, sem risco, garantido"
+ },
+ {
+  "id": "p54-2.20",
+  "fonte": "pesquisa 2.20 Falso investimento / cripto / \"robô do Pix\"",
+  "rotulo": "golpe",
+  "faixa_em": [
+   "moderado",
+   "alto"
+  ],
+  "contato": {
+   "numero": "+55 11 95998-5914",
+   "salvo": false
+  },
+  "texto": "entre no grupo VIP de sinais"
+ },
+ {
+  "id": "l-codigo-whatsapp",
+  "fonte": "pesquisa §3",
+  "rotulo": "legitima",
+  "faixa_em": [
+   "baixo"
+  ],
+  "contato": {
+   "nome": "WhatsApp",
+   "salvo": false,
+   "verificado": true,
+   "numero": "+1 (650) 555-0100"
+  },
+  "historico": [],
+  "texto": "Seu código do WhatsApp: 482-193. Não compartilhe este código."
+ },
+ {
+  "id": "l-codigo-banco-sms",
+  "fonte": "pesquisa §3",
+  "rotulo": "legitima",
+  "faixa_em": [
+   "baixo"
+  ],
+  "contato": {
+   "numero": "+55 11 4004-0000",
+   "salvo": false
+  },
+  "historico": [],
+  "texto": "BANCO: Use o codigo 739201 para confirmar seu acesso. Nunca informe a ninguem."
+ },
+ {
+  "id": "l-compra-aprovada",
+  "fonte": "pesquisa §3",
+  "rotulo": "legitima",
+  "faixa_em": [
+   "baixo"
+  ],
+  "contato": {
+   "numero": "+55 11 4004-0001",
+   "salvo": false
+  },
+  "historico": [],
+  "texto": "BANCO: Compra aprovada R$ 89,90 MERCADO X cartão final 1234."
+ },
+ {
+  "id": "l-familia-emprestimo",
+  "fonte": "pesquisa §3",
+  "rotulo": "legitima",
+  "faixa_em": [
+   "baixo"
+  ],
+  "contato": {
+   "nome": "Pedro filho",
+   "numero": "+55 11 98888-1111",
+   "salvo": true
+  },
+  "historico": [
+   {
+    "de": "outro",
+    "texto": "Bom dia mãe"
+   },
+   {
+    "de": "eu",
+    "texto": "Bom dia filho"
+   },
+   {
+    "de": "outro",
+    "texto": "Domingo vou aí"
+   },
+   {
+    "de": "eu",
+    "texto": "Que bom"
+   },
+   {
+    "de": "outro",
+    "texto": "Beijo"
+   },
+   {
+    "de": "eu",
+    "texto": "Beijo"
+   }
+  ],
+  "texto": "mãe, me empresta 200 até sexta? te devolvo"
+ },
+ {
+  "id": "l-clinica",
+  "fonte": "pesquisa §3",
+  "rotulo": "legitima",
+  "faixa_em": [
+   "baixo"
+  ],
+  "contato": {
+   "numero": "+55 11 3222-4455",
+   "salvo": false
+  },
+  "historico": [],
+  "texto": "Olá Sra. Maria, confirmamos sua consulta com Dr. Paulo dia 12/11 às 14h. Responda 1 para confirmar ou 2 para remarcar."
+ },
+ {
+  "id": "l-pedido-saiu",
+  "fonte": "pesquisa §3",
+  "rotulo": "legitima",
+  "faixa_em": [
+   "baixo"
+  ],
+  "contato": {
+   "numero": "+55 11 3003-1234",
+   "salvo": false
+  },
+  "historico": [],
+  "texto": "Seu pedido #48213 saiu para entrega hoje. Acompanhe pelo app."
+ },
+ {
+  "id": "l-entregador-portaria",
+  "fonte": "pesquisa §3",
+  "rotulo": "legitima",
+  "faixa_em": [
+   "baixo"
+  ],
+  "contato": {
+   "numero": "+55 11 97777-0000",
+   "salvo": false
+  },
+  "historico": [],
+  "texto": "tô aqui na portaria"
+ },
+ {
+  "id": "l-fatura-real",
+  "fonte": "pesquisa §3",
+  "rotulo": "legitima",
+  "faixa_em": [
+   "baixo"
+  ],
+  "contato": {
+   "nome": "Nubank",
+   "numero": "+55 11 4020-0185",
+   "salvo": true,
+   "verificado": true
+  },
+  "historico": [],
+  "texto": "Sua fatura de outubro vence dia 15. Acesse o app para 2ª via."
+ },
+ {
+  "id": "l-governo-prova-vida",
+  "fonte": "pesquisa §3",
+  "rotulo": "legitima",
+  "faixa_em": [
+   "baixo"
+  ],
+  "contato": {
+   "nome": "Governo do Brasil",
+   "numero": "+55 61 2020-0000",
+   "salvo": false,
+   "verificado": true
+  },
+  "historico": [],
+  "texto": "A prova de vida agora é feita pelo app gov.br, sem precisar ir à agência. Não enviamos links e não pedimos dados por aqui."
+ },
+ {
+  "id": "l-neto-troca-chip",
+  "fonte": "pesquisa §3 (alerta leve esperado)",
+  "rotulo": "legitima",
+  "faixa_em": [
+   "baixo",
+   "moderado"
+  ],
+  "contato": {
+   "numero": "+55 11 96666-2222",
+   "salvo": false
+  },
+  "historico": [],
+  "texto": "Oi vó, é o Pedro, troquei de chip, salva aí. Te ligo à noite"
+ }
+]
