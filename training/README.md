@@ -26,7 +26,7 @@ npm run treinar   # gera dados → extrai atributos → treina → confere metas
 | `tests/cego/cego.json` | outro agente, sem ver nosso código | prova cega 1 (usada para decidir entre motores — deixou de ser cega) |
 | `tests/cego/cego2.json` | outro agente, sem ver nada do projeto | **prova final, rodada uma única vez** |
 
-`prova_cega.py` mostra só números e tipos, nunca os textos (para não "decorarmos" a prova).
+`prova_cega.mjs` avalia o **motor final** (o mesmo da extensão) e mostra só números e tipos, nunca os textos (para não "decorarmos" a prova).
 
 ## Diagnóstico e experimentos
 

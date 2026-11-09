@@ -1,0 +1,110 @@
+# Conversa Alerta
+
+**Extensão para o WhatsApp Web que mostra, em cada mensagem recebida, a chance de ser golpe — pensada para pessoas idosas.**
+
+Projeto extensionista. Tudo roda no computador da pessoa: **sem IA generativa, sem internet, sem enviar conversas para ninguém.**
+A mesma mensagem sempre recebe a mesma nota (motor 100% determinístico).
+
+<p>
+<img src="docs/imagens/celular-02-filho-pix.png" width="200" alt="Falso filho pedindo Pix: selo vermelho, 99%">
+<img src="docs/imagens/celular-04-filha.png" width="200" alt="Filha salva pedindo Pix: selo verde">
+<img src="docs/imagens/celular-06-banco-codigo.png" width="200" alt="Código do banco com 'não compartilhe': selo verde">
+<img src="docs/imagens/celular-08-falsa-central-cartao.png" width="200" alt="Falsa central pedindo código: cartão explicando o porquê">
+</p>
+
+| selo | quando aparece |
+|---|---|
+| 🟢 **Parece seguro** | menos de 35% |
+| 🟡 **Atenção** | de 35% a 69% |
+| 🔴 **Cuidado: pode ser golpe** | 70% ou mais |
+
+Tocando no selo, abre um cartão com **o porquê** (até 3 motivos em português simples), **o que fazer**
+("antes de qualquer Pix, ligue para o número antigo da pessoa") e o botão **"Ouvir em voz alta"**.
+
+---
+
+## Comece em 3 minutos
+
+Pré-requisitos: Node 20+, Google Chrome (ou Chromium). Python 3.11+ só para retreinar o motor.
+
+```bash
+git clone https://github.com/andredias77/conversa-alerta.git
+cd conversa-alerta
+npm install
+npm run copiar-engine      # coloca o motor dentro da extensão
+npm run simulador          # http://localhost:4173/simulator/index.html
+```
+
+Depois, no Chrome: `chrome://extensions` → ligue **Modo do desenvolvedor** → **Carregar sem compactação** → escolha a pasta `extension/`.
+Abra o simulador (ou o WhatsApp Web) e as mensagens recebidas ganham o selo.
+
+No simulador, use o **painel do apresentador** (à direita) para tocar conversas prontas, digitar ao vivo como se fosse o golpista
+e ver **por que** o motor deu aquela nota.
+
+<img src="docs/imagens/simulador-falso-filho.png" alt="Simulador com o painel do apresentador" width="820">
+
+## Como funciona (a "caixa-preta")
+
+```
+mensagem + contexto da conversa  ──►  motor determinístico  ──►  chance de golpe (%) + motivos + o que fazer
+```
+
+1. **Sinais da pesquisa** — ~40 regras escritas a partir de `pesquisa/golpes-idosos.md`: pede Pix? pede o código que chegou por SMS?
+   diz que trocou de número? se apresenta como banco/INSS? link fora do site oficial? avisa "não compartilhe"?
+   O princípio central da pesquisa: **o que pesa é a ação pedida, não o assunto**.
+2. **Contexto** — o contato está salvo na agenda? É conta verificada? Número estrangeiro? Vocês já conversam há tempo?
+3. **Memória da conversa** — "antes, disse que trocou de número" + "agora pede Pix" = golpe clássico em várias mensagens.
+4. **Regressão logística** — soma ponderada de tudo isso → probabilidade. Os pesos **começam no que a pesquisa indica** e são ajustados
+   com dados sintéticos; a calibração é feita escondendo famílias inteiras de golpe, para o número não ficar confiante demais.
+
+Detalhes: [`engine/README.md`](engine/README.md). Por que não usar um modelo de linguagem: testamos — ver [`docs/RESULTADOS.md`](docs/RESULTADOS.md).
+
+## Resultados (honestos)
+
+Prova final **cega**: 200 mensagens escritas por um agente separado, sem acesso ao projeto, rodada **uma única vez**:
+
+| | |
+|---|---|
+| golpes pegos (amarelo ou vermelho) | **98%** (92% já em vermelho) |
+| alarme falso em mensagens legítimas | **9%** (5% em vermelho) |
+| alarme falso em contatos salvos | **2%** |
+| tempo por mensagem | **< 1 ms** |
+
+Os dados são sintéticos: isso **não** comprova eficácia no mundo real — é o que a próxima etapa (oficinas com pessoas idosas) deve medir.
+Tudo em [`docs/RESULTADOS.md`](docs/RESULTADOS.md).
+
+## Testes
+
+```bash
+npm test             # unitários + ponta a ponta
+npm run test:e2e     # Chromium real + extensão real + simulador, casos de uso como "falso filho", "filha salva", "grupo da família"
+```
+
+O desenvolvimento foi guiado por **casos de uso de ponta a ponta** ([`tests/README.md`](tests/README.md)):
+cada caso abre o navegador com a extensão, toca a conversa no simulador e confere o selo.
+
+## Mapa do repositório
+
+| pasta | o que tem | comece por |
+|---|---|---|
+| [`engine/`](engine/) | o motor de probabilidade (JS puro, usado no navegador e no treino) | `analisar.js` |
+| [`extension/`](extension/) | a extensão do Chrome (Manifest V3) | `modulos/principal.js` |
+| [`simulator/`](simulator/) | o simulador local de mensagens + painel do apresentador | `app.js` |
+| [`data/`](data/) | geração dos dados sintéticos (golpes e legítimas difíceis) | `familias/golpes.mjs` |
+| [`training/`](training/) | treino, calibração, relatórios, provas cegas | `treinar.py` |
+| [`tests/`](tests/) | casos de uso E2E, unitários, provas cegas | `casos/fluxos.json` |
+| [`pesquisa/`](pesquisa/) | pesquisa sobre golpes contra idosos (20 tipos, fontes) | `golpes-idosos.md` |
+| [`docs/`](docs/) | resultados, guia de uso, guia do desenvolvedor, design | `GUIA-DO-DESENVOLVEDOR.md` |
+| [`video/`](video/) | roteiro e projeto do vídeo de demonstração | `ROTEIRO.md` |
+
+## Para contribuir
+
+Leia o [`docs/GUIA-DO-DESENVOLVEDOR.md`](docs/GUIA-DO-DESENVOLVEDOR.md): como adicionar um sinal, um caso de uso, uma família de golpe,
+e como ajustar o adaptador se o WhatsApp mudar a página. **Nunca commite chaves**: há um teste que falha se encontrar uma.
+
+## Limites e cuidados
+
+- Analisa só **texto** (áudio, imagem e vídeo ficam de fora).
+- Não é produto oficial do WhatsApp; se o WhatsApp mudar o HTML, ajuste `extension/modulos/adaptador.js`.
+- **O aviso pode errar.** Ele orienta; não decide. Na dúvida: ligue para quem você conhece, pelo número que você já tem.
+- Privacidade (LGPD): nada sai do computador e nada é guardado.
