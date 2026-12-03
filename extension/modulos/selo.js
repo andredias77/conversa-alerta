@@ -20,7 +20,10 @@ const CSS = `
 :host(.janela) { position: fixed; inset: 0 auto auto 0; z-index: 2147483000; width: 0; height: 0; font-family: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif; }
 :host([data-aberto="1"]) { z-index: 1000; }
 * { box-sizing: border-box; }
-.baixo { --cor: #23955c; } .moderado { --cor: #c27c00; } .alto { --cor: #d0342c; } .carregando { --cor: #8a93a6; }
+.baixo { --cor: #1a7343; } .moderado { --cor: #a35f00; } .alto { --cor: #d0342c; } .carregando { --cor: #8a93a6; }
+/* Contraste ≥ 4,5:1 (WCAG AA) para o texto do selo: verde sobre o fundo claro do WhatsApp (#efeae2) = 4,9;
+   branco sobre o amarelo = 5,0. No tema escuro (#0b141a) o verde escuro some, então clareia: 7,0. */
+:host(.fundo-escuro) .baixo { --cor: #3fb37a; }
 
 /* ---------- o selo (chip ao lado do balão) ---------- */
 .selo {
@@ -114,6 +117,24 @@ function el(tag, attrs = {}, texto) {
   return e;
 }
 
+/**
+ * O selo fica fora do balão, sobre o fundo da conversa: no tema escuro do WhatsApp o verde precisa ser outro.
+ * Usa a classe "dark" do <body> (convenção do WhatsApp Web) e, se não houver, a cor de fundo do primeiro
+ * ancestral opaco da mensagem.
+ */
+export function fundoEhEscuro(elMensagem) {
+  if (document.body?.classList.contains('dark')) return true;
+  const lin = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+  for (let e = elMensagem?.parentElement; e && e.nodeType === 1; e = e.parentElement) {
+    const m = getComputedStyle(e).backgroundColor.match(/rgba?\(([^)]+)\)/);
+    if (!m) continue;
+    const [r, g, b, a = 1] = m[1].split(/[\s,/]+/).filter(Boolean).map(Number);
+    if (a < 0.5) continue;
+    return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b) < 0.2;
+  }
+  return false;
+}
+
 /** Cria o host do selo (Shadow DOM aberto, para não sofrer com o CSS da página). */
 export function criarSelo(msgId) {
   const host = document.createElement('conversa-alerta-selo');
@@ -130,11 +151,12 @@ export function criarSelo(msgId) {
 }
 
 /** Preenche o selo com o resultado da análise. */
-export function preencherSelo(host, r, { letraGrande = false, aoAbrir } = {}) {
+export function preencherSelo(host, r, { letraGrande = false, fundoEscuro = false, aoAbrir } = {}) {
   const raiz = host.shadowRoot;
   const caixa = raiz.querySelector('.caixa');
   caixa.className = `caixa ${r.faixa}`;
   host.classList.toggle('letra-grande', letraGrande);
+  host.classList.toggle('fundo-escuro', fundoEscuro);
   host.dataset.estado = 'ok';
   host.dataset.porcentagem = String(r.porcentagem);
   host.dataset.faixa = r.faixa;
@@ -217,6 +239,15 @@ export function preencherSelo(host, r, { letraGrande = false, aoAbrir } = {}) {
   });
   fechar.onclick = fecharPelaPessoa;
   host.fecharCartao = () => alternar(false);
+  // Ao rolar a conversa o cartão acompanha o selo; só fecha quando o selo sai da área visível.
+  // (Antes fechava em qualquer rolagem: uma mensagem nova chegando sumia com a explicação no meio da leitura.)
+  host.acompanharCartao = (area) => {
+    if (cartao.hidden) return;
+    const b = botao.getBoundingClientRect();
+    const v = area || { top: 0, bottom: innerHeight };
+    if (!host.isConnected || !b.height || b.bottom <= v.top || b.top >= v.bottom) { alternar(false); return; }
+    posicionarCartao(cartao, b);
+  };
   ler.onclick = () => {
     if (falaAtual) { pararLeitura(); return; }
     pararLeituraAtual?.(); // outro cartão estava lendo
@@ -250,6 +281,22 @@ export function balaoDe(elMensagem) {
     alvo = alvo.parentElement;
   }
   return balao || elMensagem;
+}
+
+/**
+ * A "pele" do balão: o elemento mais externo, entre o texto e o balão, que tem fundo próprio.
+ * É nele que o contorno de "Cuidado" acompanha os cantos arredondados (o balão em si costuma ser um invólucro reto).
+ */
+export function superficieDoBalao(elMensagem) {
+  const balao = balaoDe(elMensagem);
+  let superficie = null;
+  for (let e = elMensagem.querySelector('.copyable-text'); e; e = e.parentElement) {
+    const m = getComputedStyle(e).backgroundColor.match(/rgba?\(([^)]+)\)/);
+    const alfa = m ? Number(m[1].split(/[\s,/]+/).filter(Boolean)[3] ?? 1) : 0;
+    if (alfa > 0) superficie = e;
+    if (e === balao || e === elMensagem) break;
+  }
+  return superficie || balao;
 }
 
 /** Posiciona o selo à direita do balão, alinhado à base (perto da hora). Não muda o layout da conversa. */

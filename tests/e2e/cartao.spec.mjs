@@ -1,26 +1,7 @@
 // Cartão de explicação: teclado (foco, Tab, Esc) e leitura em voz alta (Parar, Fechar cala a voz).
-import { test, expect, configurar, lerSelo, URL_SIMULADOR } from './ambiente.mjs';
+import { test, expect, conversaComMensagens, GOLPE_CODIGO } from './ambiente.mjs';
 
-const GOLPE = 'Olá! Aqui é do suporte do WhatsApp. Sua conta será desativada hoje. Para confirmar que é você, me envie o código de 6 dígitos que chegou por SMS.';
-
-async function mensagemComSelo(pagina, contexto) {
-  await configurar(contexto);
-  await pagina.goto(URL_SIMULADOR + '?teste=1&formato=atual');
-  await pagina.waitForFunction(() => window.simulador && window.simulador.pronto);
-  await pagina.evaluate(() => window.simulador.reiniciar());
-  await pagina.evaluate(() => window.simulador.novoContato({ conversa: 'ct', numero: '+55 11 96655-1020', salvo: false }));
-  const id = await pagina.evaluate((t) => window.simulador.receber('ct', t), GOLPE);
-  await lerSelo(pagina, id);
-  const selo = pagina.locator(`conversa-alerta-selo[data-msg-id="${id}"]`);
-  const janela = pagina.locator(`conversa-alerta-cartao[data-msg-id="${id}"]`);
-  return {
-    host: selo,
-    botao: selo.locator('button.selo'),
-    cartao: janela.locator('.cartao'),
-    ler: janela.locator('button.ler-voz'),
-    fechar: janela.locator('button.fechar'),
-  };
-}
+const mensagemComSelo = async (pagina, contexto) => (await conversaComMensagens(pagina, contexto, [GOLPE_CODIGO]))[0];
 
 /**
  * Troca o speechSynthesis por um falso no "mundo isolado" da extensão (o content script não enxerga

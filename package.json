@@ -13,7 +13,8 @@
     "test:e2e": "node scripts/copiar-engine.mjs && playwright test",
     "test": "node --test tests/unit/*.test.mjs && node scripts/copiar-engine.mjs && playwright test",
     "prova-cega": "node training/prova_cega.mjs tests/cego/cego.json",
-    "capturas": "node scripts/capturar.mjs docs/capturas"
+    "capturas": "node scripts/capturar.mjs docs/capturas",
+    "pacote": "node scripts/empacotar.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.56.1"

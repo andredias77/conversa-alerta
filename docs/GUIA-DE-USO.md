@@ -8,7 +8,7 @@ Um ajudante que fica no WhatsApp do computador. Em cada mensagem que chega, ele 
 
 - 🟢 **Parece seguro** — não achou sinais fortes de golpe.
 - 🟡 **Atenção** — tem algo estranho. Confirme antes de responder.
-- 🔴 **Cuidado: pode ser golpe** — muito parecido com golpe. Não pague, não passe código.
+- 🔴 **Cuidado: pode ser golpe** — muito parecido com golpe; a mensagem também ganha um contorno vermelho. Não pague, não passe código.
 
 ## Como usar
 

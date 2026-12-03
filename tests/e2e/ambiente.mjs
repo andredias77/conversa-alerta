@@ -65,3 +65,34 @@ export async function lerSelo(pagina, msgId, { timeout = 8000 } = {}) {
     };
   }, sel);
 }
+
+export const GOLPE_CODIGO = 'Olá! Aqui é do suporte do WhatsApp. Sua conta será desativada hoje. Para confirmar que é você, me envie o código de 6 dígitos que chegou por SMS.';
+
+/**
+ * Abre o simulador limpo, cria uma conversa com número desconhecido e recebe as mensagens dadas.
+ * Devolve os ids e, para cada um, os localizadores do selo e do cartão.
+ */
+export async function conversaComMensagens(pagina, contexto, textos, prefs = {}, { cssDaPagina } = {}) {
+  await configurar(contexto, prefs);
+  await pagina.goto(URL_SIMULADOR + '?teste=1&formato=atual');
+  await pagina.waitForFunction(() => window.simulador && window.simulador.pronto);
+  await pagina.evaluate(() => window.simulador.reiniciar());
+  if (cssDaPagina) await pagina.addStyleTag({ content: cssDaPagina });
+  await pagina.evaluate(() => window.simulador.novoContato({ conversa: 'ct', numero: '+55 11 96655-1020', salvo: false }));
+  const msgs = [];
+  for (const t of textos) {
+    const id = await pagina.evaluate((t) => window.simulador.receber('ct', t), t);
+    await lerSelo(pagina, id);
+    const selo = pagina.locator(`conversa-alerta-selo[data-msg-id="${id}"]`);
+    const janela = pagina.locator(`conversa-alerta-cartao[data-msg-id="${id}"]`);
+    msgs.push({
+      id,
+      host: selo,
+      botao: selo.locator('button.selo'),
+      cartao: janela.locator('.cartao'),
+      ler: janela.locator('button.ler-voz'),
+      fechar: janela.locator('button.fechar'),
+    });
+  }
+  return msgs;
+}

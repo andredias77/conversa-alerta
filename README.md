@@ -18,7 +18,7 @@ Ao lado de cada mensagem recebida aparece um **selo pequeno**, discreto quando e
 |---|---|
 | 🟢 escudo verde com a % (só a % e o ícone, bem discreto) | menos de 35% — parece seguro |
 | 🟡 **Atenção** (chip amarelo) | de 35% a 69% |
-| 🔴 **Cuidado** (chip vermelho) | 70% ou mais |
+| 🔴 **Cuidado** (chip vermelho + contorno vermelho no balão) | 70% ou mais |
 
 Clicando no selo abre um **cartão flutuante** (não empurra a conversa) com **o porquê** (até 3 motivos em português simples),
 **o que fazer** ("antes de qualquer Pix, ligue para o número antigo da pessoa") e o botão **"Ouvir em voz alta"**
@@ -32,7 +32,20 @@ código recebido por SMS, instalação de app ou entrega de cartão fica no mín
 
 ---
 
-## Comece em 3 minutos
+## Instalar sem programar (para quem vai usar)
+
+1. Abra a página de [**Releases**](https://github.com/andredias77/conversa-alerta/releases/latest) e baixe o arquivo `conversa-alerta-<versão>.zip`.
+2. Descompacte o arquivo (botão direito → **Extrair tudo**). Vai aparecer uma pasta chamada `conversa-alerta`.
+   Guarde essa pasta num lugar fixo (por exemplo, em Documentos): **o Chrome lê a extensão dali, então não apague nem mova a pasta depois.**
+3. No Chrome, digite `chrome://extensions` na barra de endereço e ligue o **Modo do desenvolvedor** (canto superior direito).
+4. Clique em **Carregar sem compactação** e escolha a pasta `conversa-alerta`.
+5. Abre uma página de boas-vindas explicando os selos. Depois é só abrir o [WhatsApp Web](https://web.whatsapp.com/).
+
+O pacote só roda no WhatsApp Web. Para gerar um pacote: `npm run pacote` (sai em `dist/`).
+Para publicar uma versão: suba a `version` em `extension/manifest.json`, faça commit e crie a tag `vX.Y.Z` com a mesma versão;
+o GitHub Actions ([`.github/workflows/pacote.yml`](.github/workflows/pacote.yml)) monta o `.zip` e cria a Release.
+
+## Comece em 3 minutos (para quem vai desenvolver)
 
 Pré-requisitos: Node 20+, Google Chrome (ou Chromium). Python 3.11+ só para retreinar o motor.
 
