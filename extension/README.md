@@ -8,7 +8,9 @@ Manifest V3. Ao lado de cada mensagem **recebida** no WhatsApp Web aparece um se
 | 🟡 **Atenção** | 35% a 69% |
 | 🔴 **Cuidado** | 70% ou mais |
 
-Clicando no selo abre um cartão flutuante com **o porquê** (até 3 motivos), **o que fazer** e **"Ouvir em voz alta"**.
+Clicando no selo abre um cartão flutuante com **o porquê** (até 3 motivos), **o que fazer** e **"Ouvir em voz alta"**
+(vira **"Parar de ler"** enquanto fala; **Fechar** e **Esc** também calam a voz). Ao abrir, o foco vai para o cartão,
+então dá para usar só o teclado: Tab chega aos botões e Esc fecha e devolve o foco ao selo.
 O selo fica fora do fluxo da conversa (não empurra nada) e o cartão é uma janela própria, sempre dentro da tela.
 A cor nunca aparece sozinha: sempre há % e ícone. Fonte Atkinson Hyperlegible (feita para baixa visão).
 

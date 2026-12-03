@@ -21,7 +21,8 @@ Ao lado de cada mensagem recebida aparece um **selo pequeno**, discreto quando e
 | 🔴 **Cuidado** (chip vermelho) | 70% ou mais |
 
 Clicando no selo abre um **cartão flutuante** (não empurra a conversa) com **o porquê** (até 3 motivos em português simples),
-**o que fazer** ("antes de qualquer Pix, ligue para o número antigo da pessoa") e o botão **"Ouvir em voz alta"**.
+**o que fazer** ("antes de qualquer Pix, ligue para o número antigo da pessoa") e o botão **"Ouvir em voz alta"**
+(que vira **"Parar de ler"** enquanto fala). Funciona também pelo teclado: o foco vai para o cartão e **Esc** fecha.
 
 **Regra de cautela ("melhor errar para o lado do cuidado"):** qualquer pedido de dinheiro ou chave Pix — de qualquer pessoa,
 mesmo da família salva — fica no mínimo em **Atenção** ("confirme por telefone antes"). Pedido de dados do cartão, senha,

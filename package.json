@@ -9,9 +9,9 @@
     "dados": "node data/gerar.mjs",
     "treinar": "node data/gerar.mjs && node training/extrair.mjs && python training/treinar.py --verificar && node scripts/copiar-engine.mjs",
     "copiar-engine": "node scripts/copiar-engine.mjs",
-    "test:unit": "node --test tests/unit/",
+    "test:unit": "node --test tests/unit/*.test.mjs",
     "test:e2e": "node scripts/copiar-engine.mjs && playwright test",
-    "test": "node --test tests/unit/ && node scripts/copiar-engine.mjs && playwright test",
+    "test": "node --test tests/unit/*.test.mjs && node scripts/copiar-engine.mjs && playwright test",
     "prova-cega": "node training/prova_cega.mjs tests/cego/cego.json",
     "capturas": "node scripts/capturar.mjs docs/capturas"
   },

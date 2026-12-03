@@ -50,6 +50,7 @@ const CSS = `
   border-top: 5px solid var(--cor); box-shadow: 0 10px 30px rgba(0,0,0,.35); font-size: 16.5px; line-height: 1.45;
 }
 .cartao[hidden] { display: none; }
+.cartao:focus { outline: none; } /* recebe o foco ao abrir (leitor de tela anuncia); a borda colorida já marca o cartão */
 .topo { display: flex; align-items: center; gap: 10px; }
 .topo svg { width: 30px; height: 30px; flex: none; }
 .topo svg .f { fill: var(--cor); } .topo svg .t { stroke: #fff; } .topo svg .p { fill: #fff; }
@@ -87,6 +88,24 @@ function posicionarCartao(cartao, alvo) {
   cartao.style.left = `${Math.round(x)}px`;
   cartao.style.top = `${Math.round(y)}px`;
 }
+
+// Vozes: o Chrome carrega a lista de forma assíncrona (getVoices() volta vazio no começo),
+// então a voz em português é escolhida de novo quando a lista chega. Prefere pt-BR a pt-PT.
+let vozPt = null;
+function escolherVoz() {
+  try {
+    const pt = speechSynthesis.getVoices().filter((v) => (v.lang || '').toLowerCase().startsWith('pt'));
+    vozPt = pt.find((v) => /^pt[-_]br$/i.test(v.lang)) || pt[0] || null;
+  } catch { vozPt = null; }
+}
+if (typeof speechSynthesis !== 'undefined') {
+  escolherVoz();
+  speechSynthesis.addEventListener?.('voiceschanged', escolherVoz);
+}
+let pararLeituraAtual = null; // para a leitura em andamento, de qualquer cartão (só uma voz por vez)
+
+const TXT_LER = '🔊 Ouvir em voz alta';
+const TXT_PARAR = '⏹ Parar de ler';
 
 function el(tag, attrs = {}, texto) {
   const e = document.createElement(tag);
@@ -137,7 +156,7 @@ export function preencherSelo(host, r, { letraGrande = false, aoAbrir } = {}) {
   raizJ.appendChild(caixaJ);
   document.body.appendChild(janela);
   host.janela = janela;
-  const cartao = el('div', { class: 'cartao', hidden: '', role: 'dialog', 'aria-label': 'Explicação do aviso' });
+  const cartao = el('div', { class: 'cartao', hidden: '', role: 'dialog', 'aria-label': 'Explicação do aviso', tabindex: '-1' });
   const topo = el('div', { class: 'topo' });
   const icone = el('span');
   icone.innerHTML = ICONE[r.faixa];
@@ -149,11 +168,25 @@ export function preencherSelo(host, r, { letraGrande = false, aoAbrir } = {}) {
   cartao.append(ul);
   cartao.append(el('p', { class: 'orientacao' }, r.orientacao));
   const acoes = el('div', { class: 'acoes' });
-  const ler = el('button', { class: 'ler-voz', type: 'button' }, '🔊 Ouvir em voz alta');
+  const ler = el('button', { class: 'ler-voz', type: 'button' }, TXT_LER);
   const fechar = el('button', { class: 'fechar', type: 'button' }, 'Fechar');
   acoes.append(ler, fechar);
   cartao.append(acoes, el('p', { class: 'aviso' }, 'Este aviso pode errar. Na dúvida, não responda e peça ajuda a alguém de confiança.'));
   caixaJ.appendChild(cartao);
+
+  // ---- leitura em voz alta: o mesmo botão vira "Parar"; fechar o cartão também para a voz ----
+  let falaAtual = null;
+  const fimDaLeitura = () => {
+    falaAtual = null;
+    host.dataset.falando = '0';
+    ler.textContent = TXT_LER;
+    if (pararLeituraAtual === pararLeitura) pararLeituraAtual = null;
+  };
+  function pararLeitura() {
+    if (!falaAtual) return;
+    fimDaLeitura();
+    try { speechSynthesis.cancel(); } catch { /* sem voz disponível */ }
+  }
 
   const alternar = (abrir) => {
     cartao.hidden = !abrir;
@@ -162,24 +195,47 @@ export function preencherSelo(host, r, { letraGrande = false, aoAbrir } = {}) {
     if (abrir) {
       document.querySelectorAll('conversa-alerta-selo[data-aberto="1"]').forEach((h) => { if (h !== host) h.fecharCartao?.(); });
       posicionarCartao(cartao, botao.getBoundingClientRect());
+      // O cartão fica em outro lugar do <body>: sem levar o foco até ele, quem usa teclado nunca alcança os botões.
+      cartao.focus({ preventScroll: true });
       if (aoAbrir) aoAbrir();
     }
   };
-  botao.onclick = (e) => { e.stopPropagation(); alternar(cartao.hidden); };
+  // Fechar por decisão da pessoa (botão Fechar, Esc, clicar de novo no selo) também cala a voz.
+  // Fechamentos automáticos (rolar a conversa, clicar fora, abrir outro selo) deixam a leitura terminar.
+  const fecharPelaPessoa = () => { pararLeitura(); alternar(false); botao.focus({ preventScroll: true }); };
+  botao.onclick = (e) => {
+    e.stopPropagation();
+    if (cartao.hidden) alternar(true);
+    else { pararLeitura(); alternar(false); }
+  };
   cartao.onclick = (e) => e.stopPropagation();
-  fechar.onclick = () => { alternar(false); botao.focus(); };
+  cartao.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    e.preventDefault();
+    e.stopPropagation(); // não deixa o Esc chegar ao WhatsApp (que fecharia a conversa)
+    fecharPelaPessoa();
+  });
+  fechar.onclick = fecharPelaPessoa;
   host.fecharCartao = () => alternar(false);
   ler.onclick = () => {
+    if (falaAtual) { pararLeitura(); return; }
+    pararLeituraAtual?.(); // outro cartão estava lendo
     const frase = `${r.porcentagem} por cento de chance de ser golpe. ${TITULO[r.faixa]}. ${r.motivos.join('. ')}. O que fazer: ${r.orientacao}`;
     host.dataset.falou = '1';
     try {
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(frase);
       u.lang = 'pt-BR'; u.rate = 0.9;
-      const voz = speechSynthesis.getVoices().find((v) => v.lang && v.lang.toLowerCase().startsWith('pt'));
-      if (voz) u.voice = voz;
+      if (!vozPt) escolherVoz();
+      if (vozPt) u.voice = vozPt;
+      // cancel() dispara onend/onerror depois: só reage se esta ainda for a leitura atual
+      u.onend = u.onerror = () => { if (falaAtual === u) fimDaLeitura(); };
+      falaAtual = u;
+      host.dataset.falando = '1';
+      ler.textContent = TXT_PARAR;
+      pararLeituraAtual = pararLeitura;
       speechSynthesis.speak(u);
-    } catch { /* sem voz disponível */ }
+    } catch { fimDaLeitura(); /* sem voz disponível */ }
   };
 }
 
