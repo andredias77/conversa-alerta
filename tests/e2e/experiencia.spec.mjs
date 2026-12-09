@@ -20,6 +20,30 @@ test('letra maior vem ligada; dá para desligar', async ({ pagina, contexto }) =
   await expect(m.host).not.toHaveClass(/letra-grande/);
 });
 
+test('restaurar preferências reativa os avisos e a letra maior', async ({ pagina, contexto }) => {
+  const [m] = await conversaComMensagens(pagina, contexto, [SEGURA]);
+  const opcoes = await contexto.newPage();
+  await opcoes.goto(new URL('/opcoes.html', contexto.__sw.url()).href);
+  const avisos = opcoes.locator('#ativo');
+  const letra = opcoes.locator('#letraGrande');
+  await expect(avisos).toBeChecked();
+  await expect(letra).toBeChecked();
+  await letra.uncheck();
+  await expect(m.host).not.toHaveClass(/letra-grande/);
+  await avisos.uncheck();
+  await expect(m.host).toHaveCount(0);
+
+  const restaurar = opcoes.getByRole('button', { name: 'Restaurar preferências padrão' });
+  await restaurar.press('Enter');
+  await expect(opcoes.getByRole('status')).toHaveText('Preferências padrão restauradas.');
+  await expect(m.host).toHaveClass(/letra-grande/);
+
+  await opcoes.reload();
+  await expect(avisos).toBeChecked();
+  await expect(letra).toBeChecked();
+  await opcoes.close();
+});
+
 test('mensagem em "Cuidado" ganha contorno vermelho no balão; as outras não', async ({ pagina, contexto }) => {
   const [golpe] = await conversaComMensagens(pagina, contexto, [GOLPE_CODIGO, SEGURA]);
   await expect(golpe.host).toHaveAttribute('data-faixa', 'alto');
