@@ -1,0 +1,34 @@
+# Ao criar uma tag vX.Y.Z (igual à versão do extension/manifest.json), monta o .zip da extensão
+# e publica numa Release do GitHub, para quem vai instalar sem programar.
+name: Pacote da extensão
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  pacote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: A tag precisa ser a versão do manifest
+        run: |
+          v="v$(node -p "require('./extension/manifest.json').version")"
+          if [ "$v" != "$GITHUB_REF_NAME" ]; then echo "tag $GITHUB_REF_NAME diferente do manifest ($v)"; exit 1; fi
+      - name: Testes unitários
+        run: node --test tests/unit/*.test.mjs
+      - name: Montar o pacote
+        run: node scripts/empacotar.mjs
+      - name: Publicar na Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*.zip \
+            --title "Conversa Alerta $GITHUB_REF_NAME" \
+            --notes "Como instalar: baixe o .zip abaixo e siga a seção \"Instalar sem programar\" do README."

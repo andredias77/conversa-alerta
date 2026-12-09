@@ -8,14 +8,15 @@ Um ajudante que fica no WhatsApp do computador. Em cada mensagem que chega, ele 
 
 - 🟢 **Parece seguro** — não achou sinais fortes de golpe.
 - 🟡 **Atenção** — tem algo estranho. Confirme antes de responder.
-- 🔴 **Cuidado: pode ser golpe** — muito parecido com golpe. Não pague, não passe código.
+- 🔴 **Cuidado: pode ser golpe** — muito parecido com golpe; a mensagem também ganha um contorno vermelho. Não pague, não passe código.
 
 ## Como usar
 
 1. Abra o WhatsApp no computador, como sempre.
-2. Olhe o selo embaixo de cada mensagem recebida.
+2. Olhe o selo **ao lado** de cada mensagem recebida (à direita do balão, perto da carinha de reação 😊).
 3. Toque no selo para ver **por que** ele apareceu e **o que fazer**.
-4. Toque em **Ouvir em voz alta** se preferir escutar.
+4. Toque em **Ouvir em voz alta** se preferir escutar. Para interromper, toque em **Parar de ler**.
+5. Para fechar a explicação, toque em **Fechar** (ou aperte a tecla **Esc**).
 
 ## Lembre sempre
 

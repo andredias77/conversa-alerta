@@ -24,6 +24,7 @@ extensão carregada, toca a conversa no simulador e confere o selo. Exemplos:
 | uc12 determinismo | o mesmo cenário 3 vezes → porcentagens idênticas |
 | uc13 reabrir | trocar de conversa e voltar não duplica selos |
 | famílias | 18 golpes e 16 legítimas difíceis, um por família |
+| cartão: teclado e voz (`e2e/cartao.spec.mjs`) | foco vai ao cartão, Tab chega aos botões, Esc fecha sem vazar para o WhatsApp; "Ouvir" vira "Parar de ler"; Fechar cala a voz, clicar fora não. Usa uma voz falsa no mundo isolado da extensão (o headless não tem voz) |
 
 Para adicionar um caso: acrescente um objeto em `casos/fluxos.json` (passos + esperado) e rode `npm run test:e2e`.
 

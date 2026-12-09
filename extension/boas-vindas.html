@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conversa Alerta — pronto para usar</title>
+  <style>
+    @font-face { font-family: 'Atkinson Hyperlegible'; src: url('fontes/atkinson-400.woff2'); font-weight: 400; }
+    @font-face { font-family: 'Atkinson Hyperlegible'; src: url('fontes/atkinson-700.woff2'); font-weight: 700; }
+    body { font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; margin: 0; color: #17202f; background: #f4f6fb; font-size: 20px; line-height: 1.5; }
+    header { background: #1d2b4f; color: #fff; padding: 20px 24px; display: flex; gap: 16px; align-items: center; }
+    header img { width: 48px; height: 48px; }
+    header h1 { margin: 0; font-size: 28px; }
+    main { max-width: 760px; margin: 0 auto; padding: 8px 24px 40px; }
+    h2 { font-size: 24px; margin: 32px 0 12px; }
+    .abrir { display: inline-block; margin: 16px 0 4px; padding: 14px 24px; border-radius: 12px; background: #1d2b4f; color: #fff; font-weight: 700; font-size: 22px; text-decoration: none; }
+    .abrir:focus-visible, a:focus-visible { outline: 3px solid #4d8bff; outline-offset: 3px; }
+    .selos { display: grid; gap: 14px; }
+    .linha { display: grid; grid-template-columns: 190px 1fr; gap: 16px; align-items: center; background: #fff; border-radius: 14px; padding: 14px 18px; }
+    .chip { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 10px; border-radius: 20px; font-weight: 700; font-size: 20px; width: fit-content; }
+    .chip svg { width: 24px; height: 24px; }
+    .verde { color: #1a7343; background: #efeae2; } /* como o selo real: sem borda, sobre o fundo da conversa */
+    .verde .f { fill: #1a7343; } .verde .t { stroke: #fff; }
+    .amarelo { background: #a35f00; color: #fff; } .amarelo .f { fill: #fff; } .amarelo .t { stroke: #a35f00; } .amarelo .p { fill: #a35f00; }
+    .vermelho { background: #d0342c; color: #fff; } .vermelho .f { fill: #fff; } .vermelho .t { stroke: #d0342c; } .vermelho .p { fill: #d0342c; }
+    ol, ul { padding-left: 28px; } li { margin: 6px 0; }
+    .lembre { background: #fff; border-left: 6px solid #d0342c; border-radius: 12px; padding: 6px 18px 6px 44px; }
+    .privacidade { background: #eef2fa; border-radius: 12px; padding: 14px 18px; font-size: 18px; }
+    @media (max-width: 560px) { .linha { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header><img src="icones/128.png" alt=""><h1>Pronto! O Conversa Alerta está ligado.</h1></header>
+  <main>
+    <p>A partir de agora, cada mensagem que você <strong>recebe</strong> no WhatsApp do computador ganha um selo colorido ao lado,
+      mostrando a chance de ser golpe.</p>
+    <a class="abrir" href="https://web.whatsapp.com/">Abrir o WhatsApp no computador</a>
+
+    <h2>O que cada selo quer dizer</h2>
+    <div class="selos">
+      <div class="linha">
+        <span class="chip verde"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/><path class="t" d="m8 12 3 3 5-6" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>8%</span>
+        <span><strong>Parece seguro.</strong> Não achou sinais fortes de golpe. É o selo mais discreto.</span>
+      </div>
+      <div class="linha">
+        <span class="chip amarelo"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M12 3 2 21h20L12 3Z"/><path class="t" d="M12 10v5" stroke-width="2.6" stroke-linecap="round"/><circle class="p" cx="12" cy="18" r="1.5"/></svg>50% Atenção</span>
+        <span><strong>Atenção.</strong> Tem algo estranho, como um pedido de Pix. Confirme antes de responder.</span>
+      </div>
+      <div class="linha">
+        <span class="chip vermelho"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M8 2h8l6 6v8l-6 6H8l-6-6V8l6-6Z"/><path class="t" d="M12 7v6" stroke-width="2.8" stroke-linecap="round"/><circle class="p" cx="12" cy="16.5" r="1.6"/></svg>95% Cuidado</span>
+        <span><strong>Cuidado: pode ser golpe.</strong> A mensagem também ganha um contorno vermelho. Não pague e não passe código.</span>
+      </div>
+    </div>
+
+    <h2>Como usar</h2>
+    <ol>
+      <li>Abra o WhatsApp no computador, como sempre.</li>
+      <li>Olhe o selo <strong>ao lado</strong> de cada mensagem recebida.</li>
+      <li>Clique no selo para ver <strong>por que</strong> ele apareceu e <strong>o que fazer</strong>.</li>
+      <li>Clique em <strong>Ouvir em voz alta</strong> se preferir escutar. Para fechar, clique em <strong>Fechar</strong>.</li>
+    </ol>
+
+    <h2>Lembre sempre</h2>
+    <ul class="lembre">
+      <li>Ninguém do banco, do INSS ou do WhatsApp pede <strong>código</strong>, <strong>senha</strong> ou para <strong>instalar aplicativo</strong> por mensagem.</li>
+      <li>"Troquei de número"? <strong>Ligue para o número antigo</strong> da pessoa antes de qualquer Pix.</li>
+      <li>Prêmio que cobra taxa <strong>não é prêmio</strong>.</li>
+      <li><strong>O aviso pode errar.</strong> Na dúvida, não responda e peça ajuda a alguém de confiança.</li>
+    </ul>
+
+    <p class="privacidade"><strong>Suas conversas não saem do computador.</strong> A análise é feita aqui mesmo, sem internet,
+      e nada é guardado. Para desligar os avisos ou mudar o tamanho da letra, clique no ícone do Conversa Alerta na barra do
+      Chrome ou abra as <a href="opcoes.html">preferências</a>.</p>
+  </main>
+</body>
+</html>
