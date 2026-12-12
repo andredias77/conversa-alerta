@@ -1,0 +1,14 @@
+\section{Introdução}
+
+O \textbf{Conversa Alerta} é um projeto extensionista desenvolvido com o objetivo de auxiliar pessoas idosas a identificar tentativas de golpe em mensagens recebidas no \textit{WhatsApp Web}. A ferramenta opera como uma extensão para navegadores baseados em Chromium (como o Google Chrome), exibindo ao lado de cada mensagem recebida um indicador visual discreto com a probabilidade estimada de golpe, acompanhado de explicações em linguagem simples e orientações práticas de segurança.
+
+A motivação central do projeto decorre do crescimento expressivo de fraudes digitais direcionadas ao público idoso em aplicativos de mensageria, tais como o golpe do ``falso filho'' (troca de número seguida de pedido urgente de Pix), falsas centrais bancárias solicitando códigos de verificação por SMS ou dados de cartão, e links maliciosos disfarçados de comunicados oficiais (INSS, bancos e órgãos públicos).
+
+Para atender às exigências de privacidade, confiabilidade e acessibilidade desse público, o sistema foi projetado sob três pilares técnicos fundamentais:
+\begin{enumerate}
+    \item \textbf{Processamento 100\% local e determinístico:} toda a análise ocorre no computador do próprio usuário, sem envio de mensagens a servidores externos, sem uso de internet e sem modelos de inteligência artificial generativa. A mesma entrada produz sempre o mesmo resultado.
+    \item \textbf{Explicabilidade e cautela:} em vez de atuar como uma caixa-preta opaca, o motor apresenta até três motivos claros em português simples e uma orientação direta de ação (por exemplo, ligar para o número antigo do familiar antes de realizar qualquer transferência).
+    \item \textbf{Interface acessível para pessoas idosas:} o design evita poluição visual, utiliza tipografia de alta legibilidade (\textit{Atkinson Hyperlegible}), contraste mínimo de $4{,}5{:}1$ nos temas claro e escuro, navegação completa por teclado e síntese de voz (``Ouvir em voz alta'').
+\end{enumerate}
+
+Este documento apresenta a documentação técnica completa do projeto, detalhando sua arquitetura de software, o funcionamento do motor determinístico de classificação, a implementação da extensão em Manifest V3, os resultados de validação, as principais vantagens da abordagem adotada e as dificuldades enfrentadas pela equipe --- com destaque para os desafios de tornar o processo de instalação simples e acessível para pessoas idosas.

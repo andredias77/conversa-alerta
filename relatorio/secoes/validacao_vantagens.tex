@@ -1,0 +1,52 @@
+\section{Validação, Resultados e Vantagens da Solução}
+
+\subsection{Estratégia de Testes e Resultados}
+
+Como não existe uma base pública de mensagens reais de golpes de WhatsApp em português brasileiro, a validação combinou quatro frentes: testes unitários em Node.js, testes ponta a ponta (E2E) com Playwright executando a extensão real no Chromium contra o simulador local, testes manuais no WhatsApp Web real e \textbf{provas cegas} compostas por mensagens redigidas por um agente independente sem acesso ao código do projeto.
+
+A Tabela~\ref{tab:resultados} sintetiza os resultados obtidos na prova cega final (\texttt{tests/cego/cego2.json}, com 100 golpes e 100 mensagens legítimas) e após a adoção da política de cautela (\texttt{training/prova\_atual.json}).
+
+\begin{table}[htbp]
+    \centering
+    \caption{Desempenho do motor determinístico na prova cega de 200 mensagens.}
+    \label{tab:resultados}
+    \begin{tabularx}{\textwidth}{@{}Xcc@{}}
+        \toprule
+        \textbf{Métrica} & \textbf{Prova Cega Final} & \textbf{Política de Cautela} \\
+        \midrule
+        Golpes detectados (amarelo ou vermelho) & $98\%$ ($98/100$) & $96\%$ \\
+        Golpes classificados em vermelho & $92\%$ ($92/100$) & $90\%$ \\
+        Alerta vermelho em mensagem legítima & $5\%$ & $6\%$ \\
+        Alerta (amarelo ou vermelho) em legítima & $9\%$ ($9/100$) & $19\%^*$ \\
+        Tempo médio de inferência por mensagem & $< 1\text{ ms}$ & $< 1\text{ ms}$ \\
+        \bottomrule
+    \end{tabularx}
+    \vspace{0.2cm}
+    \begin{flushleft}
+        \footnotesize{$^*$O aumento de alertas amarelos em mensagens legítimas é intencional: pedidos legítimos de dinheiro (familiares, vaquinhas ou prestadores) passam a exibir o aviso preventivo de ``Atenção -- confirme antes''.}
+    \end{flushleft}
+\end{table}
+
+A Figura~\ref{fig:simulador} apresenta o simulador local com o painel do apresentador utilizado tanto para os testes ponta a ponta com Playwright quanto para demonstrações ao vivo do comportamento do motor.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{imagens/simulador-falso-filho.png}
+    \caption{Simulador local do WhatsApp Web com o painel do apresentador exibindo o cenário de golpe do ``falso filho'' e a explicação dos sinais acionados pelo motor.}
+    \label{fig:simulador}
+\end{figure}
+
+Ressalta-se que, por se tratarem de dados sintéticos, esses índices medem a consistência técnica do motor em cenários controlados e não substituem a avaliação de eficácia em campo com pessoas idosas.
+
+\subsection{Principais Vantagens da Solução}
+
+A arquitetura adotada confere ao \textbf{Conversa Alerta} vantagens técnicas e sociais relevantes frente a alternativas baseadas em nuvem ou em grandes modelos de linguagem:
+
+\begin{itemize}
+    \item \textbf{Privacidade absoluta e conformidade com a LGPD:} nenhuma mensagem, contato ou metadado sai do computador do usuário. Não há servidor remoto, telemetria, banco de dados externo ou envio de conversas para APIs de terceiros.
+    \item \textbf{Determinismo, auditabilidade e explicabilidade:} por não depender de IA generativa, o sistema não sofre de alucinações e sempre atribui a mesma pontuação à mesma entrada. Cada alerta é justificado por motivos concretos em português simples, o que fortalece a autonomia e o aprendizado do usuário idoso.
+    \item \textbf{Baixíssima latência e consumo mínimo de recursos:} com execução inferior a $1\text{ ms}$ por mensagem e artefatos totais de aproximadamente $150\text{ KB}$, a extensão funciona fluidamente mesmo em computadores mais antigos ou com pouca memória RAM, sem exigir conexão adicional à internet.
+    \item \textbf{Custo operacional zero:} a ausência de servidores de inferência e de chaves de API pagas viabiliza a sustentabilidade do projeto extensionista no longo prazo sem custos recorrentes.
+    \item \textbf{Foco genuíno em acessibilidade:} a combinação de fonte \textit{Atkinson Hyperlegible}, alto contraste validado por testes automatizados, síntese de voz, navegação por teclado e política de cautela reduz barreiras cognitivas e visuais comuns na terceira idade.
+    \item \textbf{Alta testabilidade e manutenibilidade:} o simulador local com painel do apresentador e a suíte E2E em Playwright permitem reproduzir cenários realistas de golpe de forma repetível, enquanto o isolamento do DOM em \texttt{adaptador.js} facilita a adaptação a mudanças futuras no WhatsApp Web.
+\end{itemize}

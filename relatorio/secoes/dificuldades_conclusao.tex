@@ -1,0 +1,33 @@
+\section{Dificuldades Encontradas e Conclusão}
+
+\subsection{Dificuldade em Tornar a Instalação Acessível para Pessoas Idosas}
+
+O principal obstáculo enfrentado pelo grupo ao longo do desenvolvimento não esteve na precisão do motor de detecção, mas sim na \textbf{dificuldade de tornar o processo de instalação da extensão simples e acessível para pessoas idosas}.
+
+Atualmente, para utilizar o \textbf{Conversa Alerta} sem programar, o usuário precisa executar uma sequência de etapas técnicas pouco intuitivas para quem não tem familiaridade com ambientes de desenvolvimento:
+\begin{enumerate}
+    \item acessar a página de \textit{Releases} no GitHub e baixar o arquivo compactado \texttt{conversa-alerta-<versão>.zip};
+    \item extrair o conteúdo do arquivo \texttt{.zip} e armazenar a pasta resultante em um diretório fixo (por exemplo, \textit{Documentos}), com a restrição crítica de que o Google Chrome lê a extensão diretamente daquele caminho --- caso o usuário apague ou mova a pasta acidentalmente, a extensão deixa de funcionar;
+    \item digitar o endereço interno \texttt{chrome://extensions} na barra do navegador e ativar manualmente o \textbf{Modo do desenvolvedor};
+    \item clicar em \textbf{Carregar sem compactação} (\textit{Load unpacked}) e selecionar corretamente a pasta extraída.
+\end{enumerate}
+
+Esse fluxo impõe barreiras cognitivas e operacionais severas ao público-alvo: termos como ``Modo do desenvolvedor'', ``Carregar sem compactação'' e ``extrair arquivo compactado'' geram insegurança, e o próprio navegador exibe avisos de alerta sobre extensões em modo desenvolvedor, o que pode assustar justamente pessoas preocupadas em evitar golpes. Além disso, a publicação oficial na \textit{Chrome Web Store} --- que reduziria o processo a um único clique em ``Usar no Chrome'' --- envolve exigências burocráticas, taxa de cadastro de desenvolvedor, revisão de políticas de privacidade e manutenção contínua de versões, fatores que dificultaram a disponibilização imediata durante o ciclo do projeto extensionista.
+
+Como medida paliativa, o grupo automatizou a geração do pacote limpo via GitHub Actions (\texttt{.github/workflows/pacote.yml}), elaborou um guia ilustrado passo a passo e incluiu a página de boas-vindas automática após o carregamento. Ainda assim, reconhece-se que, no formato atual, a instalação tende a exigir o apoio presencial de um familiar, cuidador ou monitor em oficinas de inclusão digital.
+
+\subsection{Outras Limitações Técnicas}
+
+Além do desafio de distribuição e instalação, o projeto apresenta limitações conhecidas que devem ser consideradas em evoluções futuras:
+\begin{itemize}
+    \item \textbf{Análise restrita a texto:} mensagens de áudio, imagens (como comprovantes falsos) e vídeos ainda não são analisados pelo motor.
+    \item \textbf{Dependência do WhatsApp Web em desktop:} por ser uma extensão de navegador, a ferramenta não atua diretamente no aplicativo móvel do WhatsApp em smartphones Android ou iOS, onde ocorre grande parte do uso cotidiano por pessoas idosas.
+    \item \textbf{Fragilidade estrutural a mudanças do WhatsApp Web:} por não ser um produto oficial, alterações no HTML da plataforma exigem atualização do módulo \texttt{adaptador.js}.
+    \item \textbf{Necessidade de validação em campo:} os resultados atuais baseiam-se em dados sintéticos; oficinas presenciais com pessoas idosas são indispensáveis para avaliar usabilidade, compreensão dos selos e taxa real de falsos positivos.
+\end{itemize}
+
+\subsection{Conclusão e Trabalhos Futuros}
+
+O projeto \textbf{Conversa Alerta} demonstrou ser tecnicamente viável construir uma ferramenta leve, rápida, explicável e 100\% local para auxiliar pessoas idosas na prevenção de golpes digitais no WhatsApp Web. A combinação de engenharia de sinais baseada em pesquisa, regressão logística calibrada com política de cautela e interface acessível em Shadow DOM atingiu $96\%$ a $98\%$ de detecção nas provas cegas, com tempo de resposta inferior a $1\text{ ms}$ e garantia total de privacidade.
+
+Como trabalhos futuros prioritários, destacam-se: (i) a publicação oficial na \textit{Chrome Web Store} e na loja do Microsoft Edge para eliminar a barreira da instalação manual em modo desenvolvedor; (ii) a realização de oficinas de validação com o público idoso para refinar a linguagem dos alertas e o fluxo de uso; e (iii) o estudo de mecanismos locais para análise de áudios transcritos e imagens suspeitas.

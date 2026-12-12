@@ -1,0 +1,52 @@
+\section{Arquitetura Geral do Sistema}
+
+O repositório do \textbf{Conversa Alerta} foi estruturado de forma modular para separar claramente o núcleo de inferência, a integração com o navegador, a geração de dados sintéticos, o treinamento estatístico e a suíte de validação automatizada. A Tabela~\ref{tab:modulos} resume os principais diretórios do projeto.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Organização modular do repositório do projeto Conversa Alerta.}
+    \label{tab:modulos}
+    \begin{tabular}{@{}lp{10.5cm}@{}}
+        \toprule
+        \textbf{Diretório} & \textbf{Responsabilidade técnica} \\
+        \midrule
+        \texttt{engine/} & Motor determinístico de probabilidade em JavaScript puro (ES Modules), compartilhado entre o navegador e o pipeline de treinamento. \\
+        \texttt{extension/} & Extensão Google Chrome em Manifest V3, contendo o adaptador de DOM do WhatsApp Web, interface em Shadow DOM, opções e tela de boas-vindas. \\
+        \texttt{simulator/} & Simulador local que replica a estrutura HTML do WhatsApp Web e oferece um painel do apresentador para testes manuais e demonstrações ao vivo. \\
+        \texttt{data/} & Gerador de dados sintéticos organizados por famílias de golpes e mensagens legítimas desafiadoras. \\
+        \texttt{training/} & Scripts em Python e Node.js para extração de atributos, treinamento da regressão logística com \textit{prior} especialista, calibração e provas cegas. \\
+        \texttt{tests/} & Testes unitários (Node.js) e testes ponta a ponta (E2E) com Playwright executando a extensão real em Chromium contra o simulador. \\
+        \texttt{pesquisa/} & Levantamento de 20 tipos de golpes contra idosos que fundamenta as regras e os pesos iniciais do motor. \\
+        \texttt{scripts/} & Automação de empacotamento (\texttt{empacotar.mjs}), sincronização do motor (\texttt{copiar-engine.mjs}) e captura de mídia. \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Uma decisão arquitetural importante foi garantir que o código de extração de atributos (\texttt{engine/features.js}) seja exatamente o mesmo tanto na etapa de treinamento (\texttt{training/extrair.mjs}) quanto na execução em produção dentro do navegador. O script \texttt{npm run copiar-engine} replica o diretório \texttt{engine/} para \texttt{extension/engine/}, eliminando divergências (\textit{training-serving skew}).
+
+A Figura~\ref{fig:arquitetura} ilustra o fluxo de dados em tempo de execução no navegador do usuário.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        node distance=0.8cm and 1.0cm,
+        box/.style={rectangle, draw=black!75, fill=blue!6, rounded corners=3pt, minimum width=3.1cm, minimum height=1.0cm, align=center, font=\small},
+        enginebox/.style={rectangle, draw=black!75, fill=green!8, rounded corners=3pt, minimum width=3.1cm, minimum height=1.0cm, align=center, font=\small},
+        uibox/.style={rectangle, draw=black!75, fill=orange!10, rounded corners=3pt, minimum width=3.1cm, minimum height=1.0cm, align=center, font=\small},
+        arrow/.style={-{Stealth[length=2.5mm]}, thick, draw=black!70}
+    ]
+        \node[box] (wa) {WhatsApp Web\\(DOM da página)};
+        \node[box, right=of wa] (adapt) {\texttt{adaptador.js}\\Extração de texto,\\contato e histórico};
+        \node[enginebox, right=of adapt] (engine) {\texttt{engine/}\\Normalização, sinais,\\features e modelo};
+        \node[uibox, below=1.0cm of engine] (selo) {\texttt{selo.js} (Shadow DOM)\\Selo colorido e\\cartão flutuante};
+        \node[box, left=of selo] (cache) {\texttt{principal.js}\\MutationObserver e\\cache por mensagem};
+
+        \draw[arrow] (wa) -- (adapt);
+        \draw[arrow] (adapt) -- (engine);
+        \draw[arrow] (engine) -- (selo);
+        \draw[arrow] (cache) -- (adapt);
+        \draw[arrow] (selo) -- (cache);
+    \end{tikzpicture}
+    \caption{Fluxo de execução local da extensão Conversa Alerta no navegador.}
+    \label{fig:arquitetura}
+\end{figure}

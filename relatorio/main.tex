@@ -1,0 +1,24 @@
+% !TeX program = lualatex
+% O template exige LuaLaTeX (fontspec com as fontes de fontes/).
+
+\documentclass[a4paper,11pt,twoside]{article}
+
+\usepackage[brazilian]{babel}
+\usepackage[full]{poliusp}
+
+% Dados da capa e do cabeçalho
+\input{capa}
+
+\begin{document}
+
+\tableofcontents
+\clearpage
+
+\input{secoes/introducao}
+\input{secoes/arquitetura}
+\input{secoes/motor}
+\input{secoes/extensao_ux}
+\input{secoes/validacao_vantagens}
+\input{secoes/dificuldades_conclusao}
+
+\end{document}

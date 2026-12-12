@@ -1,0 +1,50 @@
+\section{Motor Determinístico de Detecção (\texttt{engine/})}
+
+O núcleo analítico do projeto recebe como entrada um objeto estruturado contendo o texto da mensagem, os metadados do contato (\texttt{nome}, \texttt{numero}, \texttt{salvo}, \texttt{verificado}, \texttt{grupo}) e o histórico recente da conversa (\texttt{historico}), e retorna uma porcentagem de risco entre $1\%$ e $99\%$, uma faixa de alerta, até três motivos explicativos e uma orientação de conduta.
+
+\subsection{Pipeline de Processamento}
+
+O processamento é executado em menos de $1\text{ ms}$ por mensagem (com tamanho total do motor e dos pesos em torno de $150\text{ KB}$) e segue cinco etapas sequenciais:
+
+\begin{enumerate}
+    \item \textbf{Normalização (\texttt{normalizar.js}):} converte o texto para minúsculas, remove acentos, padroniza abreviações comuns (por exemplo, ``vc'' $\rightarrow$ ``voce'') e substitui URLs e valores monetários por marcadores normalizados, preservando o valor numérico para análise posterior.
+    \item \textbf{Extração de sinais (\texttt{sinais.js}):} aplica cerca de 40 regras baseadas em expressões regulares documentadas a partir do estudo \texttt{pesquisa/golpes-idosos.md}. O princípio norteador é que \emph{o que pesa é a ação pedida, não o assunto}: pedidos de Pix, código recebido por SMS, senha, instalação de aplicativo, entrega de cartão, alegação de troca de número, links fora de domínios oficiais, valores altos ($\ge \text{R\$}\,1.000$) ou muito altos ($\ge \text{R\$}\,10.000$), além de sinais protetores como avisos legítimos de ``não compartilhe este código''.
+    \item \textbf{Montagem de atributos (\texttt{features.js}):} combina quatro famílias de atributos numéricos com representação TF-IDF das palavras:
+    \begin{itemize}
+        \item \texttt{s:} sinais diretos da mensagem atual (ex.: \texttt{s:pede\_codigo});
+        \item \texttt{c:} contexto do contato (ex.: \texttt{c:nao\_salvo}, \texttt{c:verificado}, \texttt{c:historico\_longo});
+        \item \texttt{m:} memória da conversa (ex.: \texttt{m:numero\_novo} quando o remetente afirmou anteriormente ter trocado de número);
+        \item \texttt{x:} interações entre sinais e contexto (ex.: \texttt{x:nao\_salvo*pede\_dinheiro}).
+    \end{itemize}
+    \item \textbf{Inferência estatística (\texttt{modelo.js} e \texttt{model.json}):} aplica uma regressão logística cujos pesos são treinados em Python (\texttt{training/treinar.py}) partindo de um \textit{prior} especialista (\texttt{prior\_especialista.json}). A calibração é realizada ocultando famílias inteiras de golpes durante a validação para evitar superconfiança em padrões inéditos.
+    \item \textbf{Classificação e explicação (\texttt{faixas.js}, \texttt{motivos.js} e \texttt{analisar.js}):} converte a probabilidade nas faixas visuais (Tabela~\ref{tab:faixas}) e traduz os atributos de maior contribuição positiva em até três frases claras em português.
+\end{enumerate}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Faixas de risco e representação visual adotadas no Conversa Alerta.}
+    \label{tab:faixas}
+    \begin{tabular}{@{}lll@{}}
+        \toprule
+        \textbf{Faixa} & \textbf{Probabilidade} & \textbf{Representação na interface} \\
+        \midrule
+        Baixo (Parece seguro) & $< 35\%$ & Escudo verde discreto com a porcentagem \\
+        Moderado (\textbf{Atenção}) & $35\%$ a $69\%$ & Chip amarelo com ícone e porcentagem \\
+        Alto (\textbf{Cuidado}) & $\ge 70\%$ & Chip vermelho + contorno vermelho no balão \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Política de Cautela e Limites de Contexto}
+
+Durante testes no WhatsApp Web real (em 09/11/2026), observou-se que uma mensagem de contato salvo solicitando ``um pix de 30000 reais'' recebeu pontuação excessivamente baixa ($1\%$), pois o peso do atributo ``contato salvo'' descontava aproximadamente $6$ \textit{logits} e o motor ainda não considerava a magnitude do valor monetário. A equipe então implementou uma \textbf{política de cautela} (``melhor errar para o lado do cuidado''):
+\begin{itemize}
+    \item limitação explícita do peso de contexto em \texttt{training/limites\_contexto.json};
+    \item piso mínimo de \textbf{Atenção} ($40\%$) para qualquer pedido de dinheiro ou chave Pix, mesmo vindo de contato salvo na agenda;
+    \item piso mínimo de \textbf{Cuidado} ($75\%$) para pedidos de dados do cartão, senha, código recebido por SMS, instalação de aplicativo ou entrega de cartão, mitigando cenários de conta clonada de conhecidos;
+    \item em grupos, verificação individual se o autor da mensagem está salvo na agenda.
+\end{itemize}
+
+\subsection{Descarte de Modelos de Linguagem Locais}
+
+A equipe avaliou empiricamente (\texttt{training/experimento\_embeddings.py}) o uso de modelos neurais locais de \textit{embeddings}, especificamente \textit{MiniLM} multilíngue ($\approx 135\text{ MB}$) e \textit{e5-small} multilíngue. Ambos foram descartados: o \textit{MiniLM} não trouxe ganho de desempenho na prova cega ($0$ pontos percentuais adicionais) e o \textit{e5-small} apresentou desempenho inferior, enquanto aumentariam drasticamente o tamanho da extensão e o consumo de memória.
