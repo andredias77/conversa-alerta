@@ -28,25 +28,27 @@ A Figura~\ref{fig:arquitetura} ilustra o fluxo de dados em tempo de execução n
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[
-        node distance=0.8cm and 1.0cm,
-        box/.style={rectangle, draw=black!75, fill=blue!6, rounded corners=3pt, minimum width=3.1cm, minimum height=1.0cm, align=center, font=\small},
-        enginebox/.style={rectangle, draw=black!75, fill=green!8, rounded corners=3pt, minimum width=3.1cm, minimum height=1.0cm, align=center, font=\small},
-        uibox/.style={rectangle, draw=black!75, fill=orange!10, rounded corners=3pt, minimum width=3.1cm, minimum height=1.0cm, align=center, font=\small},
-        arrow/.style={-{Stealth[length=2.5mm]}, thick, draw=black!70}
+    \resizebox{\textwidth}{!}{\begin{tikzpicture}[
+        node distance=1.3cm and 1.7cm,
+        base/.style={rectangle, draw=black!75, rounded corners=3pt, text width=3.2cm, minimum height=1.5cm, align=center, font=\small},
+        box/.style={base, fill=blue!6},
+        enginebox/.style={base, fill=green!8},
+        uibox/.style={base, fill=orange!10},
+        arrow/.style={-{Stealth[length=2.5mm]}, thick, draw=black!70},
+        lbl/.style={font=\scriptsize, fill=white, inner sep=1.5pt, align=center}
     ]
         \node[box] (wa) {WhatsApp Web\\(DOM da página)};
-        \node[box, right=of wa] (adapt) {\texttt{adaptador.js}\\Extração de texto,\\contato e histórico};
-        \node[enginebox, right=of adapt] (engine) {\texttt{engine/}\\Normalização, sinais,\\features e modelo};
-        \node[uibox, below=1.0cm of engine] (selo) {\texttt{selo.js} (Shadow DOM)\\Selo colorido e\\cartão flutuante};
-        \node[box, left=of selo] (cache) {\texttt{principal.js}\\MutationObserver e\\cache por mensagem};
+        \node[box, right=of wa] (cache) {\texttt{principal.js}\\MutationObserver e cache por mensagem};
+        \node[box, right=of cache] (adapt) {\texttt{adaptador.js}\\Extração de texto, contato e histórico};
+        \node[enginebox, below=of adapt] (engine) {\texttt{engine/}\\Normalização, sinais, features e modelo};
+        \node[uibox, below=of wa] (selo) {\texttt{selo.js}\\(Shadow DOM)\\Selo e cartão};
 
-        \draw[arrow] (wa) -- (adapt);
-        \draw[arrow] (adapt) -- (engine);
-        \draw[arrow] (engine) -- (selo);
-        \draw[arrow] (cache) -- (adapt);
-        \draw[arrow] (selo) -- (cache);
-    \end{tikzpicture}
+        \draw[arrow] (wa) -- node[lbl, above=2pt]{nova\\mensagem} (cache);
+        \draw[arrow] (cache) -- node[lbl, above=2pt]{nó do\\balão} (adapt);
+        \draw[arrow] (adapt) -- node[lbl, right=2pt]{entrada\\estruturada} (engine);
+        \draw[arrow] (engine) -- node[lbl, below=2pt]{risco, faixa e motivos} (selo);
+        \draw[arrow] (selo) -- node[lbl, left=2pt]{injeta\\selo} (wa);
+    \end{tikzpicture}}
     \caption{Fluxo de execução local da extensão Conversa Alerta no navegador.}
     \label{fig:arquitetura}
 \end{figure}

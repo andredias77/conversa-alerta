@@ -7,9 +7,19 @@
 \usepackage[full]{poliusp}
 \usepackage{tabularx,array}
 % permite quebra de linha em \texttt (caminhos de arquivo longos)
-\usepackage{seqsplit}
 \let\oldtexttt\texttt
-\protected\def\texttt#1{\oldtexttt{\seqsplit{#1}}}
+\ExplSyntaxOn
+\tl_new:N \l__tt_quebra_tl
+\protected\def\texttt#1{
+  \tl_set:Nn \l__tt_quebra_tl {#1}
+  \tl_replace_all:Nnn \l__tt_quebra_tl {/} {/\allowbreak}
+  \tl_replace_all:Nnn \l__tt_quebra_tl {\_} {\_\allowbreak}
+  \tl_replace_all:Nnn \l__tt_quebra_tl {.} {.\allowbreak}
+  \tl_replace_all:Nnn \l__tt_quebra_tl {-} {-\allowbreak}
+  \tl_replace_all:Nnn \l__tt_quebra_tl {:} {:\allowbreak}
+  \oldtexttt{\tl_use:N \l__tt_quebra_tl}
+}
+\ExplSyntaxOff
 \setlength{\emergencystretch}{3em}
 
 % Dados da capa e do cabeçalho
