@@ -6,7 +6,7 @@ O repositório do \textbf{Conversa Alerta} foi estruturado de forma modular para
     \centering
     \caption{Organização modular do repositório do projeto Conversa Alerta.}
     \label{tab:modulos}
-    \begin{tabular}{@{}lp{10.5cm}@{}}
+    \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
         \toprule
         \textbf{Diretório} & \textbf{Responsabilidade técnica} \\
         \midrule
@@ -19,7 +19,7 @@ O repositório do \textbf{Conversa Alerta} foi estruturado de forma modular para
         \texttt{pesquisa/} & Levantamento de 20 tipos de golpes contra idosos que fundamenta as regras e os pesos iniciais do motor. \\
         \texttt{scripts/} & Automação de empacotamento (\texttt{empacotar.mjs}), sincronização do motor (\texttt{copiar-engine.mjs}) e captura de mídia. \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
 \end{table}
 
 Uma decisão arquitetural importante foi garantir que o código de extração de atributos (\texttt{engine/features.js}) seja exatamente o mesmo tanto na etapa de treinamento (\texttt{training/extrair.mjs}) quanto na execução em produção dentro do navegador. O script \texttt{npm run copiar-engine} replica o diretório \texttt{engine/} para \texttt{extension/engine/}, eliminando divergências (\textit{training-serving skew}).

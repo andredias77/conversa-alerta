@@ -5,6 +5,12 @@
 
 \usepackage[brazilian]{babel}
 \usepackage[full]{poliusp}
+\usepackage{tabularx,array}
+% permite quebra de linha em \texttt (caminhos de arquivo longos)
+\usepackage{seqsplit}
+\let\oldtexttt\texttt
+\protected\def\texttt#1{\oldtexttt{\seqsplit{#1}}}
+\setlength{\emergencystretch}{3em}
 
 % Dados da capa e do cabeçalho
 \input{capa}

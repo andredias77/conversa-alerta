@@ -24,7 +24,7 @@ O processamento é executado em menos de $1\text{ ms}$ por mensagem (com tamanho
     \centering
     \caption{Faixas de risco e representação visual adotadas no Conversa Alerta.}
     \label{tab:faixas}
-    \begin{tabular}{@{}lll@{}}
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.2cm}l>{\raggedright\arraybackslash}X@{}}
         \toprule
         \textbf{Faixa} & \textbf{Probabilidade} & \textbf{Representação na interface} \\
         \midrule
@@ -32,7 +32,7 @@ O processamento é executado em menos de $1\text{ ms}$ por mensagem (com tamanho
         Moderado (\textbf{Atenção}) & $35\%$ a $69\%$ & Chip amarelo com ícone e porcentagem \\
         Alto (\textbf{Cuidado}) & $\ge 70\%$ & Chip vermelho + contorno vermelho no balão \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
 \end{table}
 
 \subsection{Política de Cautela e Limites de Contexto}
