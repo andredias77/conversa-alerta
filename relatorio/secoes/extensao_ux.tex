@@ -13,7 +13,7 @@ O módulo \texttt{modulos/principal.js} utiliza \texttt{MutationObserver} para d
 Para evitar conflitos de estilo com o CSS dinâmico do WhatsApp Web, tanto o selo quanto o cartão flutuante são encapsulados em \textbf{Shadow DOM}. Os cuidados de usabilidade e acessibilidade voltados a pessoas idosas incluem:
 \begin{itemize}
     \item \textbf{Não intrusividade:} o selo é posicionado fora do fluxo de texto, sem empurrar nem distorcer a conversa; o cartão explicativo flutua sempre dentro da área visível da tela e acompanha a rolagem até o selo sair de vista.
-    \item \textbf{Tipografia e contraste:} uso da fonte \textit{Atkinson Hyperlegible} (projetada especificamente para baixa visão), modo de letra maior ativado por padrão e contraste mínimo de $4{,}5{:}1$ nos temas claro e escuro, verificado automaticamente pelo teste unitário \texttt{tests/unit/contraste.test.mjs}.
+    \item \textbf{Tipografia e contraste:} uso da fonte \textit{Atkinson Hyperlegible}, desenvolvida pelo Braille Institute para melhorar a distinção entre caracteres \cite{atkinson}, modo de letra maior ativado por padrão e contraste de pelo menos $4{,}5{:}1$ para as combinações de texto verificadas nos temas claro e escuro, em referência ao critério 1.4.3 da WCAG 2.2 \cite{wcag22}, verificado pelo teste \texttt{tests/unit/contraste.test.mjs}.
     \item \textbf{Redundância visual:} a cor nunca é usada isoladamente como único indicador; todo selo combina cor, ícone e porcentagem (além do rótulo textual ``Atenção'' ou ``Cuidado'').
     \item \textbf{Leitura em voz alta e teclado:} o cartão oferece o botão ``Ouvir em voz alta'' (que alterna para ``Parar de ler'' durante a fala) utilizando a API de síntese de voz do navegador, além de gerenciamento completo de foco pelo teclado (\texttt{Tab} navega pelos controles e \texttt{Esc} fecha o cartão, interrompe a leitura e devolve o foco ao selo).
     \item \textbf{Acolhimento inicial:} ao ser instalada, a extensão abre automaticamente a página \texttt{boas-vindas.html}, explicando em linguagem acessível o significado de cada selo e reforçando a garantia de privacidade.
@@ -53,3 +53,5 @@ A Figura~\ref{fig:exemplos_ui} ilustra o comportamento visual dos selos e do car
     \caption{Exemplos da interface do Conversa Alerta: selos discretos em mensagens seguras, alerta vermelho em golpes e cartão flutuante com motivos e orientação.}
     \label{fig:exemplos_ui}
 \end{figure}
+
+O teste de contraste cobre as combinações implementadas no teste automatizado; ele não comprova conformidade integral com a WCAG nem substitui avaliação com usuários.
