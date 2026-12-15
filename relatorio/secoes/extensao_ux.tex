@@ -16,7 +16,7 @@ Para evitar conflitos de estilo com o CSS dinâmico do WhatsApp Web, tanto o sel
     \item \textbf{Tipografia e contraste:} uso da fonte \textit{Atkinson Hyperlegible}, desenvolvida pelo Braille Institute para melhorar a distinção entre caracteres \cite{atkinson}, modo de letra maior ativado por padrão e contraste de pelo menos $4{,}5{:}1$ para as combinações de texto verificadas nos temas claro e escuro, em referência ao critério 1.4.3 da WCAG 2.2 \cite{wcag22}, verificado pelo teste \texttt{tests/unit/contraste.test.mjs}.
     \item \textbf{Redundância visual:} a cor nunca é usada isoladamente como único indicador; todo selo combina cor, ícone e porcentagem (além do rótulo textual ``Atenção'' ou ``Cuidado'').
     \item \textbf{Leitura em voz alta e teclado:} o cartão oferece o botão ``Ouvir em voz alta'' (que alterna para ``Parar de ler'' durante a fala) utilizando a API de síntese de voz do navegador, além de gerenciamento completo de foco pelo teclado (\texttt{Tab} navega pelos controles e \texttt{Esc} fecha o cartão, interrompe a leitura e devolve o foco ao selo).
-    \item \textbf{Acolhimento inicial:} ao ser instalada, a extensão abre automaticamente a página \texttt{boas-vindas.html}, explicando em linguagem acessível o significado de cada selo e reforçando a garantia de privacidade.
+    \item \textbf{Acolhimento inicial:} ao ser instalada, a extensão abre automaticamente a página \texttt{boas-vindas.html}, explicando o significado de cada selo e o processamento local.
 \end{itemize}
 
 A Figura~\ref{fig:exemplos_ui} ilustra o comportamento visual dos selos e do cartão flutuante em quatro cenários representativos: golpe do falso filho pedindo Pix (selo vermelho), mensagem legítima de familiar salvo (selo verde), código bancário legítimo com aviso de ``não compartilhe'' (selo verde) e falsa central bancária com o cartão explicativo aberto.
@@ -54,4 +54,4 @@ A Figura~\ref{fig:exemplos_ui} ilustra o comportamento visual dos selos e do car
     \label{fig:exemplos_ui}
 \end{figure}
 
-O teste de contraste cobre as combinações implementadas no teste automatizado; ele não comprova conformidade integral com a WCAG nem substitui avaliação com usuários.
+O teste de contraste cobre as combinações implementadas no teste automatizado; ele não comprova conformidade integral com a WCAG nem substitui avaliação com usuários. Não há resultado documentado de teste com leitor de tela. A síntese solicita voz em português do Brasil e tenta selecioná-la entre as vozes disponíveis no navegador; a disponibilidade de uma voz \texttt{pt-BR} não foi verificada em todos os sistemas operacionais e navegadores suportados e depende do ambiente do usuário.
