@@ -9,14 +9,14 @@ O processamento é executado em menos de $1\text{ ms}$ por mensagem (com tamanho
 \begin{enumerate}
     \item \textbf{Normalização (\texttt{normalizar.js}):} converte o texto para minúsculas, remove acentos, padroniza abreviações comuns (por exemplo, ``vc'' $\rightarrow$ ``voce'') e substitui URLs e valores monetários por marcadores normalizados, preservando o valor numérico para análise posterior.
     \item \textbf{Extração de sinais (\texttt{sinais.js}):} aplica cerca de 40 regras baseadas em expressões regulares documentadas a partir do estudo \texttt{pesquisa/golpes-idosos.md}. O princípio norteador é que \emph{o que pesa é a ação pedida, não o assunto}: pedidos de Pix, código recebido por SMS, senha, instalação de aplicativo, entrega de cartão, alegação de troca de número, links fora de domínios oficiais, valores altos ($\ge \text{R\$}\,1.000$) ou muito altos ($\ge \text{R\$}\,10.000$), além de sinais protetores como avisos legítimos de ``não compartilhe este código''.
-    \item \textbf{Montagem de atributos (\texttt{features.js}):} combina quatro famílias de atributos numéricos com representação TF-IDF das palavras:
+    \item \textbf{Montagem de atributos (\texttt{features.js}):} combina quatro famílias de atributos numéricos com representação TF-IDF das palavras, técnica de ponderação de termos \cite{salton1987}:
     \begin{itemize}
         \item \texttt{s:} sinais diretos da mensagem atual (ex.: \texttt{s:pede\_codigo});
         \item \texttt{c:} contexto do contato (ex.: \texttt{c:nao\_salvo}, \texttt{c:verificado}, \texttt{c:historico\_longo});
         \item \texttt{m:} memória da conversa (ex.: \texttt{m:numero\_novo} quando o remetente afirmou anteriormente ter trocado de número);
         \item \texttt{x:} interações entre sinais e contexto (ex.: \texttt{x:nao\_salvo*pede\_dinheiro}).
     \end{itemize}
-    \item \textbf{Inferência estatística (\texttt{modelo.js} e \texttt{model.json}):} aplica uma regressão logística cujos pesos são treinados em Python (\texttt{training/treinar.py}) partindo de um \textit{prior} especialista (\texttt{prior\_especialista.json}). A calibração é realizada ocultando famílias inteiras de golpes durante a validação para evitar superconfiança em padrões inéditos.
+    \item \textbf{Inferência estatística (\texttt{modelo.js} e \texttt{model.json}):} aplica uma regressão logística cujos pesos são treinados em Python (\texttt{training/treinar.py}) partindo de um \textit{prior} especialista (\texttt{prior\_especialista.json}). A calibração de Platt utiliza previsões fora dos moldes empregados no ajuste; famílias de golpes também são reservadas para avaliar generalização. Calibração em validação não garante probabilidades calibradas no uso real, sobretudo após os pisos de cautela \cite{niculescu2005}.
     \item \textbf{Classificação e explicação (\texttt{faixas.js}, \texttt{motivos.js} e \texttt{analisar.js}):} converte a probabilidade nas faixas visuais (Tabela~\ref{tab:faixas}) e traduz os atributos de maior contribuição positiva em até três frases claras em português.
 \end{enumerate}
 
@@ -47,4 +47,4 @@ Durante testes no WhatsApp Web real (em 09/11/2026), observou-se que uma mensage
 
 \subsection{Descarte de Modelos de Linguagem Locais}
 
-A equipe avaliou empiricamente (\texttt{training/experimento\_embeddings.py}) o uso de modelos neurais locais de \textit{embeddings}, especificamente \textit{MiniLM} multilíngue ($\approx 135\text{ MB}$) e \textit{e5-small} multilíngue. Ambos foram descartados: o \textit{MiniLM} não trouxe ganho de desempenho na prova cega ($0$ pontos percentuais adicionais) e o \textit{e5-small} apresentou desempenho inferior, enquanto aumentariam drasticamente o tamanho da extensão e o consumo de memória.
+A equipe avaliou empiricamente (\texttt{training/experimento\_embeddings.py}) modelos neurais locais de \textit{embeddings}: \texttt{Xenova/paraphrase-multilingual-MiniLM-L12-v2} e \texttt{Xenova/multilingual-e5-small}, carregados como \texttt{onnx/model\_quantized.onnx}. Sentence-BERT, MiniLM e E5 são descritos em \cite{reimers2019,minilm2020,wang2022}. O registro em \texttt{docs/RESULTADOS.md} informa ausência de ganho do MiniLM na primeira prova e resultado inferior do E5, sem preservar as métricas completas ou a revisão dos modelos. A tabela comparativa detalhada depende de reproduzir o experimento e registrar suas saídas; o arquivo não permite atribuir números adicionais com segurança. As comparações existentes não comprovam desempenho fora dos dados utilizados.

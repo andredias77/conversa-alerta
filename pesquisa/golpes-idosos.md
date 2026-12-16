@@ -10,6 +10,37 @@
 
 ---
 
+## Fundamentação das modalidades — revisão de 15/12/2026
+
+As 20 categorias são um agrupamento da equipe para pesquisar sinais em mensagens, não uma lista oficial, amostra estatística ou ranking. Os exemplos são sintéticos. As fontes abaixo sustentam os mecanismos indicados; não necessariamente confirmam todos os detalhes, números e variações de cada seção. Os dados e relatos antigos permanecem exploratórios e devem ser conferidos na origem antes de serem citados no relatório.
+
+| Seção | Fonte institucional e mecanismo confirmado |
+|---|---|
+| 2.1 Falso parente | [MJSP e FEBRABAN, item 23](https://www.gov.br/mj/pt-br/assuntos/alianca-nacional-de-combate-a-fraudes-bancarias-digitais/glossario_final_iniciativa_1-8_v10.pdf): perfil falso, número novo e pedido de dinheiro. |
+| 2.2 Código de verificação | [Polícia Civil do Ceará](https://www.ce.gov.br/sspds/2020/02/06/dia-da-internet-segura-policia-civil-divulga-orientacoes-a-populacao-sobre-cuidados-para-nao-cair-em-fraudes-em-aplicativos-de-mensagens/): pedido do código de seis dígitos e tomada de conta. |
+| 2.3 Falsa central | [Banco Central](https://www.bcb.gov.br/meubc/faqs/p/cuidado-com-ligacoes-de-falsas-centrais-de-atendimento): suposto funcionário. |
+| 2.4 Encomenda | [MJSP e FEBRABAN, item 11](https://www.gov.br/mj/pt-br/assuntos/alianca-nacional-de-combate-a-fraudes-bancarias-digitais/glossario_final_iniciativa_1-8_v10.pdf): falsa taxa e link. |
+| 2.5 Consignado | [MJSP e FEBRABAN, item 18](https://www.gov.br/mj/pt-br/assuntos/alianca-nacional-de-combate-a-fraudes-bancarias-digitais/glossario_final_iniciativa_1-8_v10.pdf): falso empréstimo e portabilidade. |
+| 2.6 Prova de vida | [INSS](https://www.gov.br/inss/pt-br/assuntos/noticias/inss-nao-envia-sms-para-informar-sobre-corte-de-beneficio-por-falta-de-prova-de-vida): falso aviso de corte por SMS. |
+| 2.7 Falso prêmio | [MJSP e FEBRABAN](https://www.gov.br/mj/pt-br/assuntos/alianca-nacional-de-combate-a-fraudes-bancarias-digitais/glossario_final_iniciativa_1-8_v10.pdf): falso bilhete premiado; campanhas específicas exigem fonte própria. |
+| 2.8 Falso emprego | [MJSP e FEBRABAN, item 17](https://www.gov.br/mj/pt-br/assuntos/alianca-nacional-de-combate-a-fraudes-bancarias-digitais/glossario_final_iniciativa_1-8_v10.pdf): falsas vagas e tarefas. |
+| 2.9 Pix errado | [Banco Central](https://www.bcb.gov.br/golpes): pedido de devolução a outra conta. |
+| 2.10 Pix agendado | [Banco Central](https://www.bcb.gov.br/estabilidadefinanceira/pix-agendado): agendamento cancelado e comprovante. |
+| 2.11 Boleto | [Banco Central](https://www.bcb.gov.br/meubc/faqs/p/vitima-pagou-um-boleto-e-caiu-em-um-golpe): boleto falso e verificação do beneficiário. |
+| 2.12 CNH | [Detran-MS](https://www.detran.ms.gov.br/sms-com-notificacao-extrajudicial-de-suspensao-de-cnh-em-nome-do-detran-ms-e-golpe/): SMS de suspensão falsa; não cobre todas as variações de IPVA. |
+| 2.13 CPF | [Receita Federal](https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/e-golpe): mensagens e cobranças falsas. |
+| 2.14 Romance | [Portal do Investidor, CVM](https://www.gov.br/investidor/pt-br/penso-logo-invisto/romance-scam-quando-o-afeto-se-transforma-em-armadilha-emocional-e-financeira): manipulação afetiva para obter dinheiro. |
+| 2.15 Sequestro | [MJSP e FEBRABAN, item 25](https://www.gov.br/mj/pt-br/assuntos/alianca-nacional-de-combate-a-fraudes-bancarias-digitais/glossario_final_iniciativa_1-8_v10.pdf): falso sequestro; voz por IA requer fonte específica. |
+| 2.16 Acesso remoto | [FEBRABAN](https://portal.febraban.org.br/DetalheAntifraude/9/pt-br/): instalação de aplicativo e acesso remoto. |
+| 2.17 Falso suporte | [Polícia Civil do Ceará](https://www.ce.gov.br/sspds/2020/02/06/dia-da-internet-segura-policia-civil-divulga-orientacoes-a-populacao-sobre-cuidados-para-nao-cair-em-fraudes-em-aplicativos-de-mensagens/): pretexto de atualização e roubo de código; não confirma o WhatsApp Rosa. |
+| 2.18 Benefícios e valores | [Banco Central](https://www.bcb.gov.br/detalhenoticia/609/noticia/undefined): links e pagamentos falsos para resgate; outros programas exigem fontes próprias. |
+| 2.19 Falso advogado | [MJSP e FEBRABAN, item 13](https://www.gov.br/mj/pt-br/assuntos/alianca-nacional-de-combate-a-fraudes-bancarias-digitais/glossario_final_iniciativa_1-8_v10.pdf): falsas taxas processuais. |
+| 2.20 Investimento | [MJSP e FEBRABAN, item 21](https://www.gov.br/mj/pt-br/assuntos/alianca-nacional-de-combate-a-fraudes-bancarias-digitais/glossario_final_iniciativa_1-8_v10.pdf): falso investimento. |
+
+Os dados usados no relatório vêm do [Anuário FBSP 2025, tabela 19](https://forumseguranca.org.br/wp-content/uploads/2025/07/anuario-2025.pdf) e do [DataSenado 2024](https://www.senado.leg.br/institucional/datasenado/relatorio_online/pesquisa_aposta_esportiva/2024/interativo.html). O anuário trata de registros gerais, não de incidência entre idosos; a pesquisa mede perdas relatadas, não tentativas.
+
+---
+
 ## 1. Estatísticas-chave
 
 ### 1.1 Prevalência geral

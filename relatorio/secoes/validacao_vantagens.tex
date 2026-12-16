@@ -2,7 +2,7 @@
 
 \subsection{Estratégia de Testes e Resultados}
 
-Como não existe uma base pública de mensagens reais de golpes de WhatsApp em português brasileiro, a validação combinou quatro frentes: testes unitários em Node.js, testes ponta a ponta (E2E) com Playwright executando a extensão real no Chromium contra o simulador local, testes manuais no WhatsApp Web real e \textbf{provas cegas} compostas por mensagens redigidas por um agente independente sem acesso ao código do projeto.
+Na ausência de uma base pública de mensagens reais identificada pela equipe para esta avaliação, a validação combinou quatro frentes: testes unitários em Node.js, testes ponta a ponta (E2E) com Playwright executando a extensão real no Chromium contra o simulador local, testes manuais no WhatsApp Web real e uma \textbf{prova cega} com mensagens sintéticas redigidas por um agente independente sem acesso ao código. A reavaliação posterior à política de cautela usou novamente esse conjunto e não é cega.
 
 A Tabela~\ref{tab:resultados} sintetiza os resultados obtidos na prova cega final (\texttt{tests/cego/cego2.json}, com 100 golpes e 100 mensagens legítimas) e após a adoção da política de cautela (\texttt{training/prova\_atual.json}).
 
@@ -14,16 +14,16 @@ A Tabela~\ref{tab:resultados} sintetiza os resultados obtidos na prova cega fina
         \toprule
         \textbf{Métrica} & \textbf{Prova Cega Final} & \textbf{Política de Cautela} \\
         \midrule
-        Golpes detectados (amarelo ou vermelho) & $98\%$ ($98/100$) & $96\%$ \\
-        Golpes classificados em vermelho & $92\%$ ($92/100$) & $90\%$ \\
-        Alerta vermelho em mensagem legítima & $5\%$ & $6\%$ \\
-        Alerta (amarelo ou vermelho) em legítima & $9\%$ ($9/100$) & $19\%^*$ \\
+        Golpes detectados (amarelo ou vermelho) & $98\%$ ($98/100$) & $96\%$ ($96/100$) \\
+        Golpes classificados em vermelho & $92\%$ ($92/100$) & $90\%$ ($90/100$) \\
+        Alerta vermelho em mensagem legítima & $5\%$ ($5/100$) & $6\%$ ($6/100$) \\
+        Alerta (amarelo ou vermelho) em legítima & $9\%$ ($9/100$) & $19\%$ ($19/100$) \\
         Tempo médio de inferência por mensagem & $< 1\text{ ms}$ & $< 1\text{ ms}$ \\
         \bottomrule
     \end{tabularx}
     \vspace{0.2cm}
     \begin{flushleft}
-        \footnotesize{$^*$O aumento de alertas amarelos em mensagens legítimas é intencional: pedidos legítimos de dinheiro (familiares, vaquinhas ou prestadores) passam a exibir o aviso preventivo de ``Atenção -- confirme antes''.}
+        \footnotesize{Ambas as colunas usam o mesmo conjunto sintético de 100 golpes e 100 mensagens legítimas. A política de cautela eleva o alerta em pedidos de dinheiro, inclusive legítimos; sua aceitabilidade ainda não foi demonstrada com usuários.}
     \end{flushleft}
 \end{table}
 
@@ -38,15 +38,31 @@ A Figura~\ref{fig:simulador} apresenta o simulador local com o painel do apresen
 
 Ressalta-se que, por se tratarem de dados sintéticos, esses índices medem a consistência técnica do motor em cenários controlados e não substituem a avaliação de eficácia em campo com pessoas idosas.
 
+\subsection{Independência, incerteza e alarmes}
+
+O repositório descreve os exemplos como escritos por um agente separado sem acesso ao projeto, mas não identifica de forma verificável a pessoa ou ferramenta, o modelo ou o procedimento de geração. A independência de autoria e a semelhança com os textos sintéticos de treinamento não foram demonstradas. Se um modelo de linguagem foi utilizado, padrões compartilhados com os dados de treino podem inflar os resultados; sua identidade e o procedimento devem ser registrados pela equipe.
+
+A prova \texttt{cego2.json} foi reutilizada após a alteração da política de cautela. Assim, o resultado de $96\%$ não é uma avaliação independente da versão final, e o de $98\%$ descreve a avaliação anterior à política, não a versão atual. Uma nova avaliação independente requer conjunto inédito para o desenvolvimento e os ajustes, protocolo congelado antes do teste e registro de sua procedência.
+
+Considerando alerta amarelo ou vermelho como positivo, a matriz da prova anterior é: 98 verdadeiros positivos, 2 falsos negativos, 9 falsos positivos e 91 verdadeiros negativos; na reavaliação com cautela: 96, 4, 19 e 81, respectivamente. Para os 100 golpes, o intervalo de Wilson de 95\% é aproximadamente $93{,}0$--$99{,}4\%$ para 98/100 e $90{,}2$--$98{,}4\%$ para 96/100. Esses intervalos binomiais ilustram a incerteza amostral sob hipóteses de independência e representatividade que não foram demonstradas para mensagens sintéticas; não são intervalos de desempenho na população real.
+
+Os 19 alertas em 100 mensagens legítimas equivalem a cerca de um em cada cinco exemplos legítimos deste conjunto. A política privilegia cautela, mas a frequência pode causar fadiga de alerta, ansiedade ou perda de confiança. Não há evidência de usuários para decidir se esse nível é aceitável; entrevistas podem investigar percepções, mas não estimam por si só a taxa real nem demonstram impacto clínico ou comportamental.
+
+\subsection{Calibração e resultados por família}
+
+A calibração de Platt foi ajustada em previsões fora das famílias de treinamento, como documentado em \texttt{training/relatorio.md}; o mesmo arquivo apresenta uma tabela de confiabilidade anterior ao ajuste de prevalência e resultados por família. Por exemplo, o acerto registrado para a família sintética de falso parente é 69\% (77 exemplos), enquanto para falsa central é 100\% (78 exemplos). São resultados do experimento de treinamento, não estimativas independentes da versão final após os pisos.
+
+Como diagnóstico exploratório adicional, aplicou-se o motor atual a \texttt{cego2.json}: Brier score $0{,}0571$ e erro de calibração esperado (ECE) $0{,}0515$, calculado em dez intervalos iguais de largura $0{,}1$ a partir das porcentagens inteiras exibidas pelo motor, ponderando cada intervalo por sua frequência. O cálculo e a tabela por intervalo podem ser reproduzidos com \texttt{node training/diagnostico\_calibracao.mjs}. Valores menores indicam melhor ajuste nessas métricas. Esse conjunto balanceado foi reutilizado e influenciou o desenvolvimento; seus resultados não demonstram calibração em uso real, com outra prevalência, nem após mudanças futuras. Alguns intervalos têm poucos exemplos. Uma avaliação independente deve incluir Brier, ECE, diagrama de confiabilidade, distribuição por família e documentação do protocolo.
+
 \subsection{Principais Vantagens da Solução}
 
 A arquitetura adotada confere ao \textbf{Conversa Alerta} vantagens técnicas e sociais relevantes frente a alternativas baseadas em nuvem ou em grandes modelos de linguagem:
 
 \begin{itemize}
-    \item \textbf{Privacidade absoluta e conformidade com a LGPD:} nenhuma mensagem, contato ou metadado sai do computador do usuário. Não há servidor remoto, telemetria, banco de dados externo ou envio de conversas para APIs de terceiros.
-    \item \textbf{Determinismo, auditabilidade e explicabilidade:} por não depender de IA generativa, o sistema não sofre de alucinações e sempre atribui a mesma pontuação à mesma entrada. Cada alerta é justificado por motivos concretos em português simples, o que fortalece a autonomia e o aprendizado do usuário idoso.
+    \item \textbf{Processamento local e privacidade:} a arquitetura da extensão realiza a análise no computador e não prevê envio de conversas a servidores de inferência ou APIs de terceiros. Essa escolha reduz a exposição por transmissão, mas não constitui garantia absoluta de privacidade nem comprova conformidade com a LGPD, que exige análise apropriada.
+    \item \textbf{Determinismo e explicações:} a mesma entrada estruturada produz a mesma pontuação e o sistema não gera texto livre. Ainda assim, pode produzir falsos positivos, falsos negativos e explicações inadequadas. Os motivos e orientações pretendem apoiar a decisão do usuário, e sua compreensão deve ser avaliada em campo.
     \item \textbf{Baixíssima latência e consumo mínimo de recursos:} com execução inferior a $1\text{ ms}$ por mensagem e artefatos totais de aproximadamente $150\text{ KB}$, a extensão funciona fluidamente mesmo em computadores mais antigos ou com pouca memória RAM, sem exigir conexão adicional à internet.
-    \item \textbf{Custo operacional zero:} a ausência de servidores de inferência e de chaves de API pagas viabiliza a sustentabilidade do projeto extensionista no longo prazo sem custos recorrentes.
-    \item \textbf{Foco genuíno em acessibilidade:} a combinação de fonte \textit{Atkinson Hyperlegible}, alto contraste validado por testes automatizados, síntese de voz, navegação por teclado e política de cautela reduz barreiras cognitivas e visuais comuns na terceira idade.
+    \item \textbf{Execução sem servidor de inferência:} a análise local dispensa servidores de inferência e chaves de API pagas, embora distribuição, manutenção e suporte possam ter custos.
+    \item \textbf{Recursos de acessibilidade:} fonte \textit{Atkinson Hyperlegible}, contraste verificado por testes automatizados, síntese de voz e navegação por teclado foram adotados para procurar reduzir barreiras; seu efeito depende de avaliação com usuários.
     \item \textbf{Alta testabilidade e manutenibilidade:} o simulador local com painel do apresentador e a suíte E2E em Playwright permitem reproduzir cenários realistas de golpe de forma repetível, enquanto o isolamento do DOM em \texttt{adaptador.js} facilita a adaptação a mudanças futuras no WhatsApp Web.
 \end{itemize}

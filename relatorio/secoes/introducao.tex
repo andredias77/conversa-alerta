@@ -2,7 +2,9 @@
 
 O \textbf{Conversa Alerta} é um projeto extensionista desenvolvido com o objetivo de auxiliar pessoas idosas a identificar tentativas de golpe em mensagens recebidas no \textit{WhatsApp Web}. A ferramenta opera como uma extensão para navegadores baseados em Chromium (como o Google Chrome), exibindo ao lado de cada mensagem recebida um indicador visual discreto com a probabilidade estimada de golpe, acompanhado de explicações em linguagem simples e orientações práticas de segurança.
 
-A motivação central do projeto decorre do crescimento expressivo de fraudes digitais direcionadas ao público idoso em aplicativos de mensageria, tais como o golpe do ``falso filho'' (troca de número seguida de pedido urgente de Pix), falsas centrais bancárias solicitando códigos de verificação por SMS ou dados de cartão, e links maliciosos disfarçados de comunicados oficiais (INSS, bancos e órgãos públicos).
+O aumento dos registros de estelionato contextualiza a motivação do projeto. O Anuário Brasileiro de Segurança Pública 2025 registra 2.000.960 casos em 2023 e 2.166.552 em 2024; a taxa por 100 mil habitantes cresceu 7,8\% \cite{fbsp2025}. Esses dados abrangem a população geral e não demonstram crescimento específico entre pessoas idosas ou no WhatsApp. Em pesquisa nacional do DataSenado em 2024, 24\% das pessoas a partir de 16 anos relataram perda financeira por crime digital nos 12 meses anteriores; a distribuição etária das vítimas não permite concluir que idosos sofram mais golpes \cite{datasenado2024}. O foco em pessoas idosas responde à necessidade de oferecer orientação acessível, sem pressupor que esse público seja homogêneo.
+
+O catálogo em \texttt{pesquisa/golpes-idosos.md} organiza modalidades como falso parente e falsa central com base em fontes institucionais \cite{mjtipologias,febrabanidosos}. As 20 categorias são uma organização da equipe, não um ranking nem uma lista oficial.
 
 Para atender às exigências de privacidade, confiabilidade e acessibilidade desse público, o sistema foi projetado sob três pilares técnicos fundamentais:
 \begin{enumerate}
@@ -12,3 +14,7 @@ Para atender às exigências de privacidade, confiabilidade e acessibilidade des
 \end{enumerate}
 
 Este documento apresenta a documentação técnica completa do projeto, detalhando sua arquitetura de software, o funcionamento do motor determinístico de classificação, a implementação da extensão em Manifest V3, os resultados de validação, as principais vantagens da abordagem adotada e as dificuldades enfrentadas pela equipe --- com destaque para os desafios de tornar o processo de instalação simples e acessível para pessoas idosas.
+
+\subsection{Enquadramento normativo e extensionista}
+
+A Lei Geral de Proteção de Dados Pessoais estabelece princípios e regras para o tratamento de dados pessoais \cite{lgpd}; processamento local é uma escolha de privacidade, mas não comprova conformidade integral. O Estatuto da Pessoa Idosa assegura direitos às pessoas com idade igual ou superior a 60 anos \cite{estatuto}. A Política Nacional de Extensão Universitária do FORPROEX e a Resolução CNE/CES nº 7/2018 orientam a interação entre universidade e sociedade e a inserção curricular da extensão \cite{forproex,cne2018}. O enquadramento curricular depende das normas e do projeto pedagógico da instituição.

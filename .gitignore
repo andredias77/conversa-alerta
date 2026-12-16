@@ -4,6 +4,7 @@ dist/
 test-results/
 playwright-report/
 training/build/
+relatorio/build/
 __pycache__/
 video/projeto/renders/
 video/projeto/.hyperframes/
