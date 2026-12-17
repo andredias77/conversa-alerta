@@ -1,4 +1,4 @@
-\section{Dificuldades Encontradas e Conclusão}
+\section{Dificuldades Encontradas e Conclusão}\label{sec:dificuldades}
 
 \subsection{Dificuldade em Tornar a Instalação Acessível para Pessoas Idosas}
 
@@ -12,7 +12,7 @@ Atualmente, para utilizar o \textbf{Conversa Alerta} sem programar, o usuário p
     \item clicar em \textbf{Carregar sem compactação} (\textit{Load unpacked}) e selecionar corretamente a pasta extraída.
 \end{enumerate}
 
-Esse fluxo pode impor barreiras operacionais, pois exige localizar arquivos, ativar o modo de desenvolvedor e selecionar a pasta correta. A equipe ainda precisa avaliar essas dificuldades com participantes. A publicação em uma loja não integrou o escopo inicial, pois a proposta era construir um produto mínimo viável (MVP), simples o suficiente para testar a ideia. Essa decisão não comprova que os requisitos de publicação foram atendidos e não elimina a barreira de instalação atual.
+Esse fluxo pode impor barreiras operacionais, pois exige localizar arquivos, ativar o modo de desenvolvedor e selecionar a pasta correta. Na entrevista realizada, o participante afirmou que só conseguiria instalar sozinho com um tutorial e que o aviso de modo do desenvolvedor lhe causaria estranhamento. A publicação em uma loja não integrou o escopo inicial, pois a proposta era construir um produto mínimo viável (MVP), simples o suficiente para testar a ideia. Essa decisão não comprova que os requisitos de publicação foram atendidos e não elimina a barreira de instalação atual.
 
 Como medida paliativa, o grupo automatizou a geração do pacote limpo via GitHub Actions (\texttt{.github/workflows/pacote.yml}), elaborou um guia ilustrado passo a passo e incluiu a página de boas-vindas automática após o carregamento. Ainda assim, no formato atual, a instalação pode exigir apoio de outra pessoa.
 
@@ -23,7 +23,7 @@ Além do desafio de distribuição e instalação, o projeto apresenta limitaç�
     \item \textbf{Análise restrita a texto:} mensagens de áudio, imagens (como comprovantes falsos) e vídeos ainda não são analisados pelo motor.
     \item \textbf{Evasão adversarial:} regras públicas baseadas em padrões de texto podem ser contornadas por grafias alteradas, inserção de símbolos, mudanças de formulação ou pedidos enviados em imagens. A normalização e os demais atributos podem reconhecer algumas variantes, mas não há avaliação adversarial abrangente que comprove robustez contra essas estratégias.
     \item \textbf{Fragilidade estrutural a mudanças do WhatsApp Web:} por não ser um produto oficial, alterações no HTML da plataforma exigem atualização do módulo \texttt{adaptador.js}.
-    \item \textbf{Necessidade de validação em campo:} os resultados atuais baseiam-se em dados sintéticos. As entrevistas planejadas podem reunir percepções do público, mas não permitem, por si só, determinar a taxa real de falsos positivos.
+    \item \textbf{Necessidade de validação em campo:} os resultados atuais baseiam-se em dados sintéticos. A entrevista realizada reuniu percepções do público, mas não permite determinar a taxa real de falsos positivos.
 \end{itemize}
 
 \subsection{Termos de uso, dados de terceiros e continuidade}
@@ -38,4 +38,4 @@ O adaptador \texttt{extension/modulos/adaptador.js} pode precisar de ajustes qua
 
 O protótipo \textbf{Conversa Alerta} demonstrou a viabilidade técnica de uma ferramenta de análise local para auxiliar na identificação de mensagens suspeitas no WhatsApp Web. Em avaliações com \textbf{dados sintéticos}, a detecção foi de $98\%$ na prova cega e de $96\%$ na reavaliação do mesmo conjunto após a política de cautela; esta última não é cega. Os resultados não comprovam eficácia em conversas reais ou benefício para o público. O tempo de inferência inferior a $1\text{ ms}$ refere-se às medições documentadas, e o processamento local, por si só, não garante privacidade absoluta ou conformidade legal.
 
-Como possibilidades de evolução, destacam-se a investigação de formas mais simples de distribuição e o estudo de mecanismos locais para análise de áudios transcritos e imagens suspeitas. As entrevistas planejadas com familiares idosos poderão contribuir com percepções sobre o problema e a proposta.
+Como possibilidades de evolução, destacam-se a investigação de formas mais simples de distribuição e o estudo de mecanismos locais para análise de áudios transcritos e imagens suspeitas. A entrevista com o público mostrou que a ideia é considerada útil e que as cores são compreendidas sem explicação, mas que o WhatsApp é usado sobretudo no celular. Por isso, o passo seguinte mais relevante é estudar uma versão móvel que reaproveite o motor, além de ampliar a escuta a pessoas acima de 60 anos.

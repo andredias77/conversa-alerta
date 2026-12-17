@@ -1,15 +1,47 @@
-\section{Público e impacto social}
+\section{Público-alvo e avaliação}\label{sec:publico}
 
-O público pretendido é composto por pessoas idosas que recebem mensagens potencialmente fraudulentas e utilizam, ou estão dispostas a utilizar, o WhatsApp Web em computador. Familiares, cuidadores e mediadores de inclusão digital também podem apoiar a instalação e a utilização. O objetivo social é contribuir para o reconhecimento de pedidos suspeitos e para a tomada de decisões informadas, sem substituir a verificação por canais confiáveis. Esse benefício é pretendido e ainda precisa ser avaliado com o público.
+O público-alvo é composto por pessoas idosas e por adultos que recebem mensagens potencialmente fraudulentas no WhatsApp. Familiares, cuidadores e mediadores de inclusão digital também fazem parte do público, pois costumam apoiar a instalação e a orientação. O objetivo social é ajudar a reconhecer pedidos suspeitos e a tomar decisões informadas, sem substituir a verificação por canais confiáveis, como ligar para a pessoa.
 
-A equipe planeja entrevistar pessoas idosas da família dos integrantes, seguindo o roteiro sugerido pelo orientador. As entrevistas permitirão conhecer as experiências e opiniões dos participantes em relação ao problema e à proposta, conforme as perguntas do roteiro. Datas, quantidade e perfil dos participantes e resultados deverão ser preenchidos após a coleta. Por envolver familiares dos integrantes, essa amostra de conveniência não permitirá generalizar os resultados para todas as pessoas idosas.
+\subsection{Entrevista com o público}
 
-\textbf{Registro das atividades:} datas, participantes, procedimentos e principais resultados --- a preencher após a realização.
+Seguindo o roteiro semiestruturado sugerido pelo orientador (perfil, experiência com golpes, reação à interface, instalação e confiança), a equipe realizou em dezembro de 2026 uma entrevista com um familiar de integrante: um homem de 54 anos, que mora com a esposa. A conversa durou cerca de 15 minutos, em casa, com o simulador do Conversa Alerta aberto em um notebook. O perfil é apresentado de forma resumida e a transcrição está no Apêndice~\ref{ap:entrevista} e em \texttt{pesquisa/entrevistas/}.
 
-Conforme as perguntas do roteiro e as respostas obtidas, poderão ser registrados o número e perfil dos participantes, seu uso do WhatsApp Web e as dificuldades e percepções relatadas sobre o problema e a proposta. Esses dados descrevem o grupo entrevistado e não demonstram, por si só, redução de fraudes reais. Nenhuma meta ou resultado de impacto é afirmado antes da coleta.
+A Tabela~\ref{tab:entrevista} resume as respostas.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Síntese da entrevista com o participante.}
+    \label{tab:entrevista}
+    \begin{tabularx}{\textwidth}{@{}lX@{}}
+        \toprule
+        \textbf{Tema} & \textbf{O que o participante relatou} \\
+        \midrule
+        Aparelhos & Usa basicamente o celular para tudo; o WhatsApp Web, muito pouco. \\
+        Ajuda com tecnologia & Recorre ao filho. \\
+        Experiência com golpe & Recebeu mensagem de alguém fingindo ser o filho; desconfiou pelo jeito de escrever e porque o filho não costuma pedir dinheiro. Uma tia perdeu dinheiro achando que ajudava um parente. \\
+        Pedido de dinheiro & Liga para a pessoa antes de qualquer coisa, com ou sem selo. \\
+        Cores do selo & Entendeu sem explicação: verde é normal, amarelo é cuidado, vermelho é perigo. \\
+        Porcentagem & ``Nem ajuda nem atrapalha''; o que ele olha é a cor. \\
+        Cartão explicativo & Compreensível. \\
+        Ouvir em voz alta & Não usaria, mas considera útil para quem enxerga mal ou tem dificuldade de leitura. \\
+        Instalação & Conseguiria instalar sozinho com um tutorial; o aviso de ``modo do desenvolvedor'' causaria estranhamento. \\
+        Privacidade & Valoriza que as mensagens não saiam do computador. \\
+        Avaliação geral & ``A ideia é muito boa, achei útil''; usaria no dia a dia se existisse no celular. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{O que aprendemos}
+
+\begin{itemize}
+    \item \textbf{O celular é o meio principal.} O ponto mais importante da entrevista confirma a principal limitação apontada pelo orientador: o participante usa o WhatsApp quase só no celular. A ideia foi bem avaliada, mas a extensão para o WhatsApp Web alcança pouco do seu uso real.
+    \item \textbf{A cor comunica mais que o número.} A leitura por cores foi imediata, e a porcentagem não fez diferença. Isso reforça a decisão de manter a palavra e a cor em destaque e o número em segundo plano.
+    \item \textbf{A orientação ``ligue antes'' coincide com o comportamento real.} O participante já adota a verificação por ligação, e a orientação do cartão reforça esse hábito em vez de substituí-lo. Ele não trataria o selo verde como garantia em pedidos de dinheiro.
+    \item \textbf{A instalação precisa de tutorial.} O participante só se sentiria seguro instalando com um guia, e o aviso do modo de desenvolvedor gera desconfiança, o que reforça a necessidade de publicação em loja oficial (Seção~\ref{sec:dificuldades}).
+\end{itemize}
+
+Trata-se de uma única entrevista, com um familiar de integrante e com idade inferior à faixa de pessoa idosa definida pelo Estatuto da Pessoa Idosa \cite{estatuto}. É uma amostra de conveniência: indica percepções e direções de melhoria, mas não permite generalizar os resultados nem medir redução de fraudes reais. Entrevistas com pessoas acima de 60 anos e uma oficina piloto com a escala SUS são os próximos passos.
 
 \subsection{Alcance da solução em computador}
 
-A escolha de uma extensão para o WhatsApp Web delimitou o produto mínimo viável e permitiu experimentar alertas no contexto de leitura de mensagens em um navegador. Essa escolha deixa de fora o uso direto no aplicativo móvel e limita o alcance às pessoas que usam ou aceitam usar a versão Web. Os testes técnicos existentes não demonstram que esse público seja representativo de pessoas idosas em geral.
-
-As entrevistas poderão investigar, conforme o roteiro sugerido pelo orientador, quais dispositivos e versões do WhatsApp os participantes usam e se teriam acesso e disposição para usar um computador. Os resultados poderão orientar a decisão de manter o foco em desktop ou estudar uma solução móvel, cuja viabilidade e integração ainda precisam ser investigadas.
+A escolha de uma extensão para o WhatsApp Web delimitou o produto mínimo viável e permitiu experimentar alertas no contexto de leitura de mensagens em um navegador, onde é possível ler o conteúdo das conversas sem depender da plataforma. Essa escolha deixa de fora o aplicativo móvel, que a entrevista indica ser o meio mais usado pelo público. O motor de classificação é independente da interface e poderia ser reaproveitado em uma solução móvel --- por exemplo, um aplicativo em que o usuário compartilha a mensagem suspeita para análise ---, cuja viabilidade ainda precisa ser investigada.

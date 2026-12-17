@@ -6,6 +6,7 @@
 \usepackage[brazilian]{babel}
 \usepackage[full]{poliusp}
 \usepackage{tabularx,array}
+\usepackage{enumitem}
 % permite quebra de linha em \texttt (caminhos de arquivo longos)
 \let\oldtexttt\texttt
 \ExplSyntaxOn
@@ -27,6 +28,8 @@
 
 \begin{document}
 
+\input{secoes/resumo}
+
 \tableofcontents
 \clearpage
 
@@ -43,5 +46,8 @@
 
 \bibliographystyle{IEEEtran}
 \bibliography{referencias}
+
+\clearpage
+\input{secoes/apendice_entrevista}
 
 \end{document}
