@@ -67,7 +67,7 @@ a direção vem do remetente e do "rabinho" do balão). O simulador imita essa e
 No simulador, use o **painel do apresentador** (à direita) para tocar conversas prontas, digitar ao vivo como se fosse o golpista
 e ver **por que** o motor deu aquela nota.
 
-<img src="docs/imagens/simulador-falso-filho.png" alt="Simulador com o painel do apresentador" width="820">
+<img src="docs/imagens/simulador-falso-filho.png" alt="Conversa simulada com a aparência do WhatsApp Web: golpe do falso filho com os selos da extensão" width="820">
 
 ## Como funciona (a "caixa-preta")
 
